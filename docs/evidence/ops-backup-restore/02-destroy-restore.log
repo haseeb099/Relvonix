@@ -1,0 +1,75 @@
+### 2. Content fingerprints of source BEFORE destroy
+      t       |               md5                
+--------------+----------------------------------
+ activity_log | c5304b6990f03adbdd6f3a826d8e463b
+ attachment   | de9a41af509871c11ba925f2397022e4
+ company      | 6751377350649e38721c3cc84dc58027
+ note         | 0013ae02985fc661647f4611cd670e58
+ opportunity  | 4412a06aa8618ba049df873ee5681001
+ person       | 99d257fbb6a7ba123de766cab8478f17
+(6 rows)
+
+
+### 3. Destroy the source database (simulated loss)
+DROP DATABASE
+ datname 
+---------
+(0 rows)
+
+
+### 4. Restore into a new database
+[2026-12-30T09:58:13Z] verifying checksum of demo-20261230T095807Z.dump.gpg
+demo-20261230T095807Z.dump.gpg: OK
+[2026-12-30T09:58:13Z] decrypting
+[2026-12-30T09:58:13Z] creating database 'relvo_t_demo_restored'
+[2026-12-30T09:58:13Z] restoring
+[2026-12-30T09:58:13Z] row-count comparison (manifest vs restored 'relvo_t_demo_restored')
+table                                        manifest     restored result
+crm.activity_log                                20000        20000 OK
+crm.attachment                                    600          600 OK
+crm.company                                       250          250 OK
+crm.note                                         5000         5000 OK
+crm.opportunity                                   800          800 OK
+crm.person                                       2000         2000 OK
+[2026-12-30T09:58:14Z] restore verified: all row counts match (0.30s)
+restore exit=0 wall_seconds=0.31
+
+### 5. Content fingerprints AFTER restore
+      t       |               md5                
+--------------+----------------------------------
+ activity_log | c5304b6990f03adbdd6f3a826d8e463b
+ attachment   | de9a41af509871c11ba925f2397022e4
+ company      | 6751377350649e38721c3cc84dc58027
+ note         | 0013ae02985fc661647f4611cd670e58
+ opportunity  | 4412a06aa8618ba049df873ee5681001
+ person       | 99d257fbb6a7ba123de766cab8478f17
+(6 rows)
+
+FINGERPRINTS IDENTICAL
+
+### Constraints and sequences after restore
+           conname           | contype 
+-----------------------------+---------
+ activity_log_pkey           | p
+ attachment_person_id_fkey   | f
+ attachment_pkey             | p
+ company_pkey                | p
+ note_person_id_fkey         | f
+ note_pkey                   | p
+ opportunity_company_id_fkey | f
+ opportunity_pkey            | p
+ person_company_id_fkey      | f
+ person_email_key            | u
+ person_pkey                 | p
+(11 rows)
+
+    sequencename     | last_value 
+---------------------+------------
+ activity_log_id_seq |      20000
+ attachment_id_seq   |        600
+ company_id_seq      |        250
+ note_id_seq         |       5000
+ opportunity_id_seq  |        800
+ person_id_seq       |       2000
+(6 rows)
+
