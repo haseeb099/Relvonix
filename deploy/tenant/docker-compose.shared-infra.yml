@@ -1,0 +1,53 @@
+# Regional Cell Shared Data Tier (Pilot / Starter Packing Mode)
+# Provides a shared PostgreSQL 16 server (with per-tenant DBs and restricted roles)
+# and a shared Redis 8 server (with per-tenant DB index + REDIS_CACHE_PREFIX).
+# For Business / High-Isolation tiers, deploy dedicated PG and Redis containers per tenant.
+
+name: relvo-cell-shared
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: ${RELVO_PG_CONTAINER:-relvo-cell-pg}
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${RELVO_PG_ADMIN_USER:-relvo_admin}
+      POSTGRES_PASSWORD: ${RELVO_PG_ADMIN_PASSWORD:?RELVO_PG_ADMIN_PASSWORD must be set}
+      POSTGRES_DB: postgres
+    ports:
+      - "127.0.0.1:${RELVO_PG_HOST_PORT:-25432}:5432"
+    volumes:
+      - relvo-cell-pg-data:/var/lib/postgresql/data
+    networks:
+      - relvo-cell-data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${RELVO_PG_ADMIN_USER:-relvo_admin} -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:8
+    container_name: ${RELVO_REDIS_CONTAINER:-relvo-cell-redis}
+    restart: unless-stopped
+    command: ["redis-server", "--maxmemory-policy", "noeviction", "--appendonly", "yes"]
+    ports:
+      - "127.0.0.1:${RELVO_REDIS_HOST_PORT:-26379}:6379"
+    volumes:
+      - relvo-cell-redis-data:/data
+    networks:
+      - relvo-cell-data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+networks:
+  relvo-cell-data:
+    name: ${RELVO_CELL_NETWORK:-relvo-cell-data}
+    driver: bridge
+
+volumes:
+  relvo-cell-pg-data:
+  relvo-cell-redis-data:
