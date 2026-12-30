@@ -30,7 +30,7 @@ Requirements: pg_dump, pg_restore, psql, createdb of the **same major version as
 2. Records the row count of every user table (schemas other than pg_catalog, information_schema and toast schemas).
 3. Encrypts with GnuPG, either to a public key (--recipient) or symmetrically with AES256 (--passphrase-file).
 4. Writes a timestamped set: <tenant>-<UTC YYYYMMDDTHHMMSSZ>.dump.gpg, <...>.dump.gpg.sha256 (SHA-256 of the encrypted file) and <...>.manifest (source database, versions, encryption mode, row counts; no row data).
-5. Optional retention: --retention-days N deletes this tenant's sets whose file modification time is more than N days old, never going below --keep-min newest sets (default 3). --dry-run-retention only lists what would be deleted.
+5. Optional retention: --retention-days N deletes this tenant's sets whose file modification time is more than N days old, never going below --keep-min newest sets (default 3). Only files named exactly <tenant>-<UTC timestamp>.dump.gpg for that tenant are considered, and the backup just written is never deleted. --dry-run-retention only lists what would be deleted.
 
 The plaintext dump exists only in a mktemp -d directory (mode 700) that is removed on exit.
 
@@ -38,10 +38,10 @@ Two backups of the same tenant within the same second collide; the script refuse
 
 ### 2.2 scripts/ops/restore-tenant-db.sh
 
-1. Verifies the SHA-256 checksum (sha256sum --check --strict) and refuses to continue on mismatch or if the checksum or manifest file is missing.
+1. Verifies the SHA-256 checksum (sha256sum --check --strict) and refuses to continue on mismatch or if the checksum or manifest file is missing. The checksum file must contain exactly one entry naming the selected backup. This checksum detects accidental corruption; it is not a signature, so keep backups and their metadata writable only by trusted operators.
 2. Decrypts with --passphrase-file or --use-secret-key, and checks that the result is a valid custom-format archive.
 3. Refuses to continue if --target-db already exists. It **never drops or overwrites a database**.
-4. Creates the target database and runs pg_restore --exit-on-error --no-owner --no-privileges.
+4. Creates the target database, revokes the default PUBLIC privileges on it, and runs pg_restore --exit-on-error --no-owner --no-privileges. If the restore fails after creating the database, the new database is left in place for inspection; check it before removing it manually.
 5. Compares every table's row count with the manifest, optionally also with a live database (--compare-db), prints a table, and exits non-zero on any mismatch.
 
 Cut-over (renaming databases, recreating the tenant role and grants) is a manual step after verification; see §5.
@@ -118,7 +118,7 @@ Note on the first wrong-key run in 03-negative-and-symmetric.log: its recorded e
      --retention-days 30 --keep-min 3
    ```
 
-   Use a dedicated backup role with read access only. pg_dump uses a single transaction snapshot, so no downtime is needed while the app writes.
+   Use a dedicated backup role with read access only. pg_dump uses a single transaction snapshot and creates a consistent dump while the app writes. The manifest's row counts are collected separately, after the dump, so concurrent writes can make a later restore report a mismatch. For a backup whose manifest counts match exactly (for example before an upgrade), stop the tenant server and worker before taking the backup.
 3. Check the exit code and that the .dump.gpg, .sha256 and .manifest exist.
 4. Copy the set to the backup bucket, separate from the tenant's runtime bucket (§6). Not yet verified.
 5. Record the run (tenant, file, size, checksum, duration) in the operations log.
@@ -137,7 +137,7 @@ Schedule: daily, proposed. Not yet automated.
    ```
 
 4. Require exit 0 and all rows "OK". Also compare content where possible (row fingerprints as in §3.2) and check the application: start a tenant server against the restored database with the original APP_SECRET and ENCRYPTION_KEY, then check /healthz and sample records.
-5. Stop the tenant server and worker, rename the damaged database aside (do not drop it), rename the restored database to relvo_t_<id>, recreate grants for role_t_<id>, and start the tenant again. Record timings for RTO.
+5. Stop the tenant server and worker, rename the damaged database aside (do not drop it), rename the restored database to relvo_t_<id>, transfer ownership of the database and its objects to role_t_<id> as required, recreate grants for role_t_<id>, confirm other tenant roles cannot connect, and start the tenant again. Record timings for RTO.
 6. If files were lost too, restore the tenant bucket from the matching file backup (§6).
 7. If an erasure request was honoured after the backup was taken, reapply it ([TENANCY.md §4.4](TENANCY.md)).
 

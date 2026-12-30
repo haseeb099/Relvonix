@@ -21,7 +21,7 @@ Because `/healthz` is shallow, add dependency checks from the host or monitoring
 | --- | --- | --- |
 | Tenant server | `curl -fsS https://<slug>.relvonix.com/healthz` | HTTP 200 and `status: ok` |
 | Tenant database | `pg_isready -h <db-host>` and `psql -d relvo_t_<id> -Atc 'select 1'` | exit 0 |
-| Redis | `redis-cli -u <url> ping` | `PONG` |
+| Redis | `redis-cli -h <redis-host> --user <user> ping` (supply the password outside the command line) | `PONG` |
 | Worker | `docker inspect -f '{{.State.Status}} {{.RestartCount}}' <worker>` | running, restart count stable |
 | Disk | `df -h` | below 80% used |
 | Backup freshness | newest `<tenant>-*.dump.gpg` younger than 26 h | yes |

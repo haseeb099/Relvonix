@@ -14,7 +14,7 @@ restore-tenant-db: target database 'relvo_t_demo_restored' already exists; resto
 exit=1
 
 ### 6c. Missing checksum file must be refused
-restore-tenant-db: checksum file missing: /workspace/relvo/ops-evidence/nosum/demo-20261230T095807Z.dump.gpg.sha256
+restore-tenant-db: checksum file missing: nosum/demo-20261230T095807Z.dump.gpg.sha256
 exit=1
 
 ### 6d. Wrong key (empty keyring) must fail

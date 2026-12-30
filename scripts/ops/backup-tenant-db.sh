@@ -88,12 +88,13 @@ pg_dump --format=custom --compress=6 --no-owner --no-privileges --file="${WORK}/
 # Row counts per user table, recorded so a restore can be compared.
 COUNTS_SQL="SELECT n.nspname || '.' || c.relname FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE c.relkind IN ('r','p') AND n.nspname NOT IN ('pg_catalog','information_schema') AND n.nspname NOT LIKE 'pg_toast%' ORDER BY 1"
 : > "${WORK}/counts"
+psql -X -At -v ON_ERROR_STOP=1 -d "$DB" -c "$COUNTS_SQL" > "${WORK}/tables"
 while IFS= read -r tbl; do
   [ -n "$tbl" ] || continue
   schema="${tbl%%.*}"; name="${tbl#*.}"
   n="$(psql -X -At -d "$DB" -c "SELECT count(*) FROM \"${schema}\".\"${name}\"")"
   printf '%s\t%s\n' "$tbl" "$n" >> "${WORK}/counts"
-done < <(psql -X -At -d "$DB" -c "$COUNTS_SQL")
+done < "${WORK}/tables"
 
 log "encrypting"
 if [ -n "$RECIPIENT" ]; then
@@ -127,12 +128,23 @@ log "checksum: $(cat "$SUM")"
 
 if [ -n "$RETENTION_DAYS" ]; then
   log "applying retention: delete sets older than ${RETENTION_DAYS} days, keep at least ${KEEP_MIN} newest"
-  mapfile -t SETS < <(find "$OUT_DIR" -maxdepth 1 -type f -name "${TENANT}-*.dump.gpg" -printf '%f\n' | sort -r)
+  # Match only this tenant's generated names. A prefix match alone would also
+  # select another tenant (for example tenant "demo" and tenant "demo-other").
+  find "$OUT_DIR" -maxdepth 1 -type f -name "${TENANT}-*.dump.gpg" -printf '%f\n' | sort -r > "${WORK}/candidates"
+  SETS=()
+  while IFS= read -r candidate; do
+    suffix="${candidate#"${TENANT}"-}"
+    if [[ "$suffix" =~ ^[0-9]{8}T[0-9]{6}Z\.dump\.gpg$ ]]; then
+      SETS+=("$candidate")
+    fi
+  done < "${WORK}/candidates"
   total="${#SETS[@]}"
   idx=0
   for f in "${SETS[@]}"; do
     idx=$((idx + 1))
     if [ "$idx" -le "$KEEP_MIN" ]; then continue; fi
+    # Never delete the backup that this run has just written.
+    if [ "$f" = "${BASE}.dump.gpg" ]; then continue; fi
     if [ -n "$(find "${OUT_DIR}/${f}" -mtime +"${RETENTION_DAYS}" -print)" ]; then
       stem="${f%.dump.gpg}"
       if [ "$DRY" -eq 1 ]; then

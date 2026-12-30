@@ -73,8 +73,13 @@ MANIFEST="${DIR}/${STEM}.manifest"
 
 START_EPOCH="$(date +%s.%N)"
 
+[[ "$FILE" == *.dump.gpg ]] || die "--backup must be a .dump.gpg file"
 log "verifying checksum of ${FILE}"
-( cd "$DIR" && sha256sum --check --strict "$FILE.sha256" ) || die "CHECKSUM MISMATCH: refusing to restore"
+# The checksum must describe exactly the selected backup, and nothing else.
+recorded="$(cat "$SUM")"
+expected="${recorded%% *}"
+[[ "$expected" =~ ^[0-9a-f]{64}$ && "$recorded" == "${expected}  ${FILE}" ]] || die "invalid checksum file: expected one SHA-256 entry for ${FILE}"
+( cd "$DIR" && printf '%s  %s\n' "$expected" "$FILE" | sha256sum --check --strict ) || die "CHECKSUM MISMATCH: refusing to restore"
 
 WORK="$(mktemp -d)"
 cleanup() { rm -rf "$WORK"; }
@@ -94,18 +99,22 @@ exists="$(psql -X -At -d "$MAINT" -c "SELECT 1 FROM pg_database WHERE datname = 
 
 log "creating database '${TARGET}'"
 createdb --maintenance-db="$MAINT" "$TARGET"
+# PostgreSQL grants CONNECT and TEMPORARY to PUBLIC on new databases by default.
+psql -X -q -v ON_ERROR_STOP=1 -d "$MAINT" -c "REVOKE ALL ON DATABASE \"$TARGET\" FROM PUBLIC;" \
+  || die "could not revoke PUBLIC access from new database '$TARGET'"
 
 log "restoring"
 pg_restore --exit-on-error --no-owner --no-privileges --dbname="$TARGET" "${WORK}/dump"
 
 count_tables() {
   local db="$1" tbl schema name n
+  psql -X -At -v ON_ERROR_STOP=1 -d "$db" -c "SELECT n.nspname || '.' || c.relname FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE c.relkind IN ('r','p') AND n.nspname NOT IN ('pg_catalog','information_schema') AND n.nspname NOT LIKE 'pg_toast%' ORDER BY 1" > "${WORK}/tables"
   while IFS= read -r tbl; do
     [ -n "$tbl" ] || continue
     schema="${tbl%%.*}"; name="${tbl#*.}"
     n="$(psql -X -At -d "$db" -c "SELECT count(*) FROM \"${schema}\".\"${name}\"")"
     printf '%s\t%s\n' "$tbl" "$n"
-  done < <(psql -X -At -d "$db" -c "SELECT n.nspname || '.' || c.relname FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE c.relkind IN ('r','p') AND n.nspname NOT IN ('pg_catalog','information_schema') AND n.nspname NOT LIKE 'pg_toast%' ORDER BY 1")
+  done < "${WORK}/tables"
 }
 
 awk 'f{print} /^\[row_counts\]$/{f=1}' "$MANIFEST" | sort > "${WORK}/expected"

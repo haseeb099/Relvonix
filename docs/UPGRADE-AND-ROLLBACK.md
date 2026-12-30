@@ -40,7 +40,7 @@ Only safe if the older code works with the migrated schema. Confirm in staging f
 
 1. Stop worker and server.
 2. Restore the pre-upgrade backup into a new database with `scripts/ops/restore-tenant-db.sh` and require all row counts to match ([BACKUP-RESTORE.md §5](BACKUP-RESTORE.md)).
-3. Rename the upgraded database aside; rename the restored database to the tenant name; recreate grants.
+3. Rename the upgraded database aside; rename the restored database to the tenant name; restore ownership and grants, and confirm other tenant roles cannot connect.
 4. Start the previous image digest with the original `APP_SECRET` and `ENCRYPTION_KEY`.
 5. Check `/healthz`, smoke checks, and tell the tenant owner about writes lost since the backup.
 6. Record timings and outcome in the incident or change record.
