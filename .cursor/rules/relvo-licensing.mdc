@@ -1,0 +1,14 @@
+---
+description: Relvo licensing, Enterprise code and trademark boundaries
+globs: ["LICENSE", "NOTICE.md", "THIRD-PARTY-NOTICES.md", "docs/**/*.md", "packages/**"]
+alwaysApply: false
+---
+
+# Relvo licensing
+
+Follow `AGENTS.md` section 4 and `docs/LICENSE-AUDIT.md`.
+
+- Keep the root `LICENSE`, package licence files, copyright headers and `.github/TRADEMARK.md` intact.
+- Never forge an Enterprise key, weaken Enterprise checks, or copy `/* @license Enterprise */` code into proprietary repositories.
+- Proprietary apps must use only published Application Interfaces.
+- Brand as Relvo. "Built on Twenty" is allowed; the Twenty logo and any implied affiliation are not.
