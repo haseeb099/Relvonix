@@ -19,6 +19,7 @@ The upstream root [README.md](../README.md) is kept unchanged and still describe
 | [NOTICE.md](../NOTICE.md) | Twenty attribution, licence summary, trademark statement | Draft |
 | [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md) | Dependency licence inventory | Draft, includes Day 2 scan |
 | [LICENSE](../LICENSE) | Upstream licence text (unchanged) | Upstream |
+| [packages/twenty-server/.env.example](../packages/twenty-server/.env.example), [packages/twenty-front/.env.example](../packages/twenty-front/.env.example) | Upstream environment configuration examples; there is no root `.env.example` | Upstream |
 
 ## Upstream and licensing
 

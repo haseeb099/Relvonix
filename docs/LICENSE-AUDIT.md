@@ -3,6 +3,8 @@
 > **Status:** Draft. Day 1 audit, updated 30 Dec 2026 after the repository was recreated as a native GitHub fork (see [ADR 0001](adr/0001-fork-and-pin-twenty-v2.76.0.md)). Legal review of the Enterprise-licensed files is still open.
 > **Audited target:** `twentyhq/twenty` tag `twenty/v2.76.0`, commit `eebb0688834b3dea04afd4fe8f14dcdd1fb871f4` (audited 2026-12-30).
 
+Sections 1 to 7 preserve the Day 1 audit as written before the fork was created. For the current state, see section 8.
+
 ## 1. Executive Summary & Material Blockers
 
 Auditing `twenty/v2.76.0` surfaced **three material legal/architectural findings** that directly affect Day 2 bootstrap and commercial launch:

@@ -29,8 +29,8 @@ Later on 30 Dec 2026 the user also decided:
 ## Result
 
 - `haseeb099/Relvonix` is a public fork whose parent is `twentyhq/twenty`.
-- `main` (default branch), `develop` and the tag `twenty/v2.76.0` all point to `eebb0688834b3dea04afd4fe8f14dcdd1fb871f4`.
-- `main` and `develop` are protected: pull request plus at least one approving review, no force pushes, no deletions.
+- At bootstrap, `main` (default branch), `develop` and the tag `twenty/v2.76.0` all point to `eebb0688834b3dea04afd4fe8f14dcdd1fb871f4`.
+- At bootstrap, `main` and `develop` were protected: pull request plus at least one approving review, no force pushes, no deletions. Later on 30 Dec 2026 the owner authorized reducing the required approving reviews on `develop` to zero; see [DECISIONS.md](../DECISIONS.md).
 - GitHub Actions is disabled.
 - `ENTERPRISE_KEY` is not set by Relvo.
 

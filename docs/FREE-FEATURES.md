@@ -1,6 +1,6 @@
 # Relvo CRM — Verified Free Self-Hosted Feature Inventory
 
-> **Status:** Draft (verified statically against `twenty/v2.76.0`, commit `eebb0688834b3dea04afd4fe8f14dcdd1fb871f4`; runtime verification pending Day 2 Docker environment)
+> **Status:** Draft (verified statically against `twenty/v2.76.0`, commit `eebb0688834b3dea04afd4fe8f14dcdd1fb871f4`; runtime verification of individual features still pending; the Day 2 environment checked only server and frontend health)
 
 ## Core CRM & Platform Capabilities (AGPLv3 / MIT — No Enterprise Key Required)
 
@@ -20,4 +20,4 @@
 
 1. **Multi-workspace mode:** `IS_MULTIWORKSPACE_ENABLED` defaults to `false` (single-workspace self-hosted mode). Note: No hardcoded 5-workspace cap constant was found in `twenty/v2.76.0` server source; however, `dpa.service.ts` and sign-up logic key off `IS_MULTIWORKSPACE_ENABLED`. Multi-tenant commercial hosting must be legally reviewed and architected without bypassing commercial controls.
 2. **Custom AI providers seat cap:** Complimentary up to **25 seats** per instance (`MAX_SEATS_WITHOUT_ENTERPRISE_KEY = 25`). Above 25 seats triggers Enterprise key requirement.
-3. **Runtime verification pending:** Full runtime verification of all free features without `ENTERPRISE_KEY` is scheduled for Day 2 once Node 26.x + Docker (PostgreSQL 16 + Redis 8) are available.
+3. **Runtime verification pending:** The Day 2 environment (Node 26.x, Docker, PostgreSQL 16, Redis 8) is set up, but it ran only startup health checks, lint, type checks and unit tests. Full runtime verification of all free features without `ENTERPRISE_KEY` remains pending. See [BASELINE-TEST-REPORT.md](BASELINE-TEST-REPORT.md).

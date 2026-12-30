@@ -14,7 +14,7 @@
 5. Run the relevant checks (lint, typecheck, tests) and record the real results in the pull request.
 6. Update documentation that the change affects, including the Unreleased section of [CHANGELOG.md](CHANGELOG.md) and [docs/CUSTOMIZATIONS.md](docs/CUSTOMIZATIONS.md) when upstream files change.
 7. Open a pull request into `develop` using the [pull request template](.github/pull_request_template.md). Link the Notion task.
-8. `main` and `develop` are protected. A pull request needs at least one approving review and resolved conversations before merge. Only a human merges. Never force-push.
+8. `main` and `develop` are protected. A pull request needs an independent review and resolved conversations before merge. `main` requires at least one approving GitHub review; `develop` does not enforce an approving-review count (owner decision, 30 Dec 2026). Agents merge only with explicit owner authorization. Never force-push.
 
 ## Upstream synchronization
 

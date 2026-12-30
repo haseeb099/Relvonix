@@ -10,7 +10,7 @@
 | --- | --- |
 | OS | Debian GNU/Linux 13 (trixie), x86_64, 8 vCPU, 15 GB RAM, no swap |
 | Init | PID 1 is `tini` (no systemd). Package post-install scripts cannot start services (`policy-rc.d` denies start). |
-| Privileges | User `box` has passwordless `sudo`. |
+| Privileges | The local user has passwordless `sudo`. |
 | Repo | A local clone of upstream, detached at `twenty/v2.76.0` (`eebb068...`), remote `origin` = twentyhq/twenty |
 
 ## 2. Toolchain (verified versions)

@@ -2,7 +2,7 @@
 
 > **Status:** Draft, 30 Dec 2026.
 
-Tracks upstream Twenty releases that Relvo pins to or integrates. Upstream release notes are published at <https://github.com/twentyhq/twenty/releases.>
+Tracks upstream Twenty releases that Relvo pins to or integrates. Upstream release notes are published at <https://github.com/twentyhq/twenty/releases>.
 
 | Date recorded | Previous upstream | New upstream | Previous SHA | New SHA | Relvo branch | Integration PR | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |

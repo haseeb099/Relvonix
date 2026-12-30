@@ -38,9 +38,9 @@ Check `git status`, the current branch and the base SHA before editing. Preserve
 
 ## 5. Git, security and approval gates
 
-- `main` and `develop` are protected: changes land through pull requests with at least one approving review. Never push directly to them and never force-push.
+- `main` and `develop` are protected: changes land through pull requests. `main` requires at least one approving review. On `develop`, the owner set the required approving-review count to zero on 30 Dec 2026 so that a separate reviewer agent can review and merge after the owner authorizes it. Every pull request still needs an independent review before merge. Never push directly to `main` or `develop` and never force-push.
 - Branch from `develop` using `feature/<slug>` or `fix/<slug>`. Upstream syncs use `sync/twenty-<version>` and `git merge --no-ff` (never squash or rebase a sync merge).
-- Agents never merge pull requests. Merging needs human approval.
+- Agents merge pull requests only with explicit human approval for that merge.
 - Human approval is also required for: creating new repositories, production deployment, live DNS changes, paid infrastructure or API credits, destructive database migrations, repository visibility changes, disabling branch protection, enabling GitHub Actions, and material licence decisions.
 - GitHub Actions is currently disabled on this fork. Do not enable it without approval.
 - Never commit secrets. Never invent test results, commit SHAs or pull request URLs. Mark unverified work as Draft.

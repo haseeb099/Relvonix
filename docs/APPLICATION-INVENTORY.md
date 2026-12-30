@@ -45,4 +45,4 @@ All 15 previously identified applications are present and MIT-licensed, plus 7 a
 - **Examples (MIT):** `document-generator`, `hello-world`, `media-notes`, `postcard`.
 - **Internal (MIT):** `real-estate` (0.7.1).
 - **Fixtures (MIT):** 5 test fixture apps.
-- **Runtime self-hosted verification:** Pending Day 2 local environment setup (cannot verify installation runtime until Docker + Node 26.x are running).
+- **Runtime self-hosted verification:** Application installation and runtime compatibility have not been verified. The Day 2 local environment setup did not include application installation tests.

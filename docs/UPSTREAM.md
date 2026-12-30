@@ -19,16 +19,16 @@
 
 On 2026-12-30 at 08:59:32 +0100, tag `twenty/v2.77.0` (`2b1490d0156cb16dad301c55062da81652530415`) was pushed to `twentyhq/twenty`, but as of 2026-12-30 08:30 UTC it had **no published GitHub Release**. Per the upstream sync policy (stable published releases only), `twenty/v2.76.0` is the latest officially published stable release.
 
-## Repository state (30 Dec 2026)
+## Repository state at bootstrap (30 Dec 2026)
 
 | Ref | Commit |
 | --- | --- |
 | `main` (default branch) | `eebb0688834b3dea04afd4fe8f14dcdd1fb871f4` |
-| `develop` | `eebb0688834b3dea04afd4fe8f14dcdd1fb871f4` |
+| `develop` at initial bootstrap | `eebb0688834b3dea04afd4fe8f14dcdd1fb871f4` |
 | tag `twenty/v2.76.0` | `eebb0688834b3dea04afd4fe8f14dcdd1fb871f4` |
 
 - Because the repository is a GitHub fork, GitHub shows `twentyhq/twenty` as the parent. Local clones should still add an `upstream` remote as below.
-- `main` and `develop` are protected: pull request required, at least 1 approving review, stale reviews dismissed, conversations must be resolved, force pushes and deletions disabled, merge commits allowed, linear history not required.
+- `main` and `develop` are protected: pull request required, at least 1 approving review on `main` and 0 on `develop` (owner decision on 30 Dec 2026; an independent review is still required), stale reviews dismissed, conversations must be resolved, force pushes and deletions disabled, merge commits allowed, linear history not required.
 - GitHub Actions is disabled on the fork.
 
 ## Git Remotes Convention
@@ -54,7 +54,7 @@ git merge-base --is-ancestor eebb0688834b3dea04afd4fe8f14dcdd1fb871f4 HEAD
 - **Channel:** Stable published GitHub Releases only (`draft: false`, `prerelease: false`, matching `twenty/v*`).
 - **Mode:** Starts in **check-only** mode. Write automation (creating `sync/twenty-<version>` branches and PRs) activates only after explicit human approval and verified CI/licence gates.
 - **Merge strategy:** Always `git merge --no-ff` from `develop` on `sync/twenty-<version>` branches; never squash or rebase upstream sync merges; never force-push or reset branches to upstream.
-- **Conflict handling:** Automated sync aborts on any merge conflict and opens/updates a tracking issue listing conflicted paths; conflicts are resolved individually by a developer with human review.
+- **Conflict handling:** The check-only workflow aborts the dry-run merge and reports conflicted paths in its job summary; it does not open issues. The planned write-enabled sync would also open or update a tracking issue, only after approval. Conflicts are resolved individually by a developer with human review.
 
 ## Check-only sync workflow
 
