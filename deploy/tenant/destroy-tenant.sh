@@ -12,8 +12,12 @@ TENANTS_DIR="${RELVO_TENANTS_DIR:-/tmp/relvo-tenants}"
 PG_CONTAINER="${RELVO_PG_CONTAINER:-relvo-cell-pg}"
 REDIS_CONTAINER="${RELVO_REDIS_CONTAINER:-relvo-cell-redis}"
 
+# Shared strict tenant-slug validation (3-32 char lowercase DNS label, not reserved).
+# shellcheck source=deploy/tenant/lib-tenant-slug.sh
+source "$SCRIPT_DIR/lib-tenant-slug.sh"
+
 if [[ -n "${DOCKER_CMD:-}" ]]; then
-  DOCKER=(${DOCKER_CMD})
+  read -r -a DOCKER <<< "$DOCKER_CMD"
 elif docker info >/dev/null 2>&1; then
   DOCKER=(docker)
 elif sudo -n docker info >/dev/null 2>&1; then
@@ -30,6 +34,11 @@ fi
 
 TENANT_SLUG="$1"
 CONFIRM_ARG="$2"
+
+# Validate BEFORE the slug is used in file paths, compose project names or SQL.
+# Without this, a slug such as "../x" or an SQL fragment could escape the
+# tenants directory (rm -rf) or inject SQL into the admin psql session.
+relvo_validate_slug "$TENANT_SLUG" || exit 1
 
 if [[ "$CONFIRM_ARG" != "--confirm-destroy=${TENANT_SLUG}" ]]; then
   echo "ABORTED: Safety guard failed. You must pass --confirm-destroy=${TENANT_SLUG} to destroy tenant '$TENANT_SLUG'." >&2
@@ -53,6 +62,12 @@ REDIS_DB=""
 if [[ -f "$TENANT_ENV" ]]; then
   # shellcheck disable=SC1090
   source "$TENANT_ENV"
+fi
+
+# The env file is sourced, so only trust a strictly numeric Redis DB index.
+if [[ -n "${REDIS_DB:-}" ]] && ! [[ "$REDIS_DB" =~ ^([0-9]|1[0-5])$ ]]; then
+  echo "ERROR: Tenant env $TENANT_ENV has an invalid REDIS_DB value; refusing to continue." >&2
+  exit 1
 fi
 
 echo "[destroy] Stopping and removing containers and local volumes for '$PROJECT_NAME'..."

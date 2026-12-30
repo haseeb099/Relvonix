@@ -10,15 +10,24 @@
 #      canImpersonate) on customer users while keeping their Workspace Admin role.
 #
 # Usage:
-#   ./bootstrap-tenant.sh <tenant-slug> --email <email> --password <password> [--name <display-name>] [--keep-server-admin]
+#   ./bootstrap-tenant.sh <tenant-slug> --email <email> [--password-stdin] [--name <display-name>] [--keep-server-admin]
+#
+# The admin password is read from stdin (--password-stdin) or from the
+# RELVO_BOOTSTRAP_PASSWORD environment variable, never from argv, so it does not
+# show up in the process list.
 
 set -euo pipefail
 
 TENANTS_DIR="${RELVO_TENANTS_DIR:-/tmp/relvo-tenants}"
 PG_CONTAINER="${RELVO_PG_CONTAINER:-relvo-cell-pg}"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# Shared strict tenant-slug validation (3-32 char lowercase DNS label, not reserved).
+# shellcheck source=deploy/tenant/lib-tenant-slug.sh
+source "$SCRIPT_DIR/lib-tenant-slug.sh"
 
 if [[ -n "${DOCKER_CMD:-}" ]]; then
-  DOCKER=(${DOCKER_CMD})
+  read -r -a DOCKER <<< "$DOCKER_CMD"
 elif docker info >/dev/null 2>&1; then
   DOCKER=(docker)
 elif sudo -n docker info >/dev/null 2>&1; then
@@ -29,7 +38,8 @@ else
 fi
 
 usage() {
-  echo "Usage: $0 <tenant-slug> --email <email> --password <password> [--name <display-name>] [--keep-server-admin]" >&2
+  echo "Usage: $0 <tenant-slug> --email <email> [--password-stdin] [--name <display-name>] [--keep-server-admin]" >&2
+  echo "Password: pass --password-stdin (read from stdin) or set RELVO_BOOTSTRAP_PASSWORD." >&2
   exit 2
 }
 
@@ -41,11 +51,15 @@ ADMIN_EMAIL=""
 ADMIN_PASSWORD=""
 DISPLAY_NAME=""
 KEEP_SERVER_ADMIN="false"
+PASSWORD_STDIN="false"
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --email) ADMIN_EMAIL="$2"; shift 2 ;;
-    --password) ADMIN_PASSWORD="$2"; shift 2 ;;
+    --password)
+      echo "ERROR: --password puts the password in the process list (argv). Use --password-stdin or set RELVO_BOOTSTRAP_PASSWORD instead." >&2
+      exit 2 ;;
+    --password-stdin) PASSWORD_STDIN="true"; shift 1 ;;
     --name) DISPLAY_NAME="$2"; shift 2 ;;
     --keep-server-admin) KEEP_SERVER_ADMIN="true"; shift 1 ;;
     -h|--help) usage ;;
@@ -53,6 +67,13 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
+relvo_validate_slug "$TENANT_SLUG" || exit 1
+
+if [[ "$PASSWORD_STDIN" == "true" ]]; then
+  IFS= read -r ADMIN_PASSWORD || true
+elif [[ -n "${RELVO_BOOTSTRAP_PASSWORD:-}" ]]; then
+  ADMIN_PASSWORD="$RELVO_BOOTSTRAP_PASSWORD"
+fi
 [[ -n "$ADMIN_EMAIL" && -n "$ADMIN_PASSWORD" ]] || usage
 DISPLAY_NAME="${DISPLAY_NAME:-$TENANT_SLUG}"
 
@@ -71,10 +92,16 @@ fi
 
 METADATA_URL="http://127.0.0.1:${TENANT_PORT}/metadata"
 
-BOOTSTRAP_JSON=$(python3 - "$METADATA_URL" "$SERVER_URL" "$ADMIN_EMAIL" "$ADMIN_PASSWORD" "$DISPLAY_NAME" <<'PY'
-import json, sys, urllib.request, urllib.error
+BOOTSTRAP_JSON=$(RELVO_BS_META_URL="$METADATA_URL" RELVO_BS_SERVER_URL="$SERVER_URL" \
+  RELVO_BS_EMAIL="$ADMIN_EMAIL" RELVO_BS_PASSWORD="$ADMIN_PASSWORD" RELVO_BS_NAME="$DISPLAY_NAME" \
+  python3 - <<'PY'
+import json, os, urllib.request, urllib.error
 
-meta_url, server_url, email, password, display_name = sys.argv[1:6]
+meta_url = os.environ["RELVO_BS_META_URL"]
+server_url = os.environ["RELVO_BS_SERVER_URL"]
+email = os.environ["RELVO_BS_EMAIL"]
+password = os.environ["RELVO_BS_PASSWORD"]
+display_name = os.environ["RELVO_BS_NAME"]
 
 def gql(query, variables=None, token=None):
     payload = json.dumps({"query": query, "variables": variables or {}}).encode("utf-8")
@@ -197,26 +224,48 @@ print(json.dumps({
 PY
 )
 
-USER_ID=$(python3 -c 'import json,sys; print(json.loads(sys.argv[1])["userId"])' "$BOOTSTRAP_JSON")
-ACCESS_TOKEN=$(python3 -c 'import json,sys; print(json.loads(sys.argv[1])["accessToken"])' "$BOOTSTRAP_JSON")
+USER_ID=$(RELVO_BS_JSON="$BOOTSTRAP_JSON" python3 -c 'import json,os; print(json.loads(os.environ["RELVO_BS_JSON"])["userId"])')
+ACCESS_TOKEN=$(RELVO_BS_JSON="$BOOTSTRAP_JSON" python3 -c 'import json,os; print(json.loads(os.environ["RELVO_BS_JSON"])["accessToken"])')
+
+# The user id is interpolated into SQL below; accept only a canonical UUID.
+if ! [[ "$USER_ID" =~ ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$ ]]; then
+  echo "ERROR: Bootstrap returned a user id that is not a UUID; refusing to continue." >&2
+  exit 1
+fi
 
 # Step 6: Revoke server-level admin panel & impersonation flags on customer user (default)
 SERVER_ADMIN_REVOKED="false"
 if [[ "$KEEP_SERVER_ADMIN" != "true" ]]; then
-  "${DOCKER[@]}" exec -i "$PG_CONTAINER" psql -v ON_ERROR_STOP=1 -U "${RELVO_PG_ADMIN_USER:-relvo_admin}" -d "$PG_DATABASE_NAME" >/dev/null <<SQL
-UPDATE core."user"
-SET "canAccessFullAdminPanel" = false,
-    "canImpersonate" = false
-WHERE id = '$USER_ID';
+  UPDATED=$("${DOCKER[@]}" exec -i "$PG_CONTAINER" psql -v ON_ERROR_STOP=1 -tA -U "${RELVO_PG_ADMIN_USER:-relvo_admin}" -d "$PG_DATABASE_NAME" <<SQL
+WITH upd AS (
+  UPDATE core."user"
+  SET "canAccessFullAdminPanel" = false,
+      "canImpersonate" = false
+  WHERE id = '$USER_ID'
+  RETURNING 1
+)
+SELECT count(*) FROM upd;
 SQL
+)
+  if [[ "$UPDATED" != "1" ]]; then
+    echo "ERROR: Server-admin revocation updated '$UPDATED' rows for user $USER_ID (expected 1); failing closed." >&2
+    exit 1
+  fi
   SERVER_ADMIN_REVOKED="true"
 fi
 
 # Verify final state via published /metadata GraphQL API
-FINAL_JSON=$(python3 - "$METADATA_URL" "$SERVER_URL" "$ACCESS_TOKEN" "$BOOTSTRAP_JSON" "$SERVER_ADMIN_REVOKED" "$TENANT_SLUG" <<'PY'
-import json, sys, urllib.request
+FINAL_JSON=$(RELVO_BS_META_URL="$METADATA_URL" RELVO_BS_SERVER_URL="$SERVER_URL" RELVO_BS_TOKEN="$ACCESS_TOKEN" \
+  RELVO_BS_JSON="$BOOTSTRAP_JSON" RELVO_BS_REVOKED="$SERVER_ADMIN_REVOKED" RELVO_BS_SLUG="$TENANT_SLUG" \
+  python3 - <<'PY'
+import json, os, urllib.request
 
-meta_url, server_url, token, boot_str, revoked, slug = sys.argv[1:7]
+meta_url = os.environ["RELVO_BS_META_URL"]
+server_url = os.environ["RELVO_BS_SERVER_URL"]
+token = os.environ["RELVO_BS_TOKEN"]
+boot_str = os.environ["RELVO_BS_JSON"]
+revoked = os.environ["RELVO_BS_REVOKED"]
+slug = os.environ["RELVO_BS_SLUG"]
 boot = json.loads(boot_str)
 payload = json.dumps({"query": "query { currentUser { id email canAccessFullAdminPanel canImpersonate currentWorkspace { id displayName activationStatus } } }"}).encode("utf-8")
 req = urllib.request.Request(meta_url, data=payload, headers={"Content-Type": "application/json", "Origin": server_url, "Authorization": f"Bearer {token}"}, method="POST")
@@ -239,5 +288,18 @@ out = {
 print(json.dumps(out, indent=2))
 PY
 )
+
+
+# Fail closed: unless the operator explicitly asked to keep server admin, both
+# server-level flags must be false in the database AND as seen through the API.
+if [[ "$KEEP_SERVER_ADMIN" != "true" ]]; then
+  DB_FLAGS=$("${DOCKER[@]}" exec -i "$PG_CONTAINER" psql -v ON_ERROR_STOP=1 -tA -U "${RELVO_PG_ADMIN_USER:-relvo_admin}" -d "$PG_DATABASE_NAME" \
+    -c "SELECT \"canAccessFullAdminPanel\"::text || ',' || \"canImpersonate\"::text FROM core.\"user\" WHERE id = '$USER_ID'")
+  API_FLAGS=$(RELVO_BS_FINAL="$FINAL_JSON" python3 -c 'import json,os; d=json.loads(os.environ["RELVO_BS_FINAL"]); print(str(d["finalCanAccessFullAdminPanel"]).lower() + "," + str(d["finalCanImpersonate"]).lower())')
+  if [[ "$DB_FLAGS" != "false,false" || "$API_FLAGS" != "false,false" ]]; then
+    echo "ERROR: Server-admin flags are not revoked (db='$DB_FLAGS', api='$API_FLAGS'); failing closed." >&2
+    exit 1
+  fi
+fi
 
 echo "$FINAL_JSON"

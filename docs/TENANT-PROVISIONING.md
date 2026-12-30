@@ -24,6 +24,7 @@ Every provisioned tenant runs unmodified Twenty `v2.76.0` with:
 - Unique 256-bit `APP_SECRET` per tenant
 - Dedicated PostgreSQL database `relvo_t_<id>` and restricted role `role_t_<id>` (`NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT`) with `PUBLIC` `CONNECT` revoked on all databases
 - Dedicated Redis DB index (`REDIS_URL=redis://...:6379/<db>`) and `REDIS_CACHE_PREFIX=relvo_t_<id>:`
+- **Shared Redis DB indexes are not a tenant-isolation boundary.** All tenants on a shared Redis use the same Redis server without per-tenant Redis ACLs, and any client that can reach that Redis can `SELECT` another tenant's DB index. The DB index and `REDIS_CACHE_PREFIX` only separate keys for well-behaved clients; they do not stop a compromised tenant container from reading or flushing another tenant's Redis data. `provision-tenant.sh` refuses an explicit `--redis-db` already used by another tenant in the same tenants directory (and picks the next free index when none is given), which prevents accidental collisions and cross-tenant `FLUSHDB` on destroy, but is not an access control. Treat shared Redis as trusted cell infrastructure; use a dedicated Redis instance (or Redis ACL users) where stronger isolation is required.
 - Dedicated storage configuration (`STORAGE_TYPE=local` in local sandbox; `STORAGE_TYPE=S_3` with a dedicated per-tenant R2 bucket in production)
 
 ---

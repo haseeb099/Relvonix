@@ -22,9 +22,16 @@ PG_ADMIN_USER="${RELVO_PG_ADMIN_USER:-relvo_admin}"
 CELL_NETWORK="${RELVO_CELL_NETWORK:-relvo-cell-data}"
 IMAGE_TAG="${TWENTY_IMAGE_TAG:-v2.76.0}"
 
+# Shared strict tenant-slug validation (3-32 char lowercase DNS label, not reserved).
+# shellcheck source=deploy/tenant/lib-tenant-slug.sh
+source "$SCRIPT_DIR/lib-tenant-slug.sh"
+
+# Generated secret files must never be group/world readable, even briefly.
+umask 077
+
 # Detect docker command
 if [[ -n "${DOCKER_CMD:-}" ]]; then
-  DOCKER=(${DOCKER_CMD})
+  read -r -a DOCKER <<< "$DOCKER_CMD"
 elif docker info >/dev/null 2>&1; then
   DOCKER=(docker)
 elif sudo -n docker info >/dev/null 2>&1; then
@@ -45,12 +52,13 @@ shift
 
 TENANT_PORT=""
 REDIS_DB=""
+REDIS_DB_REQUESTED=""
 SERVER_URL=""
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --port) TENANT_PORT="$2"; shift 2 ;;
-    --redis-db) REDIS_DB="$2"; shift 2 ;;
+    --redis-db) REDIS_DB="$2"; REDIS_DB_REQUESTED="$2"; shift 2 ;;
     --server-url) SERVER_URL="$2"; shift 2 ;;
     -h|--help) usage ;;
     *) echo "ERROR: Unknown argument: $1" >&2; usage ;;
@@ -58,18 +66,7 @@ while [[ $# -gt 0 ]]; do
 done
 
 # 1. Validate tenant slug (DNS label, 3-32 chars, not reserved)
-if ! [[ "$TENANT_SLUG" =~ ^[a-z0-9]([a-z0-9-]{1,30}[a-z0-9])?$ ]]; then
-  echo "ERROR: Invalid tenant slug '$TENANT_SLUG'. Must be a lowercase DNS label (3-32 chars, [a-z0-9-])." >&2
-  exit 1
-fi
-
-RESERVED_SLUGS="app admin api apps docs status www mail billing support relvo relvonix auth login"
-for r in $RESERVED_SLUGS; do
-  if [[ "$TENANT_SLUG" == "$r" ]]; then
-    echo "ERROR: Tenant slug '$TENANT_SLUG' is reserved." >&2
-    exit 1
-  fi
-done
+relvo_validate_slug "$TENANT_SLUG" || exit 1
 
 PG_IDENT="${TENANT_SLUG//-/_}"
 DB_NAME="relvo_t_${PG_IDENT}"
@@ -105,28 +102,87 @@ fi
 # 3. Idempotently allocate/load per-tenant .env
 TENANT_DIR="$TENANTS_DIR/$TENANT_SLUG"
 TENANT_ENV="$TENANT_DIR/.env"
-mkdir -p "$TENANT_DIR"
-chmod 700 "$TENANT_DIR"
+
+# Find another tenant in this tenants dir that already uses Redis DB index $1.
+# Prints that tenant's slug and returns 0 if found; returns 1 otherwise.
+redis_db_owner() {
+  local want="$1" f other other_db
+  for f in "$TENANTS_DIR"/*/.env; do
+    [[ -f "$f" ]] || continue
+    other="$(basename "$(dirname "$f")")"
+    [[ "$other" == "$TENANT_SLUG" ]] && continue
+    other_db="$(sed -n 's/^REDIS_DB=//p' "$f" | tail -n 1)"
+    if [[ "$other_db" == "$want" ]]; then
+      echo "$other"
+      return 0
+    fi
+  done
+  return 1
+}
+
+redis_db_in_use() {
+  local want="$1" f other_db
+  for f in "$TENANTS_DIR"/*/.env; do
+    [[ -f "$f" ]] || continue
+    other_db="$(sed -n 's/^REDIS_DB=//p' "$f" | tail -n 1)"
+    [[ "$other_db" == "$want" ]] && return 0
+  done
+  return 1
+}
 
 if [[ -f "$TENANT_ENV" ]]; then
   echo "[provision] Existing tenant env found at $TENANT_ENV (idempotent reuse)."
+  chmod 600 "$TENANT_ENV"
   # shellcheck disable=SC1090
   source "$TENANT_ENV"
+  if ! [[ "${REDIS_DB:-}" =~ ^([0-9]|1[0-5])$ ]]; then
+    echo "ERROR: Existing tenant env $TENANT_ENV has an invalid REDIS_DB '${REDIS_DB:-}'." >&2
+    exit 1
+  fi
+  if [[ -n "$REDIS_DB_REQUESTED" && "$REDIS_DB_REQUESTED" != "$REDIS_DB" ]]; then
+    echo "ERROR: Tenant '$TENANT_SLUG' already uses Redis DB $REDIS_DB; refusing to change it to $REDIS_DB_REQUESTED on re-provision." >&2
+    exit 1
+  fi
+  if owner="$(redis_db_owner "$REDIS_DB")"; then
+    echo "ERROR: Redis DB $REDIS_DB of tenant '$TENANT_SLUG' is also used by tenant '$owner'. Resolve the collision manually before re-provisioning." >&2
+    exit 1
+  fi
 else
+  if [[ -n "$REDIS_DB" ]] && ! [[ "$REDIS_DB" =~ ^([0-9]|1[0-5])$ ]]; then
+    echo "ERROR: --redis-db must be an integer between 0 and 15." >&2
+    exit 1
+  fi
+  if [[ -z "$REDIS_DB" ]]; then
+    # Preferred index derived from the slug; if taken, pick the next free index (1-15).
+    PREFERRED="$(python3 -c 'import hashlib,sys; h=int(hashlib.sha256(sys.argv[1].encode()).hexdigest(),16); print(1 + (h % 15))' "$TENANT_SLUG")"
+    REDIS_DB=""
+    for i in $(seq 0 14); do
+      cand=$(( (PREFERRED - 1 + i) % 15 + 1 ))
+      if ! redis_db_in_use "$cand"; then
+        REDIS_DB="$cand"
+        break
+      fi
+    done
+    if [[ -z "$REDIS_DB" ]]; then
+      echo "ERROR: No free Redis DB index (1-15) left in $TENANTS_DIR; refusing to provision '$TENANT_SLUG'." >&2
+      exit 1
+    fi
+  elif owner="$(redis_db_owner "$REDIS_DB")"; then
+    echo "ERROR: Redis DB $REDIS_DB is already used by tenant '$owner'; refusing to provision '$TENANT_SLUG' on the same index. Choose another --redis-db." >&2
+    exit 1
+  fi
+
   if [[ -z "$TENANT_PORT" ]]; then
     # Pick a deterministic-ish free port in 18100-18999
     TENANT_PORT="$(python3 -c 'import hashlib,sys; h=int(hashlib.sha256(sys.argv[1].encode()).hexdigest(),16); print(18100 + (h % 800))' "$TENANT_SLUG")"
   fi
-  if [[ -z "$REDIS_DB" ]]; then
-    REDIS_DB="$(python3 -c 'import hashlib,sys; h=int(hashlib.sha256(sys.argv[1].encode()).hexdigest(),16); print(1 + (h % 15))' "$TENANT_SLUG")"
-  fi
-  if ! [[ "$REDIS_DB" =~ ^([0-9]|1[0-5])$ ]]; then
-    echo "ERROR: --redis-db must be an integer between 0 and 15." >&2
-    exit 1
-  fi
   SERVER_URL="${SERVER_URL:-http://127.0.0.1:${TENANT_PORT}}"
   APP_SECRET="$(openssl rand -hex 32)"
   PG_DATABASE_PASSWORD="$(openssl rand -hex 24)"
+
+  # Only now create the tenant directory, so a refusal above leaves nothing behind.
+  mkdir -p "$TENANT_DIR"
+  chmod 700 "$TENANT_DIR"
 
   cat > "$TENANT_ENV" <<EOF
 TWENTY_IMAGE_TAG=$IMAGE_TAG
@@ -188,7 +244,7 @@ SQL
 
 DB_EXISTS=$("${DOCKER[@]}" exec -i "$PG_CONTAINER" psql -tAc "SELECT 1 FROM pg_database WHERE datname = '$DB_NAME'" -U "$RELVO_PG_ADMIN_USER" -d postgres)
 if [[ "$DB_EXISTS" != "1" ]]; then
-  "${DOCKER[@]}" exec -i "$PG_CONTAINER" psql -v ON_ERROR_STOP=1 -U "$RELVO_PG_ADMIN_USER" -d postgres -c "CREATE DATABASE "$DB_NAME" OWNER "$DB_ROLE";"
+  "${DOCKER[@]}" exec -i "$PG_CONTAINER" psql -v ON_ERROR_STOP=1 -U "$RELVO_PG_ADMIN_USER" -d postgres -c "CREATE DATABASE \"$DB_NAME\" OWNER \"$DB_ROLE\";"
 fi
 
 # Lock down DB privileges so ONLY this tenant's role (and admin) can connect
@@ -210,7 +266,7 @@ ELAPSED=0
 while [[ $ELAPSED -lt $MAX_WAIT ]]; do
   if curl -sf "$HEALTH_URL" >/dev/null 2>&1; then
     echo "[provision] Tenant '$TENANT_SLUG' is healthy at $HEALTH_URL (after ${ELAPSED}s)."
-    echo "[provision] Next step: $SCRIPT_DIR/bootstrap-tenant.sh $TENANT_SLUG --email <admin-email> --password <password> --name '<Org Name>'"
+    echo "[provision] Next step: $SCRIPT_DIR/bootstrap-tenant.sh $TENANT_SLUG --email <admin-email> --password-stdin --name '<Org Name>'"
     exit 0
   fi
   sleep 3
