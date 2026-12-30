@@ -41,6 +41,15 @@ The upstream root [README.md](../README.md) is kept unchanged and still describe
 | [ENVIRONMENT-SETUP.md](ENVIRONMENT-SETUP.md) | Verified local development setup on Linux | Draft |
 | [BASELINE-TEST-REPORT.md](BASELINE-TEST-REPORT.md) | Baseline lint, typecheck, unit test and health check results | Draft |
 
+## Independent SaaS control plane (Phase 2 design — Draft)
+
+| Document | Purpose | State |
+| --- | --- | --- |
+| [SAAS-ARCHITECTURE.md](SAAS-ARCHITECTURE.md) | Independent control plane architecture, ERD, API boundaries, provisioning flow, tech stack and migration plan | Draft |
+| [TENANCY.md](TENANCY.md) | Twenty `v2.76.0` multi-workspace source audit, dedicated per-tenant instance design, UK GDPR & EU residency | Draft |
+| [BILLING.md](BILLING.md) | Independent Stripe billing, verified webhooks, idempotency, state machine and entitlements design | Draft |
+| [AUTHORIZATION.md](AUTHORIZATION.md) | Control plane RBAC, zero unrestricted admin access, audited break-glass support grants and security tests | Draft |
+
 ## Planning and decisions
 
 | Document | Purpose | State |
@@ -49,6 +58,9 @@ The upstream root [README.md](../README.md) is kept unchanged and still describe
 | [DEVELOPMENT-PROGRESS.md](DEVELOPMENT-PROGRESS.md) | Progress and evidence log | Draft |
 | [DECISIONS.md](DECISIONS.md) | Decision index | Draft |
 | [adr/0001-fork-and-pin-twenty-v2.76.0.md](adr/0001-fork-and-pin-twenty-v2.76.0.md) | ADR: native GitHub fork pinned at `twenty/v2.76.0` | Accepted by the user |
+| [adr/0002-independent-saas-control-plane-separation.md](adr/0002-independent-saas-control-plane-separation.md) | ADR: independent proprietary SaaS control plane separation | Proposed (Draft) |
+| [adr/0003-dedicated-per-tenant-crm-instances.md](adr/0003-dedicated-per-tenant-crm-instances.md) | ADR: dedicated per-tenant CRM instances over shared multi-workspace | Proposed (Draft) |
+| [adr/0004-stripe-billing-control-plane-provider.md](adr/0004-stripe-billing-control-plane-provider.md) | ADR: Stripe as billing provider in the independent control plane | Proposed (Draft) |
 | [KNOWN-ISSUES.md](KNOWN-ISSUES.md) | Open issues and later decisions | Draft |
 
 ## Not yet in this repository
