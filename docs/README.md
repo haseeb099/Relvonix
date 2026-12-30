@@ -20,7 +20,6 @@ The upstream root [README.md](../README.md) is kept unchanged and still describe
 | [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md) | Dependency licence inventory | Draft, includes Day 2 scan |
 | [LICENSE](../LICENSE) | Upstream licence text (unchanged) | Upstream |
 | [packages/twenty-server/.env.example](../packages/twenty-server/.env.example), [packages/twenty-front/.env.example](../packages/twenty-front/.env.example) | Upstream environment configuration examples; there is no root `.env.example` | Upstream |
-
 | [REBRANDING-PLAN.md](REBRANDING-PLAN.md) | Relvo visual identity, branding inventory and verification | Draft, pending review |
 
 ## Upstream and licensing
@@ -43,6 +42,15 @@ The upstream root [README.md](../README.md) is kept unchanged and still describe
 | [ENVIRONMENT-SETUP.md](ENVIRONMENT-SETUP.md) | Verified local development setup on Linux | Draft |
 | [BASELINE-TEST-REPORT.md](BASELINE-TEST-REPORT.md) | Baseline lint, typecheck, unit test and health check results | Draft |
 
+## Independent SaaS control plane (Phase 2 design — Draft)
+
+| Document | Purpose | State |
+| --- | --- | --- |
+| [SAAS-ARCHITECTURE.md](SAAS-ARCHITECTURE.md) | Independent control plane architecture, ERD, API boundaries, provisioning flow, tech stack and migration plan | Draft |
+| [TENANCY.md](TENANCY.md) | Twenty `v2.76.0` multi-workspace source audit, dedicated per-tenant instance design, UK GDPR & EU residency | Draft |
+| [BILLING.md](BILLING.md) | Independent Stripe billing, verified webhooks, idempotency, state machine and entitlements design | Draft |
+| [AUTHORIZATION.md](AUTHORIZATION.md) | Control plane RBAC, zero unrestricted admin access, audited break-glass support grants and security tests | Draft |
+
 ## Planning and decisions
 
 | Document | Purpose | State |
@@ -51,8 +59,26 @@ The upstream root [README.md](../README.md) is kept unchanged and still describe
 | [DEVELOPMENT-PROGRESS.md](DEVELOPMENT-PROGRESS.md) | Progress and evidence log | Draft |
 | [DECISIONS.md](DECISIONS.md) | Decision index | Draft |
 | [adr/0001-fork-and-pin-twenty-v2.76.0.md](adr/0001-fork-and-pin-twenty-v2.76.0.md) | ADR: native GitHub fork pinned at `twenty/v2.76.0` | Accepted by the user |
+| [adr/0002-independent-saas-control-plane-separation.md](adr/0002-independent-saas-control-plane-separation.md) | ADR: independent proprietary SaaS control plane separation | Proposed (Draft) |
+| [adr/0003-dedicated-per-tenant-crm-instances.md](adr/0003-dedicated-per-tenant-crm-instances.md) | ADR: dedicated per-tenant CRM instances over shared multi-workspace | Proposed (Draft) |
+| [adr/0004-stripe-billing-control-plane-provider.md](adr/0004-stripe-billing-control-plane-provider.md) | ADR: Stripe as billing provider in the independent control plane | Proposed (Draft) |
 | [KNOWN-ISSUES.md](KNOWN-ISSUES.md) | Open issues and later decisions | Draft |
+
+## Deployment and operations (Phase 4 groundwork)
+
+| Document | Purpose | State |
+| --- | --- | --- |
+| [BACKUP-RESTORE.md](BACKUP-RESTORE.md) | Encrypted tenant database backup and restore scripts, local rehearsal evidence, object-storage procedure | DB restore verified locally with synthetic data; R2 not verified |
+| [DEPLOYMENT.md](DEPLOYMENT.md) | Components, environments, tenant deployment outline, Cloudflare TLS/DNS plan | Draft, nothing deployed |
+| [INFRASTRUCTURE.md](INFRASTRUCTURE.md) | Proposed layout, pilot sizing, hardening checklist | Draft, benchmark pending |
+| [MONITORING.md](MONITORING.md) | Health endpoints, checks, alert proposals, Better Stack proposal | Draft |
+| [UPGRADE-AND-ROLLBACK.md](UPGRADE-AND-ROLLBACK.md) | Upgrade, application rollback and restore rollback | Draft, not rehearsed |
+| [RELEASE-CHECKLIST.md](RELEASE-CHECKLIST.md) | Release checklist template for the pilot gate | Draft template |
+| [COMPLIANCE-CHECKLIST.md](COMPLIANCE-CHECKLIST.md) | First-customer gate items with status and evidence | Draft, overall NO-GO |
+| [runbooks/INCIDENT-RESPONSE.md](runbooks/INCIDENT-RESPONSE.md) | Incident severity, steps, breach handling | Draft, not exercised |
+| [runbooks/PRODUCTION-OPERATIONS.md](runbooks/PRODUCTION-OPERATIONS.md) | Daily, weekly and monthly operations | Draft |
+| [../scripts/ops/](../scripts/ops/) | `backup-tenant-db.sh`, `restore-tenant-db.sh` | Verified locally with synthetic data |
 
 ## Not yet in this repository
 
-These documents are planned by the repository documentation standard and are not written yet: `ARCHITECTURE.md`, `CODEBASE-MAP.md`, `DATABASE.md`, `API.md`, `CONFIGURATION.md`, `TESTING.md`, and the SaaS, deployment and operations documents.
+These documents are planned by the repository documentation standard and are not written yet: `ARCHITECTURE.md`, `CODEBASE-MAP.md`, `DATABASE.md`, `API.md`, `CONFIGURATION.md`, `TESTING.md`, and some SaaS, deployment and operations documents (for example `CI-CD.md`, `QA-REPORT.md`, `RELEASE-NOTES.md` and `CUSTOMER-ONBOARDING.md`).
