@@ -18,6 +18,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Pull request template and scoped Cursor rules under `.cursor/rules/`.
 - Day 2 (D02) documentation: local environment setup, baseline test report, third-party dependency licence scan, and the corresponding known issues.
 - Day 6 (D06) independent SaaS control plane design documentation (Draft): `docs/SAAS-ARCHITECTURE.md`, `docs/TENANCY.md`, `docs/BILLING.md`, `docs/AUTHORIZATION.md`, and ADRs 0002–0004 covering control-plane separation, dedicated per-tenant instances, and Stripe billing.
+- Production-readiness groundwork for the Day 25 first-customer gate: encrypted tenant database backup and restore scripts `scripts/ops/backup-tenant-db.sh` and `scripts/ops/restore-tenant-db.sh` with local rehearsal evidence, and draft deployment, infrastructure, monitoring, upgrade/rollback, release, compliance and operations runbook documents.
+
+- Draft UK/EU compliance pack (D24): `docs/DATA-PROTECTION.md`, `docs/ACCESSIBILITY.md`, and `docs/legal/` (privacy notice, terms outline, data processing agreement, subprocessors, cookie policy, acceptable use, outreach and WhatsApp notes, VAT notes), with links from the compliance checklist. All require review; no compliance or certification is claimed.
 
 ### Changed
 

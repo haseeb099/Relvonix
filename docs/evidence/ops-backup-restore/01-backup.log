@@ -1,0 +1,44 @@
+### Environment
+Wed Dec 30 09:58:07 UTC 2026
+pg_dump (PostgreSQL) 16.16 (Debian 16.16-1.pgdg13+1)
+psql (PostgreSQL) 16.16 (Debian 16.16-1.pgdg13+1)
+gpg (GnuPG) 2.4.7
+sha256sum (GNU coreutils) 9.7
+server: PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+
+### 1. Backup (public-key encryption)
+[2026-12-30T09:58:07Z] dumping database 'relvo_t_demo' for tenant 'demo'
+[2026-12-30T09:58:08Z] encrypting
+[2026-12-30T09:58:08Z] backup written: backups/demo-20261230T095807Z.dump.gpg (85288 bytes) in 0.40s
+[2026-12-30T09:58:08Z] checksum: 785c4653e3e73a43ee83d8db993ae2a49fca534565c082a5a22cd62e552563f7  demo-20261230T095807Z.dump.gpg
+[2026-12-30T09:58:08Z] applying retention: delete sets older than 30 days, keep at least 3 newest
+[2026-12-30T09:58:08Z] retention: 1 set(s) present before retention
+backup exit=0 wall_seconds=0.47
+
+### Backup artefacts
+total 92
+-rw------- 1 box box 85288 Dec 30 09:58 demo-20261230T095807Z.dump.gpg
+-rw------- 1 box box    97 Dec 30 09:58 demo-20261230T095807Z.dump.gpg.sha256
+-rw------- 1 box box   350 Dec 30 09:58 demo-20261230T095807Z.manifest
+
+format=relvo-tenant-backup-v1
+tenant=demo
+source_db=relvo_t_demo
+created_utc=20261230T095807Z
+pg_dump_version=16.16
+server_version=16.16 (Debian 16.16-1.pgdg13+1)
+encryption=gpg-public-key
+artefact=demo-20261230T095807Z.dump.gpg
+[row_counts]
+crm.activity_log	20000
+crm.attachment	600
+crm.company	250
+crm.note	5000
+crm.opportunity	800
+crm.person	2000
+
+785c4653e3e73a43ee83d8db993ae2a49fca534565c082a5a22cd62e552563f7  demo-20261230T095807Z.dump.gpg
+
+### Encrypted file is not readable as a dump:
+--: line 13: xxd: command not found
+pg_restore: error: input file does not appear to be a valid archive

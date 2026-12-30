@@ -51,6 +51,23 @@ The upstream root [README.md](../README.md) is kept unchanged and still describe
 | [BILLING.md](BILLING.md) | Independent Stripe billing, verified webhooks, idempotency, state machine and entitlements design | Draft |
 | [AUTHORIZATION.md](AUTHORIZATION.md) | Control plane RBAC, zero unrestricted admin access, audited break-glass support grants and security tests | Draft |
 
+## Data protection, legal and accessibility (Draft — requires legal review)
+
+All documents in this section are drafts, not legal advice. Customer-facing legal documents must be reviewed by a qualified UK/EU lawyer before use.
+
+| Document | Purpose | State |
+| --- | --- | --- |
+| [DATA-PROTECTION.md](DATA-PROTECTION.md) | Roles, lawful bases, retention, data subject rights, breaches, transfers, DPIAs and records of processing | Draft |
+| [legal/PRIVACY-NOTICE.md](legal/PRIVACY-NOTICE.md) | Privacy notice for account, billing and website data | Draft |
+| [legal/TERMS-OF-SERVICE.md](legal/TERMS-OF-SERVICE.md) | Terms of service outline with key clauses | Draft outline |
+| [legal/DATA-PROCESSING-AGREEMENT.md](legal/DATA-PROCESSING-AGREEMENT.md) | Customer data processing agreement under UK GDPR and EU GDPR Article 28 | Draft |
+| [legal/SUBPROCESSORS.md](legal/SUBPROCESSORS.md) | Planned subprocessors, locations and transfer mechanisms | Draft; no provider approved |
+| [legal/COOKIE-POLICY.md](legal/COOKIE-POLICY.md) | Cookie policy and pre-publication inventory check | Draft; scan not done |
+| [legal/ACCEPTABLE-USE.md](legal/ACCEPTABLE-USE.md) | Acceptable use policy | Draft |
+| [legal/OUTREACH-AND-WHATSAPP.md](legal/OUTREACH-AND-WHATSAPP.md) | PECR and EU ePrivacy notes for outreach and WhatsApp apps | Draft |
+| [legal/VAT-NOTES.md](legal/VAT-NOTES.md) | UK and EU B2B SaaS VAT notes | Draft; accountant review required |
+| [ACCESSIBILITY.md](ACCESSIBILITY.md) | WCAG 2.2 AA target, unknowns and test plan | Draft; no tests recorded |
+
 ## Planning and decisions
 
 | Document | Purpose | State |
@@ -64,6 +81,21 @@ The upstream root [README.md](../README.md) is kept unchanged and still describe
 | [adr/0004-stripe-billing-control-plane-provider.md](adr/0004-stripe-billing-control-plane-provider.md) | ADR: Stripe as billing provider in the independent control plane | Proposed (Draft) |
 | [KNOWN-ISSUES.md](KNOWN-ISSUES.md) | Open issues and later decisions | Draft |
 
+## Deployment and operations (Phase 4 groundwork)
+
+| Document | Purpose | State |
+| --- | --- | --- |
+| [BACKUP-RESTORE.md](BACKUP-RESTORE.md) | Encrypted tenant database backup and restore scripts, local rehearsal evidence, object-storage procedure | DB restore verified locally with synthetic data; R2 not verified |
+| [DEPLOYMENT.md](DEPLOYMENT.md) | Components, environments, tenant deployment outline, Cloudflare TLS/DNS plan | Draft, nothing deployed |
+| [INFRASTRUCTURE.md](INFRASTRUCTURE.md) | Proposed layout, pilot sizing, hardening checklist | Draft, benchmark pending |
+| [MONITORING.md](MONITORING.md) | Health endpoints, checks, alert proposals, Better Stack proposal | Draft |
+| [UPGRADE-AND-ROLLBACK.md](UPGRADE-AND-ROLLBACK.md) | Upgrade, application rollback and restore rollback | Draft, not rehearsed |
+| [RELEASE-CHECKLIST.md](RELEASE-CHECKLIST.md) | Release checklist template for the pilot gate | Draft template |
+| [COMPLIANCE-CHECKLIST.md](COMPLIANCE-CHECKLIST.md) | First-customer gate items with status and evidence | Draft, overall NO-GO |
+| [runbooks/INCIDENT-RESPONSE.md](runbooks/INCIDENT-RESPONSE.md) | Incident severity, steps, breach handling | Draft, not exercised |
+| [runbooks/PRODUCTION-OPERATIONS.md](runbooks/PRODUCTION-OPERATIONS.md) | Daily, weekly and monthly operations | Draft |
+| [../scripts/ops/](../scripts/ops/) | `backup-tenant-db.sh`, `restore-tenant-db.sh` | Verified locally with synthetic data |
+
 ## Not yet in this repository
 
-These documents are planned by the repository documentation standard and are not written yet: `ARCHITECTURE.md`, `CODEBASE-MAP.md`, `DATABASE.md`, `API.md`, `CONFIGURATION.md`, `REBRANDING-PLAN.md`, `TESTING.md`, and the SaaS, deployment and operations documents.
+These documents are planned by the repository documentation standard and are not written yet: `ARCHITECTURE.md`, `CODEBASE-MAP.md`, `DATABASE.md`, `API.md`, `CONFIGURATION.md`, `REBRANDING-PLAN.md`, `TESTING.md`, and some SaaS, deployment and operations documents (for example `CI-CD.md`, `QA-REPORT.md`, `RELEASE-NOTES.md` and `CUSTOMER-ONBOARDING.md`).
