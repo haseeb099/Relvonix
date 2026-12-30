@@ -17,6 +17,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 
 - The root `AGENTS.md` symlink to `CLAUDE.md` is replaced by the Relvo `AGENTS.md`. `CLAUDE.md` is unchanged.
-
-### Changed
-- \`develop\` no longer enforces an approving GitHub review count, following the owner's decision on 30 Dec 2026. An independent review and owner authorization are still required; \`main\` still requires one approving review.
+- `develop` no longer enforces an approving GitHub review count, following the owner's decision on 30 Dec 2026. An independent review and owner authorization are still required; `main` still requires one approving review.
