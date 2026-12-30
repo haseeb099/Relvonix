@@ -212,7 +212,6 @@ export default defineConfig(({ mode }) => {
         '@react-spring/web',
         'd3-shape',
         '@tiptap/pm/tables',
-        '@calcom/embed-react',
         // Loaded by variable locale, so a new one would miss CI's cached optimizer output
         'date-fns/locale/*',
       ],
