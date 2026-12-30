@@ -206,8 +206,8 @@ export class FlatRoleApplicationValidatorService {
     ) {
       errors.push({
         code: PermissionsExceptionCode.INVALID_ARG,
-        message: t`The Twenty standard application cannot have a role application entry`,
-        userFriendlyMessage: msg`Twenty's own permissions are set on the role itself`,
+        message: t`The Relvo standard application cannot have a role application entry`,
+        userFriendlyMessage: msg`Relvo's own permissions are set on the role itself`,
       });
     }
 

@@ -10,12 +10,12 @@ import { SettingsPageLayout } from '@/settings/components/layout/SettingsPageLay
 import { styled } from '@linaria/react';
 import { Section } from 'twenty-ui/components/layout';
 import {
-  IconBrandX,
+  IconInfoCircle,
   IconBriefcase,
   IconTransform,
+  IconWorld,
   type IconComponent,
 } from 'twenty-ui/icon';
-import { useIcons } from 'twenty-ui/icon/provider';
 import { RELVO_BRAND } from 'twenty-shared/constants';
 import { SettingsPath } from 'twenty-shared/types';
 import { getSettingsPath } from 'twenty-shared/utils';
@@ -55,21 +55,18 @@ export const SettingsCommunity = () => {
   const { t } = useLingui();
   const theme = useTheme();
   const pageLabel = t(SETTINGS_COMMUNITY_PAGE.label);
-  const { getIcon } = useIcons();
-  const IconBrandDiscord = getIcon('IconBrandDiscord');
-
   const socialLinks: SettingsCommunityLink[] = [
     {
-      href: 'https://discord.com/invite/cx5n4Jzs57',
-      Icon: IconBrandDiscord,
+      href: RELVO_BRAND.websiteUrl,
+      Icon: IconWorld,
       iconColor: themeCssVariables.color.blue9,
-      cardTitle: t`Join our Discord`,
+      cardTitle: t`Visit the Relvo website`,
     },
     {
-      href: 'https://x.com/twentycrm',
-      Icon: IconBrandX,
+      href: RELVO_BRAND.docsUrl,
+      Icon: IconInfoCircle,
       iconColor: themeCssVariables.font.color.primary,
-      cardTitle: t`Follow us on X`,
+      cardTitle: t`Read the Relvo documentation`,
     },
   ];
 
@@ -134,17 +131,17 @@ export const SettingsCommunity = () => {
                 COMMUNITY_SECTIONS[SETTINGS_COMMUNITY_SECTION_IDS.PARTNERS]
                   .label,
               )}
-              description={t`Hire a partner to help you implement and customize Relvo.`}
+              description={t`Visit the Relvo website to learn more about implementing and customizing Relvo.`}
             />
             <SettingsCard
-              href="https://twenty.com/partners/list"
+              href={RELVO_BRAND.websiteUrl}
               Icon={
                 <IconBriefcase
                   size={theme.icon.size.md}
                   stroke={theme.icon.stroke.sm}
                 />
               }
-              title={t`Browse partners`}
+              title={t`Visit the Relvo website`}
             />
           </Section.Root>
         </SettingsSectionAnchor>

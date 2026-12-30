@@ -2,7 +2,9 @@ import { isVerifiedOAuthClientName } from 'src/engine/core-modules/application/a
 
 describe('isVerifiedOAuthClientName', () => {
   it.each([
-    'Twenty CLI',
+    'Relvo CLI',
+    '  relvo cli ',
+    'RE​LVO CLI',
     '  twenty cli ',
     'TWENTY CLI',
     'Twenty  CLI',

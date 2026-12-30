@@ -61,7 +61,7 @@ export class McpAppService {
           name: 'front-component',
           title: 'Front component',
           description:
-            'A Twenty front component, served as an MCP App for the tools that display it',
+            'A Relvo front component, served as an MCP App for the tools that display it',
           mimeType: RESOURCE_MIME_TYPE,
         },
       ],

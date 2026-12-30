@@ -162,16 +162,17 @@ describe('SettingsPrivacy', () => {
     window.PointerEvent ??= MouseEvent as typeof PointerEvent;
   });
 
-  it('presents compliance, AI controls and sharing on Twenty Cloud', () => {
+  it('presents compliance, AI controls and sharing on Relvo Cloud', () => {
     renderSettingsPrivacy({
       isMultiWorkspaceEnabled: true,
       aiModels: [EU_ZERO_DATA_RETENTION_MODEL],
     });
 
     expect(screen.getByText('Data Processing Agreement')).toBeInTheDocument();
+    expect(screen.queryByText('SOC 2')).not.toBeInTheDocument();
     expect(screen.getByText('Processing region')).toBeInTheDocument();
     expect(screen.getByText('Zero data retention')).toBeInTheDocument();
-    expect(screen.getByText('Help improve Twenty')).toBeInTheDocument();
+    expect(screen.getByText('Help improve Relvo')).toBeInTheDocument();
     expect(screen.getByText('Allow Support Team Access')).toBeInTheDocument();
     expect(screen.getByText('AWS, Frankfurt, Germany')).toBeInTheDocument();
     expect(
@@ -192,7 +193,7 @@ describe('SettingsPrivacy', () => {
     expect(
       screen.queryByText('Data Processing Agreement'),
     ).not.toBeInTheDocument();
-    expect(screen.queryByText('Help improve Twenty')).not.toBeInTheDocument();
+    expect(screen.queryByText('Help improve Relvo')).not.toBeInTheDocument();
   });
 
   it('hides AI controls when no model states a residency or retention', () => {
@@ -302,7 +303,7 @@ describe('SettingsPrivacy', () => {
       screen.getByRole('switch', { name: 'Zero data retention' }),
     );
     await userEvent.click(
-      screen.getByRole('switch', { name: 'Help improve Twenty' }),
+      screen.getByRole('switch', { name: 'Help improve Relvo' }),
     );
 
     expect(onUpdateWorkspace).toHaveBeenCalledTimes(1);

@@ -11,8 +11,12 @@ const normalizeClientName = (name: string): string =>
 export const isVerifiedOAuthClientName = (name: string): boolean => {
   const normalizedName = normalizeClientName(name);
 
-  return VERIFIED_OAUTH_CLIENTS.some(
-    (verifiedClient) =>
-      normalizeClientName(verifiedClient.name) === normalizedName,
+  // Keep the upstream CLI name reserved as well, to prevent impersonation.
+  return (
+    normalizedName === normalizeClientName('Twenty CLI') ||
+    VERIFIED_OAUTH_CLIENTS.some(
+      (verifiedClient) =>
+        normalizeClientName(verifiedClient.name) === normalizedName,
+    )
   );
 };

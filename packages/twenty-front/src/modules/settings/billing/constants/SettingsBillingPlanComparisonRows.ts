@@ -638,7 +638,7 @@ export const SETTINGS_BILLING_PLAN_COMPARISON_ROWS = [
     type: 'feature',
   },
   {
-    featureLabel: msg`Subdomain (yourco.twenty.com)`,
+    featureLabel: msg`Subdomain (yourco.relvonix.com)`,
     plans: {
       [BillingPlanKey.ENTERPRISE]: { kind: 'included' },
       [BillingPlanKey.ENTERPRISE_V2]: { kind: 'included' },
