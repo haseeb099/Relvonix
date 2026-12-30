@@ -50,6 +50,23 @@ The upstream root [README.md](../README.md) is kept unchanged and still describe
 | [BILLING.md](BILLING.md) | Independent Stripe billing, verified webhooks, idempotency, state machine and entitlements design | Draft |
 | [AUTHORIZATION.md](AUTHORIZATION.md) | Control plane RBAC, zero unrestricted admin access, audited break-glass support grants and security tests | Draft |
 
+## Data protection, legal and accessibility (Draft — requires legal review)
+
+All documents in this section are drafts, not legal advice. Customer-facing legal documents must be reviewed by a qualified UK/EU lawyer before use.
+
+| Document | Purpose | State |
+| --- | --- | --- |
+| [DATA-PROTECTION.md](DATA-PROTECTION.md) | Roles, lawful bases, retention, data subject rights, breaches, transfers, DPIAs and records of processing | Draft |
+| [legal/PRIVACY-NOTICE.md](legal/PRIVACY-NOTICE.md) | Privacy notice for account, billing and website data | Draft |
+| [legal/TERMS-OF-SERVICE.md](legal/TERMS-OF-SERVICE.md) | Terms of service outline with key clauses | Draft outline |
+| [legal/DATA-PROCESSING-AGREEMENT.md](legal/DATA-PROCESSING-AGREEMENT.md) | Customer data processing agreement under UK GDPR and EU GDPR Article 28 | Draft |
+| [legal/SUBPROCESSORS.md](legal/SUBPROCESSORS.md) | Planned subprocessors, locations and transfer mechanisms | Draft; no provider approved |
+| [legal/COOKIE-POLICY.md](legal/COOKIE-POLICY.md) | Cookie policy and pre-publication inventory check | Draft; scan not done |
+| [legal/ACCEPTABLE-USE.md](legal/ACCEPTABLE-USE.md) | Acceptable use policy | Draft |
+| [legal/OUTREACH-AND-WHATSAPP.md](legal/OUTREACH-AND-WHATSAPP.md) | PECR and EU ePrivacy notes for outreach and WhatsApp apps | Draft |
+| [legal/VAT-NOTES.md](legal/VAT-NOTES.md) | UK and EU B2B SaaS VAT notes | Draft; accountant review required |
+| [ACCESSIBILITY.md](ACCESSIBILITY.md) | WCAG 2.2 AA target, unknowns and test plan | Draft; no tests recorded |
+
 ## Planning and decisions
 
 | Document | Purpose | State |
