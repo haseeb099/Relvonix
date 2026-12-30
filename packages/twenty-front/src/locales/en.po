@@ -780,11 +780,6 @@ msgstr "{blockLabel} style"
 msgid "{browser} on {operatingSystem}"
 msgstr "{browser} on {operatingSystem}"
 
-#. js-lingui-id: uKNXVv
-#: src/modules/getting-started/components/GettingStartedBookCallSummary.tsx
-msgid "{callDurationMinutes} min"
-msgstr "{callDurationMinutes} min"
-
 #. js-lingui-id: p8aaxP
 #: src/modules/onboarding/components/free-credits/OnboardingFreeCreditsPopoverContent.tsx
 msgid "{callRecordingHours, plural, one {{formattedCallRecordingHours} hour} other {{formattedCallRecordingHours} hours}}"
@@ -5696,7 +5691,6 @@ msgstr "B"
 #: src/modules/spreadsheet-import/components/StepNavigationButton.tsx
 #: src/modules/workflow/workflow-steps/components/WorkflowDropdownStepOutputItems.tsx
 #: src/modules/workflow/workflow-variables/components/WorkflowVariablesDropdownStepItems.tsx
-#: src/pages/onboarding/BookCall.tsx
 msgid "Back"
 msgstr "Back"
 
@@ -6046,21 +6040,6 @@ msgstr "Body Input"
 msgid "Bold"
 msgstr "Bold"
 
-#. js-lingui-id: MgiiPI
-#: src/modules/onboarding/components/BookCallStepBody.tsx
-msgid "Book a 15-minute call and we'll help you get your workspace production-ready."
-msgstr "Book a 15-minute call and we'll help you get your workspace production-ready."
-
-#. js-lingui-id: MkvsWx
-#: src/modules/getting-started/components/GettingStartedBookCallAction.tsx
-msgid "Book a call"
-msgstr "Book a call"
-
-#. js-lingui-id: 2yl5lQ
-#: src/pages/onboarding/UpgradeFreeTrial.tsx
-msgid "Book a Call"
-msgstr "Book a Call"
-
 #. js-lingui-id: bOwPjT
 #: src/modules/workflow/workflow-steps/workflow-actions/ai-agent-action/constants/OutputFieldTypeOptions.ts
 msgid "Boolean"
@@ -6296,10 +6275,10 @@ msgstr "by {author}"
 msgid "by {trimmedAuthor}"
 msgstr "by {trimmedAuthor}"
 
-#. js-lingui-id: gynnGv
+#. js-lingui-id: JCaemm
 #: src/modules/auth/sign-in-up/components/FooterNote.tsx
-msgid "By using Twenty, you agree to the <0>Terms of Service</0> and <1>Privacy Policy</1>."
-msgstr "By using Twenty, you agree to the <0>Terms of Service</0> and <1>Privacy Policy</1>."
+msgid "By using Relvo, you agree to the <0>Terms of Service</0> and <1>Privacy Policy</1>."
+msgstr "By using Relvo, you agree to the <0>Terms of Service</0> and <1>Privacy Policy</1>."
 
 #. js-lingui-id: Yx41df
 #: src/modules/auth/sign-in-up/components/FooterNote.tsx
@@ -7220,7 +7199,6 @@ msgid "Choose {intervalAdjective} credits"
 msgstr "Choose {intervalAdjective} credits"
 
 #. js-lingui-id: HC7flO
-#: src/modules/getting-started/components/GettingStartedBookCallAction.tsx
 #: src/modules/ui/input/components/internal/date/components/DatePickerCalendar.tsx
 msgid "Choose a date"
 msgstr "Choose a date"
@@ -16073,7 +16051,6 @@ msgid "Gets this record only: their role can't access {objectLabelPlural}"
 msgstr "Gets this record only: their role can't access {objectLabelPlural}"
 
 #. js-lingui-id: 7hktsm
-#: src/modules/getting-started/components/GettingStartedBookCallAction.tsx
 #: src/modules/getting-started/components/GettingStartedOpenedSection.tsx
 #: src/modules/getting-started/components/GettingStartedSidebarCard.tsx
 #: src/modules/getting-started/components/GettingStartedSidebarCard.tsx
@@ -16734,10 +16711,10 @@ msgstr "High"
 msgid "Highlighted quotation"
 msgstr "Highlighted quotation"
 
-#. js-lingui-id: 1ETc0T
+#. js-lingui-id: o56sHL
 #: src/pages/settings/community/SettingsCommunity.tsx
-msgid "Hire a partner to help you implement and customize Twenty."
-msgstr "Hire a partner to help you implement and customize Twenty."
+msgid "Hire a partner to help you implement and customize Relvo."
+msgstr "Hire a partner to help you implement and customize Relvo."
 
 #. js-lingui-id: i0qMbr
 #: src/modules/ai-chat/instance/components/AiChatNewThreadPageActions.tsx
@@ -17260,10 +17237,10 @@ msgstr "Import only selected folders/labels"
 msgid "Import or add the MCP configuration from JetBrains settings."
 msgstr "Import or add the MCP configuration from JetBrains settings."
 
-#. js-lingui-id: LHHO6e
+#. js-lingui-id: hbEJws
 #: src/modules/getting-started/constants/GettingStartedImportPrompt.ts
-msgid "Import the attached files into Twenty. Work out which records they contain and shape the workspace around them: reuse the objects and fields that fit, add the ones that are missing, then create the records and link them together."
-msgstr "Import the attached files into Twenty. Work out which records they contain and shape the workspace around them: reuse the objects and fields that fit, add the ones that are missing, then create the records and link them together."
+msgid "Import the attached files into Relvo. Work out which records they contain and shape the workspace around them: reuse the objects and fields that fit, add the ones that are missing, then create the records and link them together."
+msgstr "Import the attached files into Relvo. Work out which records they contain and shape the workspace around them: reuse the objects and fields that fit, add the ones that are missing, then create the records and link them together."
 
 #. js-lingui-id: vXTVX9
 #: src/pages/onboarding/ImportContacts.tsx
@@ -18471,6 +18448,12 @@ msgstr "Keep executing the next nodes even if this one fails"
 msgid "Keep it"
 msgstr "Keep it"
 
+#. js-lingui-id: rSn62E
+#: src/modules/getting-started/components/GettingStartedKeepPlanButton.tsx
+#: src/modules/getting-started/components/GettingStartedKeepPlanButton.tsx
+msgid "Keep Relvo"
+msgstr "Keep Relvo"
+
 #. js-lingui-id: AHYRpC
 #: src/modules/settings/unsubscribers/utils/getUnsubscribePageTrackingCopy.ts
 msgid "Keep tracking my clicks"
@@ -18485,12 +18468,6 @@ msgstr "Keep tracking my opens"
 #: src/modules/settings/unsubscribers/utils/getUnsubscribePageTrackingCopy.ts
 msgid "Keep tracking my opens and clicks"
 msgstr "Keep tracking my opens and clicks"
-
-#. js-lingui-id: TOIQKe
-#: src/modules/getting-started/components/GettingStartedKeepPlanButton.tsx
-#: src/modules/getting-started/components/GettingStartedKeepPlanButton.tsx
-msgid "Keep Twenty"
-msgstr "Keep Twenty"
 
 #. js-lingui-id: PIXdFZ
 #: src/modules/settings-form-ai/components/SettingsFormAiKeptFieldEdit.tsx
@@ -20778,7 +20755,6 @@ msgid "month"
 msgstr "month"
 
 #. js-lingui-id: HajiZl
-#: src/modules/getting-started/components/GettingStartedBookCallAction.tsx
 #: src/modules/object-record/object-options-dropdown/components/ObjectOptionsDropdownCalendarViewContent.tsx
 #: src/modules/object-record/object-options-dropdown/components/ObjectOptionsDropdownCustomView.tsx
 #: src/modules/object-record/object-options-dropdown/components/ObjectOptionsDropdownLayoutContent.tsx
@@ -21731,11 +21707,6 @@ msgstr "Next"
 msgid "Next approval"
 msgstr "Next approval"
 
-#. js-lingui-id: hfhtGs
-#: src/modules/getting-started/components/GettingStartedBookCallSummary.tsx
-msgid "Next available"
-msgstr "Next available"
-
 #. js-lingui-id: L0DCk4
 #: src/modules/settings/billing/components/SettingsBillingSubscriptionInfo.tsx
 msgid "Next charge {totalRenewDate}. Invoice amount may vary if you add members or credits between periods"
@@ -21755,11 +21726,6 @@ msgstr "Next invoice {totalRenewDate}. Invoice amount may vary if you add member
 #: src/modules/workflow/workflow-steps/workflow-actions/iterator-action/components/WorkflowIteratorSubStepSwitcher.tsx
 msgid "Next iteration"
 msgstr "Next iteration"
-
-#. js-lingui-id: g8JmSC
-#: src/modules/getting-started/components/GettingStartedBookCallAction.tsx
-msgid "Next month"
-msgstr "Next month"
 
 #. js-lingui-id: 8+lM81
 #: src/modules/object-record/record-calendar/components/RecordCalendarTopBar.tsx
@@ -24573,10 +24539,10 @@ msgstr "Page layouts"
 msgid "Page name"
 msgstr "Page name"
 
-#. js-lingui-id: NRvxzv
+#. js-lingui-id: 8aiRjj
 #: src/pages/not-found/NotFound.tsx
-msgid "Page Not Found | Twenty"
-msgstr "Page Not Found | Twenty"
+msgid "Page Not Found | Relvo"
+msgstr "Page Not Found | Relvo"
 
 #. js-lingui-id: 2OTzV/
 #: src/modules/side-panel/pages/email-block-settings/components/SidePanelEmailPageStylePage.tsx
@@ -25046,20 +25012,10 @@ msgstr "Pick a square PNG, JPEG, GIF or WebP up to {maxSizeInMb} MB."
 msgid "Pick a starting point, then make it yours"
 msgstr "Pick a starting point, then make it yours"
 
-#. js-lingui-id: 8hUAfY
-#: src/modules/getting-started/components/GettingStartedBookCallAction.tsx
-msgid "Pick a time"
-msgstr "Pick a time"
-
 #. js-lingui-id: BypbQt
 #: src/modules/side-panel/pages/snooze-ai-chat/components/SnoozeAiChatUntilDatePicker.tsx
 msgid "Pick a time in the future"
 msgstr "Pick a time in the future"
-
-#. js-lingui-id: aGfbJv
-#: src/modules/getting-started/components/GettingStartedBookCallSummary.tsx
-msgid "Pick a time that suits you"
-msgstr "Pick a time that suits you"
 
 #. js-lingui-id: rV71K7
 #: src/modules/workflow/workflow-steps/workflow-actions/components/WorkflowEditActionEmailBase.tsx
@@ -25469,11 +25425,6 @@ msgstr "Previous file"
 #: src/modules/workflow/workflow-steps/workflow-actions/iterator-action/components/WorkflowIteratorSubStepSwitcher.tsx
 msgid "Previous iteration"
 msgstr "Previous iteration"
-
-#. js-lingui-id: 1xwZj/
-#: src/modules/getting-started/components/GettingStartedBookCallAction.tsx
-msgid "Previous month"
-msgstr "Previous month"
 
 #. js-lingui-id: KaMwgJ
 #: src/modules/object-record/record-calendar/components/RecordCalendarTopBar.tsx
@@ -26777,6 +26728,27 @@ msgstr "Reload validity token"
 #: src/pages/settings/enterprise/SettingsEnterprise.tsx
 msgid "Reloading..."
 msgstr "Reloading..."
+
+#. js-lingui-id: iK2X9T
+#: src/modules/settings/roles/role-permissions/permission-flags/components/SettingsRolePermissionsTwentySection.tsx
+msgid "Relvo"
+msgstr "Relvo"
+
+#. js-lingui-id: /5scSE
+#: src/pages/onboarding/SyncEmails.tsx
+msgid "Relvo adds the people you email and meet, and keeps them up to date without manual data entry."
+msgstr "Relvo adds the people you email and meet, and keeps them up to date without manual data entry."
+
+#. js-lingui-id: imNdYr
+#: src/modules/getting-started/components/step-preview/GettingStartedImportPreview.tsx
+#: src/modules/spreadsheet-import/steps/components/MatchColumnsStep/components/ColumnGrid.tsx
+msgid "Relvo fields"
+msgstr "Relvo fields"
+
+#. js-lingui-id: zLXbNS
+#: src/modules/onboarding/components/OnboardingInviteTeamSkipDialog.tsx
+msgid "Relvo works better with your team"
+msgstr "Relvo works better with your team"
 
 #. js-lingui-id: ptgx5Y
 #: src/modules/settings/billing/components/SettingsBillingCreditsSection.tsx
@@ -30720,6 +30692,17 @@ msgstr "Source"
 msgid "Source code"
 msgstr "Source code"
 
+#. js-lingui-id: PnzsrT
+#: src/modules/auth/sign-in-up/components/FooterNote.tsx
+#: src/utils/i18n/__tests__/dynamicActivate.test.ts
+msgid "Source Code"
+msgstr "Source Code"
+
+#. js-lingui-id: SNQ1eS
+#: src/modules/auth/sign-in-up/components/FooterNote.tsx
+msgid "Source Code & Licence"
+msgstr "Source Code & Licence"
+
 #. js-lingui-id: 5f1fxa
 #: src/pages/settings/accounts/SettingsAccountsNewEmailGroupChannel.tsx
 msgid "Source Email Address"
@@ -31826,11 +31809,6 @@ msgstr "Tabs inside a page layout"
 #: src/pages/settings/applications/components/SettingsClaimApplicationSection.tsx
 msgid "Take ownership of an app you published to npm. Enter its exact package name (or universal identifier) to find it."
 msgstr "Take ownership of an app you published to npm. Enter its exact package name (or universal identifier) to find it."
-
-#. js-lingui-id: gNSS33
-#: src/modules/onboarding/components/BookCallStepBody.tsx
-msgid "Talk to our team"
-msgstr "Talk to our team"
 
 #. js-lingui-id: bcrHWv
 #: src/modules/settings/admin-panel/apps/components/SettingsAdminApps.tsx
@@ -34064,41 +34042,15 @@ msgstr "Turns true into false and false into true."
 msgid "Turquoise"
 msgstr "Turquoise"
 
-#. js-lingui-id: mjtt7m
-#: src/modules/settings/roles/role-permissions/permission-flags/components/SettingsRolePermissionsTwentySection.tsx
-msgid "Twenty"
-msgstr "Twenty"
-
-#. js-lingui-id: 8pmRvi
-#: src/pages/onboarding/SyncEmails.tsx
-msgid "Twenty adds the people you email and meet, and keeps them up to date without manual data entry."
-msgstr "Twenty adds the people you email and meet, and keeps them up to date without manual data entry."
-
 #. js-lingui-id: UXtQTZ
 #: src/modules/settings/privacy/components/SettingsPrivacySafeguards.tsx
 msgid "Twenty Cloud"
 msgstr "Twenty Cloud"
 
-#. js-lingui-id: JnaRPe
-#: src/modules/getting-started/components/step-preview/GettingStartedImportPreview.tsx
-#: src/modules/spreadsheet-import/steps/components/MatchColumnsStep/components/ColumnGrid.tsx
-msgid "Twenty fields"
-msgstr "Twenty fields"
-
 #. js-lingui-id: pNo8xt
 #: src/pages/settings/ai/components/SettingsAiModelsTab.tsx
 msgid "Twenty fills each level with the best model that meets your requirements"
 msgstr "Twenty fills each level with the best model that meets your requirements"
-
-#. js-lingui-id: WGKXUo
-#: src/modules/getting-started/components/GettingStartedBookCallSummary.tsx
-msgid "Twenty team"
-msgstr "Twenty team"
-
-#. js-lingui-id: qUadjH
-#: src/modules/onboarding/components/OnboardingInviteTeamSkipDialog.tsx
-msgid "Twenty works better with your team"
-msgstr "Twenty works better with your team"
 
 #. js-lingui-id: 0F2sI+
 #: src/modules/settings/community/constants/SettingsCommunityPage.ts
@@ -36474,10 +36426,11 @@ msgstr "Weekly personal AI usage reached. Now using workspace credits."
 msgid "weeks"
 msgstr "weeks"
 
-#. js-lingui-id: nTuObL
+#. js-lingui-id: A8NwmC
 #: src/pages/auth/SignInUp.tsx
-msgid "Welcome to Twenty"
-msgstr "Welcome to Twenty"
+#: src/utils/i18n/__tests__/dynamicActivate.test.ts
+msgid "Welcome to Relvo"
+msgstr "Welcome to Relvo"
 
 #. js-lingui-id: t8ZvkC
 #: src/modules/ai-chat/workspace-setup/components/WorkspaceSetupChatPreamble.tsx
@@ -37326,7 +37279,6 @@ msgid "year"
 msgstr "year"
 
 #. js-lingui-id: 3PAU4M
-#: src/modules/getting-started/components/GettingStartedBookCallAction.tsx
 #: src/modules/side-panel/pages/page-layout/utils/getDateGranularityLabel.ts
 #: src/modules/ui/input/components/internal/date/components/DatePickerCalendar.tsx
 msgid "Year"

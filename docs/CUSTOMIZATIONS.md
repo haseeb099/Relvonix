@@ -9,6 +9,9 @@ Relvo keeps changes to upstream files small so upstream syncs stay manageable. N
 | Path | Upstream state at `twenty/v2.76.0` | Relvo change | Reason | Conflict risk on upstream sync |
 | --- | --- | --- | --- | --- |
 | `AGENTS.md` | Symlink to `CLAUDE.md` | Replaced by the Relvo `AGENTS.md`, which points to the unchanged `CLAUDE.md` | Canonical Relvo agent instructions | Low to medium. If upstream changes the symlink or its target, review and keep the Relvo file while carrying over relevant upstream guidance from `CLAUDE.md`. |
+| Relvo branding (D03–D05): customer-facing files listed in [REBRANDING-PLAN.md](REBRANDING-PLAN.md) | Customer-facing Twenty branding in the frontend, PWA manifest, email templates and default email sender | Rebranded as Relvo using `RELVO_BRAND`; added visible "Built on Twenty" attribution and a source-code link. Internal package names, APIs and database identifiers are unchanged | Distinct Relvo visual identity with preserved AGPL and trademark notices | Medium. Prefer resolving upstream changes toward the central brand configuration |
+| Cal.com booking removal: `packages/twenty-front/package.json`, `packages/twenty-front/vite.config.ts`, `packages/twenty-front/src/pages/onboarding/BookCall.tsx`, `UpgradeFreeTrial.tsx`, `GettingStartedCustomStepActions.ts`, the getting-started filter and service in `twenty-server`, and `yarn.lock`; deleted booking-only components and helpers | Twenty sales booking through `@calcom/embed-react` | Removed the booking step, its frontend components and the `twenty-front` dependency; old `/book-call` links redirect to plan selection | Avoid using the Cal.com Commercial License (EE) embed in the Relvo application | Medium. On upstream sync, do not reintroduce the embed or its dependency |
+| English catalogs for twenty-front and twenty-emails, frontend src/utils/i18n/dynamicActivate.ts | English translations used Twenty branding | Compiled Relvo English translations and added English fallbacks for new frontend messages in other locales | Prevent missing translation identifiers and old branding from appearing | Low to medium. Regenerate English catalogs with Lingui after resolving conflicts |
 
 ## New Relvo files
 
@@ -20,6 +23,7 @@ Relvo keeps changes to upstream files small so upstream syncs stay manageable. N
 | `.github/pull_request_template.md` | Relvo PR checklist (upstream has no PR template) |
 | `.github/workflows/upstream-sync.yml` | Check-only upstream sync workflow |
 | `.cursor/rules/*.mdc` | Scoped Cursor rules that refer to `AGENTS.md` |
+| `packages/twenty-shared/src/constants/BrandConfig.ts` and its test, `packages/twenty-front/public/images/brand/relvo-*.svg`, `docs/REBRANDING-PLAN.md` | Central Relvo brand configuration, original visual assets and branding inventory |
 
 ## Unchanged upstream files
 

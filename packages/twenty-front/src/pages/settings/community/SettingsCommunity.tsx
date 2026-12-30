@@ -16,6 +16,7 @@ import {
   type IconComponent,
 } from 'twenty-ui/icon';
 import { useIcons } from 'twenty-ui/icon/provider';
+import { RELVO_BRAND } from 'twenty-shared/constants';
 import { SettingsPath } from 'twenty-shared/types';
 import { getSettingsPath } from 'twenty-shared/utils';
 import { MOBILE_VIEWPORT, useTheme, themeCssVariables } from 'twenty-ui/theme';
@@ -133,7 +134,7 @@ export const SettingsCommunity = () => {
                 COMMUNITY_SECTIONS[SETTINGS_COMMUNITY_SECTION_IDS.PARTNERS]
                   .label,
               )}
-              description={t`Hire a partner to help you implement and customize Twenty.`}
+              description={t`Hire a partner to help you implement and customize Relvo.`}
             />
             <SettingsCard
               href="https://twenty.com/partners/list"
@@ -162,7 +163,7 @@ export const SettingsCommunity = () => {
             <StyledFeaturesContent>
               <SettingsLabContent />
               <SettingsCard
-                href="https://twenty.com/releases"
+                href={RELVO_BRAND.sourceCodeUrl}
                 Icon={
                   <IconTransform
                     size={theme.icon.size.md}

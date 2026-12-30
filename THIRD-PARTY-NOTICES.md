@@ -30,7 +30,7 @@ The Day 2 scan read the declared licences of **3,756** unique installed third-pa
 | GPL and AGPL dependencies | None found | AGPL obligations still come from the Twenty core itself |
 | LGPL (2) | @img/sharp-libvips-linux-x64@1.3.4 (LGPL-3.0-or-later), rollup-plugin-dts@6.4.1 (LGPL-3.0-only) | Keep the LGPL notices. Keep libvips unmodified and replaceable. rollup-plugin-dts is a build-time tool |
 | MPL family (6) | axe-core, dompurify, harmony-reflect, lightningcss, lightningcss-linux-x64-gnu, web-push | File-level copyleft. Keep notices; publish changes to these files if any are modified and distributed |
-| Cal.com Commercial License (EE) | @calcom/embed-core, @calcom/embed-react, @calcom/embed-snippet | Remove the embed from onboarding in the rebranding pull request. These packages are also direct or indirect dependencies of twenty-website; review that use separately |
+| Cal.com Commercial License (EE) | @calcom/embed-core, @calcom/embed-react, @calcom/embed-snippet | Removed from Relvo onboarding and getting started. The frontend booking components and the twenty-front dependency were deleted, and the server hides the booking step. twenty-website is unchanged and still uses @calcom/embed-react, so these packages remain in yarn.lock; review twenty-website separately before distributing it |
 | Zapier Platform Agreement | zapier-platform-cli, zapier-platform-core, zapier-platform-schema (twenty-zapier) | Review the Zapier terms before shipping or redistributing twenty-zapier |
 | Sentry FSL-1.1-Apache-2.0 | sentry CLI 0.50.0 | Build tooling only. Do not redistribute it without a further review |
 | No licence declared | @recallai/desktop-sdk 2.0.29 | Used only by the companion desktop app. Exclude it from Relvo |

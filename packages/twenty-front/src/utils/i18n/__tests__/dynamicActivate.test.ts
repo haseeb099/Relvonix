@@ -69,4 +69,11 @@ describe('dynamicActivate', () => {
     expect(document.documentElement.lang).toBe('en');
     expect(document.documentElement.dir).toBe('ltr');
   });
+
+  it('uses readable English branding when another locale has no translation', async () => {
+    await dynamicActivate('fr-FR');
+
+    expect(i18n._('A8NwmC')).toBe('Welcome to Relvo');
+    expect(i18n._('PnzsrT')).toBe('Source Code');
+  });
 });

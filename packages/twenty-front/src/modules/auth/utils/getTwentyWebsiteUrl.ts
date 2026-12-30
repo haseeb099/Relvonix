@@ -1,10 +1,11 @@
 import {
   DOCUMENTATION_DEFAULT_LANGUAGE,
+  RELVO_BRAND,
   DOCUMENTATION_SUPPORTED_LANGUAGES,
   type DocumentationSupportedLanguage,
 } from 'twenty-shared/constants';
 
-const TWENTY_WEBSITE_HREF = 'https://twenty.com';
+const TWENTY_WEBSITE_HREF = RELVO_BRAND.websiteUrl;
 
 type TwentyWebsitePage = 'terms' | 'privacy-policy';
 

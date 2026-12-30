@@ -1,4 +1,5 @@
 import { useLingui } from '@lingui/react/macro';
+import { RELVO_BRAND } from 'twenty-shared/constants';
 import { useToast } from 'twenty-ui/components/feedback';
 import { Button } from 'twenty-ui/primitives/input';
 
@@ -36,7 +37,7 @@ export const useSendBrowserTestNotification = () => {
 
     await registration.showNotification(t`Notifications are on`, {
       body: t`New inbox messages will show up like this`,
-      icon: '/images/icons/android/android-launchericon-192-192.png',
+      icon: RELVO_BRAND.logoPath,
     });
 
     return true;

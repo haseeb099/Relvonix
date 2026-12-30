@@ -2,6 +2,7 @@ import { type I18n } from '@lingui/core';
 import { Column, Container, Row } from 'react-email';
 import { Link } from 'src/components/Link';
 import { ShadowText } from 'src/components/ShadowText';
+import { RELVO_BRAND } from 'twenty-shared/constants';
 
 const footerContainerStyle = {
   marginTop: '12px',
@@ -18,45 +19,45 @@ export const Footer = ({ i18n }: FooterProps) => {
         <Column>
           <ShadowText>
             <Link
-              href="https://twenty.com/"
+              href={RELVO_BRAND.websiteUrl}
               value={i18n._('Website')}
-              aria-label={i18n._("Visit Twenty's website")}
+              aria-label={i18n._("Visit Relvo's website")}
             />
           </ShadowText>
         </Column>
         <Column>
           <ShadowText>
             <Link
-              href="https://github.com/twentyhq/twenty"
-              value={i18n._('Github')}
-              aria-label={i18n._("Visit Twenty's GitHub repository")}
+              href={RELVO_BRAND.sourceCodeUrl}
+              value={i18n._('Source Code')}
+              aria-label={i18n._("Visit Relvo's source code repository")}
             />
           </ShadowText>
         </Column>
         <Column>
           <ShadowText>
             <Link
-              href="https://docs.twenty.com/getting-started/introduction"
+              href={`${RELVO_BRAND.docsUrl}/getting-started/introduction`}
               value={i18n._('User guide')}
-              aria-label={i18n._("Read Twenty's user guide")}
+              aria-label={i18n._("Read Relvo's user guide")}
             />
           </ShadowText>
         </Column>
         <Column>
           <ShadowText>
             <Link
-              href="https://docs.twenty.com/"
+              href={RELVO_BRAND.docsUrl}
               value={i18n._('Developers')}
-              aria-label={i18n._("Visit Twenty's developer documentation")}
+              aria-label={i18n._("Visit Relvo's developer documentation")}
             />
           </ShadowText>
         </Column>
       </Row>
       <ShadowText>
         <>
-          {i18n._('Twenty.com, Public Benefit Corporation')}
+          {RELVO_BRAND.emailFooterEntity}
           <br />
-          {i18n._('San Francisco / Paris')}
+          {RELVO_BRAND.emailFooterLocation} · {RELVO_BRAND.upstreamAttribution}
         </>
       </ShadowText>
     </Container>

@@ -460,10 +460,10 @@ msgctxt "objectMetadata.description"
 msgid "A hand-picked audience of people"
 msgstr "A hand-picked audience of people"
 
-#. js-lingui-id: TF/ZV2
+#. js-lingui-id: pHSaoz
 #: src/engine/core-modules/billing/reminders/services/billing-reminder.service.ts
-msgid "A heads up before your Twenty trial ends"
-msgstr "A heads up before your Twenty trial ends"
+msgid "A heads up before your Relvo trial ends"
+msgstr "A heads up before your Relvo trial ends"
 
 #. js-lingui-id: 6yZjO1
 #: src/engine/core-modules/application/application.exception.ts
@@ -2788,10 +2788,10 @@ msgstr "Bounced At"
 msgid "Bring your companies, contacts and deals from any CRM export."
 msgstr "Bring your companies, contacts and deals from any CRM export."
 
-#. js-lingui-id: YYQkoU
+#. js-lingui-id: uw/qE9
 #: src/engine/core-modules/getting-started/constants/getting-started-step-content.constant.ts
-msgid "Bring your team into Twenty."
-msgstr "Bring your team into Twenty."
+msgid "Bring your team into Relvo."
+msgstr "Bring your team into Relvo."
 
 #. js-lingui-id: crVaxa
 #: src/engine/metadata-modules/permission-flag/constants/standard-permission-flag-definitions.constant.ts
@@ -9338,10 +9338,10 @@ msgctxt "objectMetadata.description"
 msgid "Join table linking message channel message associations to message folders"
 msgstr "Join table linking message channel message associations to message folders"
 
-#. js-lingui-id: PviVyk
+#. js-lingui-id: kfuRJf
 #: src/engine/core-modules/workspace-invitation/services/workspace-invitation.service.ts
-msgid "Join your team on Twenty"
-msgstr "Join your team on Twenty"
+msgid "Join your team on Relvo"
+msgstr "Join your team on Relvo"
 
 #. js-lingui-id: +KEn4d
 #: src/engine/workspace-manager/twenty-standard-application/utils/field-metadata/compute-call-recording-standard-flat-field-metadata.util.ts
@@ -19972,10 +19972,10 @@ msgstr "Webhook not found."
 msgid "Wednesday"
 msgstr "Wednesday"
 
-#. js-lingui-id: TVkCrJ
+#. js-lingui-id: IFmMSU
 #: src/engine/core-modules/email-verification/services/email-verification.service.ts
-msgid "Welcome to Twenty: Please Confirm Your Email"
-msgstr "Welcome to Twenty: Please Confirm Your Email"
+msgid "Welcome to Relvo: Please Confirm Your Email"
+msgstr "Welcome to Relvo: Please Confirm Your Email"
 
 #. js-lingui-id: muQJPg
 #: src/engine/workspace-manager/twenty-standard-application/utils/field-metadata/compute-call-standard-flat-field-metadata.util.ts
@@ -21272,15 +21272,15 @@ msgctxt "fieldMetadata.description"
 msgid "Your team member responsible for managing the company account"
 msgstr "Your team member responsible for managing the company account"
 
-#. js-lingui-id: sOfbGC
+#. js-lingui-id: OJldP2
 #: src/engine/core-modules/billing/reminders/services/billing-reminder.service.ts
-msgid "Your Twenty plan renews soon"
-msgstr "Your Twenty plan renews soon"
+msgid "Your Relvo plan renews soon"
+msgstr "Your Relvo plan renews soon"
 
-#. js-lingui-id: qW+K5e
+#. js-lingui-id: S3jz4L
 #: src/engine/core-modules/billing/reminders/services/billing-reminder.service.ts
-msgid "Your Twenty trial is ending soon"
-msgstr "Your Twenty trial is ending soon"
+msgid "Your Relvo trial is ending soon"
+msgstr "Your Relvo trial is ending soon"
 
 #. js-lingui-id: 9xG1k0
 #: src/engine/core-modules/two-factor-authentication/services/two-factor-authentication-backup-code.service.ts

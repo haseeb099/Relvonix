@@ -5,6 +5,8 @@ import {
   SOURCE_LOCALE,
 } from 'twenty-shared/translations';
 
+import { RELVO_BRAND_FALLBACK_MESSAGES } from '~/utils/i18n/RelvoBrandFallbackMessages';
+
 let latestRequestedLocale: keyof typeof APP_LOCALES | undefined;
 
 const applyDocumentLocale = (locale: keyof typeof APP_LOCALES) => {
@@ -38,7 +40,12 @@ export const dynamicActivate = async (locale: keyof typeof APP_LOCALES) => {
     return;
   }
 
-  i18n.load(locale, messages);
+  i18n.load(
+    locale,
+    locale === SOURCE_LOCALE
+      ? messages
+      : { ...RELVO_BRAND_FALLBACK_MESSAGES, ...messages },
+  );
   i18n.activate(locale);
   applyDocumentLocale(locale);
 };

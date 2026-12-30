@@ -197,14 +197,14 @@ export const SETTINGS_COMPOSITE_FIELD_TYPE_CONFIGS = {
     ],
     exampleValues: doNotTranslate([
       {
-        primaryLinkUrl: 'twenty.com',
+        primaryLinkUrl: 'relvonix.com',
         primaryLinkLabel: '',
-        secondaryLinks: [{ url: 'twenty.com', label: 'Twenty' }],
+        secondaryLinks: [{ url: 'relvonix.com', label: 'Relvo' }],
       },
       {
-        primaryLinkUrl: 'github.com/twentyhq/twenty',
-        primaryLinkLabel: 'Twenty Repo',
-        secondaryLinks: [{ url: 'twenty.com', label: '' }],
+        primaryLinkUrl: 'github.com/haseeb099/Relvonix',
+        primaryLinkLabel: 'Relvo Repo',
+        secondaryLinks: [{ url: 'relvonix.com', label: '' }],
       },
       {
         primaryLinkUrl: 'react.dev',

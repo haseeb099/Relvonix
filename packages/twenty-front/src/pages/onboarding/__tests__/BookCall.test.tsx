@@ -14,14 +14,6 @@ import {
 } from '@/ui/utilities/state/jotai/jotaiStore';
 import { BookCall } from '~/pages/onboarding/BookCall';
 
-jest.mock('@/onboarding/components/BookCallEmbed', () => ({
-  BookCallEmbed: ({
-    calendarBookingPageId,
-  }: {
-    calendarBookingPageId: string;
-  }) => <div data-testid="book-call-embed">{calendarBookingPageId}</div>,
-}));
-
 dynamicActivate(SOURCE_LOCALE);
 
 const renderPage = () =>
@@ -47,15 +39,13 @@ describe('BookCall', () => {
     jest.clearAllMocks();
   });
 
-  it('should render the step heading alongside the embed', () => {
+  it('should redirect to the plan step even when a booking page is configured', () => {
     jotaiStore.set(calendarBookingPageIdState.atom, 'team/twenty/talk-to-us');
 
     renderPage();
 
-    expect(screen.getByText('Talk to our team')).toBeInTheDocument();
-    expect(screen.getByTestId('book-call-embed')).toHaveTextContent(
-      'team/twenty/talk-to-us',
-    );
+    expect(screen.getByText('Choose your plan')).toBeInTheDocument();
+    expect(screen.queryByText('Talk to our team')).not.toBeInTheDocument();
   });
 
   it('should redirect to the plan step rather than render an empty embed', () => {

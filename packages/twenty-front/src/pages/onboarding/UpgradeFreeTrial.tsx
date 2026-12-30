@@ -3,7 +3,6 @@ import { useAuth } from '@/auth/hooks/useAuth';
 import { billingCheckoutSessionState } from '@/auth/states/billingCheckoutSessionState';
 import { currentUserState } from '@/auth/states/currentUserState';
 import { currentWorkspaceState } from '@/auth/states/currentWorkspaceState';
-import { calendarBookingPageIdState } from '@/client-config/states/calendarBookingPageIdState';
 import { useNumberFormat } from '@/localization/hooks/useNumberFormat';
 import { OnboardingRewardMainButton } from '@/onboarding/components/OnboardingRewardMainButton';
 import { OnboardingStepAnimatedItem } from '@/onboarding/components/OnboardingStepAnimatedItem';
@@ -13,7 +12,6 @@ import { StyledOnboardingStepPage } from '@/onboarding/components/StyledOnboardi
 import { StyledOnboardingStepSubtitle } from '@/onboarding/components/StyledOnboardingStepSubtitle';
 import { StyledOnboardingStepTitle } from '@/onboarding/components/StyledOnboardingStepTitle';
 import { OnboardingPlanCard } from '@/onboarding/components/upgrade-free-trial/OnboardingPlanCard';
-import { CAL_LINK } from '@/onboarding/constants/CalLink';
 import { OnboardingPlanTag } from '@/onboarding/components/upgrade-free-trial/OnboardingPlanTag';
 import { useSetOnboardingUpgradeTrialFreeCredits } from '@/onboarding/hooks/useSetOnboardingUpgradeTrialFreeCredits';
 import { isOnboardingCheckoutPendingState } from '@/onboarding/states/isOnboardingCheckoutPendingState';
@@ -184,7 +182,6 @@ const UpgradeFreeTrialContent = ({
     billingCheckoutSessionState,
   );
 
-  const calendarBookingPageId = useAtomStateValue(calendarBookingPageIdState);
   const customerEmail = useAtomStateValue(currentUserState)?.email;
 
   const { signOut } = useAuth();
@@ -344,15 +341,6 @@ const UpgradeFreeTrialContent = ({
           <StyledLinkGroup>
             <Button variant="link" onClick={signOut}>
               <Trans>Log out</Trans>
-            </Button>
-            <span />
-            <Button
-              variant="link"
-              href={calendarBookingPageId ? AppPath.BookCall : CAL_LINK}
-              target={calendarBookingPageId ? '_self' : '_blank'}
-              rel={calendarBookingPageId ? '' : 'noreferrer'}
-            >
-              <Trans>Book a Call</Trans>
             </Button>
           </StyledLinkGroup>
         </StyledFooter>

@@ -5,6 +5,7 @@ import { useWorkspaceBypass } from '@/auth/sign-in-up/hooks/useWorkspaceBypass';
 import { getTwentyWebsiteUrl } from '@/auth/utils/getTwentyWebsiteUrl';
 import { useIsCurrentLocationOnAWorkspace } from '@/domain-manager/hooks/useIsCurrentLocationOnAWorkspace';
 import { ONBOARDING_CONTENT_BLOCK_WIDTH } from '@/onboarding/constants/OnboardingContentBlockWidth';
+import { RELVO_BRAND } from 'twenty-shared/constants';
 import { themeCssVariables } from 'twenty-ui/theme';
 
 const StyledCopyContainer = styled.div`
@@ -29,7 +30,7 @@ const StyledLinksContainer = styled.div`
   align-items: center;
   color: ${themeCssVariables.font.color.tertiary};
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   font-size: ${themeCssVariables.font.size.sm};
   gap: ${themeCssVariables.spacing[2]};
   justify-content: center;
@@ -68,7 +69,7 @@ export const FooterNote = () => {
     return (
       <StyledCopyContainer>
         <Trans>
-          By using Twenty, you agree to the{' '}
+          By using Relvo, you agree to the{' '}
           <a
             href={getTwentyWebsiteUrl(i18n.locale, 'terms')}
             target="_blank"
@@ -86,6 +87,16 @@ export const FooterNote = () => {
           </a>
           .
         </Trans>
+        <div>
+          {RELVO_BRAND.upstreamAttribution} ·{' '}
+          <a
+            href={RELVO_BRAND.sourceCodeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Trans>Source Code &amp; Licence</Trans>
+          </a>
+        </div>
       </StyledCopyContainer>
     );
   }
@@ -114,6 +125,16 @@ export const FooterNote = () => {
         rel="noopener noreferrer"
       >
         <Trans>Terms of Service</Trans>
+      </a>
+      <StyledSeparator>•</StyledSeparator>
+      <span>{RELVO_BRAND.upstreamAttribution}</span>
+      <StyledSeparator>•</StyledSeparator>
+      <a
+        href={RELVO_BRAND.sourceCodeUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <Trans>Source Code</Trans>
       </a>
     </StyledLinksContainer>
   );

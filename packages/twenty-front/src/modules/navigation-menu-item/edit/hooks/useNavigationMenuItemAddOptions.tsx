@@ -2,6 +2,7 @@ import { NATIVE_PAGE_KEY_DISPLAY_RANKS } from '@/navigation-menu-item/common/con
 import { type NavigationMenuItemAddStep } from '@/navigation-menu-item/edit/types/NavigationMenuItemAddStep';
 import { useQuery } from '@apollo/client/react';
 import { useLingui } from '@lingui/react/macro';
+import { RELVO_BRAND } from 'twenty-shared/constants';
 import { NATIVE_PAGE_KEYS, NavigationMenuItemType } from 'twenty-shared/types';
 import { isDefined } from 'twenty-shared/utils';
 import { TintedIconTile } from 'twenty-ui/components/data-display';
@@ -237,8 +238,8 @@ export const useNavigationMenuItemAddOptions = ({
           onClick: () => {
             addItem({
               type: NavigationMenuItemType.LINK,
-              name: 'Twenty',
-              link: 'https://twenty.com',
+              name: RELVO_BRAND.name,
+              link: RELVO_BRAND.websiteUrl,
               color: DEFAULT_NAVIGATION_MENU_ITEM_COLOR_LINK,
             });
           },
