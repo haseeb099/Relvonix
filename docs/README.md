@@ -46,7 +46,8 @@ The upstream root [README.md](../README.md) is kept unchanged and still describe
 | Document | Purpose | State |
 | --- | --- | --- |
 | [SAAS-ARCHITECTURE.md](SAAS-ARCHITECTURE.md) | Independent control plane architecture, ERD, API boundaries, provisioning flow, tech stack and migration plan | Draft |
-| [TENANCY.md](TENANCY.md) | Twenty `v2.76.0` multi-workspace source audit, dedicated per-tenant instance design, UK GDPR & EU residency | Draft |
+| [TENANCY.md](TENANCY.md) | Twenty `v2.76.0` multi-workspace source audit, dedicated per-tenant instance design, UK GDPR & EU residency | Draft (sandbox-verified) |
+| [TENANT-PROVISIONING.md](TENANT-PROVISIONING.md) | Per-tenant Docker template (`deploy/tenant/`), verified `/metadata` bootstrap flow, isolation tests, RAM/CPU benchmark & cost estimates | Verified (sandbox) |
 | [BILLING.md](BILLING.md) | Independent Stripe billing, verified webhooks, idempotency, state machine and entitlements design | Draft |
 | [AUTHORIZATION.md](AUTHORIZATION.md) | Control plane RBAC, zero unrestricted admin access, audited break-glass support grants and security tests | Draft |
 

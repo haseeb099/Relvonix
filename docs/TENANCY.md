@@ -1,6 +1,6 @@
 # Relvo CRM — Tenancy Model & Data Isolation Architecture
 
-> **Status:** Draft (D06 design, 30 Dec 2026). Source-code findings verified against `twenty/v2.76.0` (`eebb0688834b3dea04afd4fe8f14dcdd1fb871f4`). Runtime provisioning benchmarks are unverified and marked Draft.
+> **Status:** Draft with sandbox runtime verification (30 Dec 2026). Source-code findings verified against `twenty/v2.76.0` (`eebb0688834b3dea04afd4fe8f14dcdd1fb871f4`). Non-interactive bootstrap, DB/JWT isolation, and initial resource benchmarks verified in local sandbox; see [TENANT-PROVISIONING.md](TENANT-PROVISIONING.md).
 
 ## 1. Source-Code Findings from Twenty `v2.76.0`
 
@@ -113,10 +113,10 @@ Every customer CRM instance MUST be configured with:
 - `STORAGE_TYPE=S_3` and a **dedicated R2 bucket per tenant** (`STORAGE_S3_NAME`), with unique `STORAGE_S3_*` credentials limited to that bucket. Long-lived R2 API tokens are scoped to buckets, and Twenty `v2.76.0` has no configurable storage prefix; keeping backups and exports out of the tenant's runtime bucket ensures a compromised CRM cannot delete its own backups. Any other references in the D06 design to a tenant storage prefix (`tenants/<org_id>/`) should be read as this dedicated bucket.
 - `WORKSPACE_INACTIVE_DAYS_BEFORE_NOTIFICATION`, `WORKSPACE_INACTIVE_DAYS_BEFORE_SOFT_DELETION`, and `WORKSPACE_INACTIVE_DAYS_BEFORE_DELETION` set to positive, strictly increasing values consistent with Relvo's retention policy, so that Twenty's internal cleaner does not race with Relvo's control-plane retention policy (to be verified in D07).
 
-### 3.2 Resource Sizing & Cost Guardrails (Draft — To Be Benchmarked in D07–D10)
-- **Pilot / Starter Tier Packing:** Run multiple isolated tenant container pairs (`twenty-server` + `twenty-worker`) on a hardened UK Linux host with strict Docker memory/CPU cgroup limits, backed by a regional PostgreSQL 16 instance enforcing per-tenant databases and roles (zero cross-tenant DB privileges).
+### 3.2 Resource Sizing & Cost Guardrails (Sandbox-Benchmarked 30 Dec 2026)
+- **Measured Per-Tenant Footprint (`twentycrm/twenty:v2.76.0`):** ~1.28 GiB idle avg (~1.49 GiB peak) across `twenty-server` (~669 MiB), `twenty-worker` (~525 MiB), and shared PG 16 / Redis 8 (~119 MiB share). Budget **1.75–2.0 GiB RAM per active tenant**. See full results and cost estimates in [TENANT-PROVISIONING.md](TENANT-PROVISIONING.md).
+- **Pilot / Starter Tier Packing:** Pack 3–4 tenants per 8 GiB / 4 vCPU host or 7–8 tenants per 16 GiB / 8 vCPU host (~£7.40–£12.70/tenant/mo estimated compute on Hetzner EU / DigitalOcean UK), viable at the Draft £29/mo Starter price once `twenty-worker` post-startup CPU ([KI-010](KNOWN-ISSUES.md)) is profiled.
 - **Business / High-Isolation Tier:** Dedicated PostgreSQL and Redis instances (or dedicated VPS node) for stricter noisy-neighbour isolation.
-- **Action item:** Benchmark actual idle and active RAM/CPU usage of Twenty `v2.76.0` server + worker during D07–D10 to validate Starter (£29/month) unit economics before commercial launch.
 
 ---
 
@@ -127,7 +127,7 @@ Every customer CRM instance MUST be configured with:
 2. Allocates secrets in KMS (`APP_SECRET`, DB password, R2 token, webhook HMAC secret).
 3. Creates PostgreSQL database `relvo_t_<id>` and restricted role `role_t_<id>`.
 4. Deploys `twenty-server` and `twenty-worker` containers from the exact pinned digest (never `:latest`), runs migrations, and waits for `GET /healthz` HTTP 200.
-5. Bootstraps the initial workspace via published GraphQL API (or documented CLI/seed step if automated signup cannot pass the configured CAPTCHA; do not build a CAPTCHA bypass — **Draft: verify exact non-interactive bootstrap flow in D07**). Keep the instance unreachable from the public internet during bootstrap.
+5. **Verified non-interactive bootstrap (`deploy/tenant/bootstrap-tenant.sh`):** Keep the instance bound to loopback/private networking with `CAPTCHA_DRIVER` unset (`CaptchaService.validate()` passes cleanly without any bypass). Execute Twenty's published `/metadata` GraphQL sequence: `signUp` → `signUpInNewWorkspace(input: { displayName })` → `getAuthTokensFromLoginToken(loginToken, origin)` → `activateWorkspace`. Because Twenty auto-grants `canAccessFullAdminPanel=true` and `canImpersonate=true` to the first user, immediately revoke both server-level flags on customer users before exposing the instance on the reverse proxy (see [TENANT-PROVISIONING.md §2](TENANT-PROVISIONING.md)).
 6. Registers `<slug>.relvonix.com` on the regional reverse proxy with automated TLS only after bootstrap and permission checks complete, then sets `CRMInstance.status = active`. Tenant slugs MUST be validated as DNS labels and MUST NOT collide with reserved names such as `app`, `admin`, `api`, `apps`, `docs`, `status` and `www`.
 7. Any unrecoverable step during initial provisioning triggers compensating rollback (remove route → stop/remove containers → drop DB/role → revoke KMS secrets). Automatic destruction is allowed only before the instance has been opened to the customer; later failures preserve data and alert operations.
 
@@ -172,8 +172,8 @@ Every customer CRM instance MUST be configured with:
 ## 6. Tenancy Isolation Verification Matrix (Pre-Pilot Gate)
 
 Before onboarding any pilot customer (Days 21–25 gate), the following automated and manual tests MUST pass and be recorded at exact commit SHA:
-1. **Cross-Tenant DB Isolation:** Connect as `role_t_A` and assert `PERMISSION DENIED` when attempting to connect to `relvo_t_B` or read control-plane tables.
-2. **Cross-Tenant Storage Isolation:** Use Tenant A's R2 token to attempt `GetObject` / `ListObjects` on `tenants/<org_B>/` and assert HTTP 403.
-3. **Cross-Tenant API & Webhook Isolation:** Attempt to use Tenant A's API key or JWT against `<slug-b>.relvonix.com` and assert HTTP 401/403; attempt to replay Tenant A's webhook signature for Tenant B and assert rejection.
-4. **Provisioning Idempotency & Rollback:** Trigger duplicate `ProvisioningJob` with same `idempotency_key` (assert single instance created); inject failure at step 4 (assert DB, containers, and secrets are cleanly rolled back).
-5. **Backup Restore & Erasure:** Restore Tenant A's encrypted backup to a clean DB and verify record integrity; execute erasure workflow and confirm zero residual DB, R2, or secret artifacts.
+1. **Cross-Tenant DB Isolation:** Connect as `role_t_A` and assert `PERMISSION DENIED` when attempting to connect to `relvo_t_B` or read control-plane tables. *(Sandbox-verified 30 Dec 2026: `FATAL: permission denied for database`; see [TENANT-PROVISIONING.md §3](TENANT-PROVISIONING.md).)*
+2. **Cross-Tenant Storage Isolation:** Use Tenant A's R2 token to attempt `GetObject` / `ListObjects` on Tenant B's dedicated bucket and assert HTTP 403. *(Open — requires R2 credentials.)*
+3. **Cross-Tenant API & Webhook Isolation:** Attempt to use Tenant A's API key or JWT against `<slug-b>.relvonix.com` and assert rejection; attempt to replay Tenant A's webhook signature for Tenant B and assert rejection. *(JWT isolation sandbox-verified 30 Dec 2026: `UNAUTHENTICATED: Token invalid.`; webhook replay test open.)*
+4. **Provisioning Idempotency & Rollback:** Trigger duplicate provisioning with same tenant/key (assert single instance created); inject failure at step 4 (assert DB, containers, and secrets are cleanly rolled back). *(Script-level idempotency and guarded destroy sandbox-verified 30 Dec 2026; control-plane failure-injection rollback open.)*
+5. **Backup Restore & Erasure:** Restore Tenant A's encrypted backup to a clean DB and verify record integrity; execute erasure workflow and confirm zero residual DB, R2, or secret artifacts. *(Open.)*

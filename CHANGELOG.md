@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- Per-tenant deployment template under `deploy/tenant/` (`docker-compose.yml`, `docker-compose.shared-infra.yml`, `.env.template`, `provision-tenant.sh`, `bootstrap-tenant.sh`, `destroy-tenant.sh`) pinned to `twentycrm/twenty:v2.76.0`.
+- Verified non-interactive tenant bootstrap via `/metadata` GraphQL API, 2-tenant DB/JWT isolation tests, `docker stats` resource benchmark, and VPS cost estimates in `docs/TENANT-PROVISIONING.md` (with `docs/TENANCY.md` and `docs/KNOWN-ISSUES.md` updated).
 
 - Relvo governance and documentation baseline, reconciled from the Day 1 (D01) audit: `AGENTS.md`, `PLAN.md`, `CHANGELOG.md`, `NOTICE.md`, `THIRD-PARTY-NOTICES.md`, `SECURITY.md`, `CONTRIBUTING.md` and the `docs/` index and technical documents.
 - ADR 0001 recording the decision to recreate `haseeb099/Relvonix` as a native GitHub fork of `twentyhq/twenty`, pinned at `twenty/v2.76.0`.
