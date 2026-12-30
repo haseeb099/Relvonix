@@ -1,0 +1,47 @@
+# Relvo CRM documentation
+
+> **Status:** Draft index, 30 Dec 2026.
+
+Relvo CRM is a commercial CRM built on Twenty, the open-source CRM. This repository, [haseeb099/Relvonix](https://github.com/haseeb099/Relvonix), is a public native GitHub fork of [twentyhq/twenty](https://github.com/twentyhq/twenty), pinned at `twenty/v2.76.0` (`eebb0688834b3dea04afd4fe8f14dcdd1fb871f4`). Relvo is built on Twenty and is not affiliated with or endorsed by Twenty.com, PBC.
+
+The upstream root [README.md](../README.md) is kept unchanged and still describes upstream Twenty, including its setup instructions. This index covers the Relvo documentation.
+
+## Start here
+
+| Document | Purpose | State |
+| --- | --- | --- |
+| [AGENTS.md](../AGENTS.md) | Canonical instructions for coding agents | Draft |
+| [CLAUDE.md](../CLAUDE.md) | Upstream Twenty conventions and commands (unchanged) | Upstream |
+| [PLAN.md](../PLAN.md) | Current phase, open items and next steps | Draft |
+| [CHANGELOG.md](../CHANGELOG.md) | Relvo changes, Unreleased section | Draft |
+| [CONTRIBUTING.md](../CONTRIBUTING.md) | Relvo branch, review and PR workflow | Draft |
+| [SECURITY.md](../SECURITY.md) | Relvo vulnerability reporting, plus the upstream policy | Draft |
+| [NOTICE.md](../NOTICE.md) | Twenty attribution, licence summary, trademark statement | Draft |
+| [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md) | Dependency licence inventory | Draft, transitive scan pending |
+| [LICENSE](../LICENSE) | Upstream licence text (unchanged) | Upstream |
+
+## Upstream and licensing
+
+| Document | Purpose | State |
+| --- | --- | --- |
+| [UPSTREAM.md](UPSTREAM.md) | Pinned release and SHA, remotes, sync policy and runbook | Draft |
+| [UPSTREAM-CHANGELOG.md](UPSTREAM-CHANGELOG.md) | Upstream releases integrated into Relvo | Draft |
+| [CUSTOMIZATIONS.md](CUSTOMIZATIONS.md) | Relvo changes to upstream files | Draft |
+| [LICENSE-AUDIT.md](LICENSE-AUDIT.md) | Licence structure, Enterprise-marked files, obligations | Draft, legal review open |
+| [FREE-FEATURES.md](FREE-FEATURES.md) | Features available without an Enterprise key | Draft, static review only |
+| [ENTERPRISE-FEATURES.md](ENTERPRISE-FEATURES.md) | Enterprise feature gap register | Draft |
+| [APPLICATION-INVENTORY.md](APPLICATION-INVENTORY.md) | Upstream SDKs and public apps | Draft |
+
+## Planning and decisions
+
+| Document | Purpose | State |
+| --- | --- | --- |
+| [DEVELOPMENT-ROADMAP.md](DEVELOPMENT-ROADMAP.md) | Links to the Notion roadmap and tracker | Draft |
+| [DEVELOPMENT-PROGRESS.md](DEVELOPMENT-PROGRESS.md) | Progress and evidence log | Draft |
+| [DECISIONS.md](DECISIONS.md) | Decision index | Draft |
+| [adr/0001-fork-and-pin-twenty-v2.76.0.md](adr/0001-fork-and-pin-twenty-v2.76.0.md) | ADR: native GitHub fork pinned at `twenty/v2.76.0` | Accepted by the user |
+| [KNOWN-ISSUES.md](KNOWN-ISSUES.md) | Open issues and later decisions | Draft |
+
+## Not yet in this repository
+
+These documents are planned by the repository documentation standard and are not written yet: `ARCHITECTURE.md`, `CODEBASE-MAP.md`, `DATABASE.md`, `API.md`, `CONFIGURATION.md`, `REBRANDING-PLAN.md`, `TESTING.md`, and the SaaS, deployment and operations documents. `ENVIRONMENT-SETUP.md` and `BASELINE-TEST-REPORT.md` are being produced by the Day 2 environment work and will arrive in a separate pull request.

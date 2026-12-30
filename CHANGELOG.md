@@ -1,0 +1,18 @@
+# Changelog
+
+All notable changes to Relvo CRM are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Upstream Twenty release history is tracked separately in [docs/UPSTREAM-CHANGELOG.md](docs/UPSTREAM-CHANGELOG.md).
+
+## [Unreleased]
+
+### Added
+
+- Relvo governance and documentation baseline, reconciled from the Day 1 (D01) audit: `AGENTS.md`, `PLAN.md`, `CHANGELOG.md`, `NOTICE.md`, `THIRD-PARTY-NOTICES.md`, `SECURITY.md`, `CONTRIBUTING.md` and the `docs/` index and technical documents.
+- ADR 0001 recording the decision to recreate `haseeb099/Relvonix` as a native GitHub fork of `twentyhq/twenty`, pinned at `twenty/v2.76.0`.
+- Check-only upstream sync workflow `.github/workflows/upstream-sync.yml` (GitHub Actions is disabled on the fork, so it does not run yet).
+- Pull request template and scoped Cursor rules under `.cursor/rules/`.
+
+### Changed
+
+- The root `AGENTS.md` symlink to `CLAUDE.md` is replaced by the Relvo `AGENTS.md`. `CLAUDE.md` is unchanged.
