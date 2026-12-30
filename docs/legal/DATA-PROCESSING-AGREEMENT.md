@@ -72,7 +72,9 @@ Taking into account the nature of the processing, Relvo shall assist the Custome
 
 8.2 During the service and for **30 days** after cancellation or suspension, the Customer can export its data as described in [TENANCY.md §4.4](../TENANCY.md). At the end of that period, or earlier on the Customer's verified written instruction, Relvo shall delete Customer Personal Data from active systems.
 
-8.3 Backups shall be deleted and their per-tenant key destroyed, or, where backups share a key, remain encrypted and isolated from normal use until they expire within 30 days. Relvo shall reapply the deletion if it restores a backup. Retained data remains protected by this DPA.
+8.3 Backups, including local, off-host database and file backups, shall be deleted and their per-tenant key destroyed where one is used, or, where backups share a key, remain encrypted and isolated from normal use until they expire within 30 days. Relvo shall reapply the deletion if it restores a backup. Retained data remains protected by this DPA.
+
+[Before signing, confirm that backup expiry and erasure are implemented for all backup copies; see [DATA-PROTECTION.md §3](../DATA-PROTECTION.md).]
 
 8.4 Relvo shall confirm deletion in writing on request.
 

@@ -43,6 +43,7 @@ These are not authorised subprocessors under this draft.
 | AI, Exa and other enrichment or verification providers, RingDong, Meta / WhatsApp | Future apps. Keep disabled until assessed. See [outreach and WhatsApp notes](OUTREACH-AND-WHATSAPP.md). |
 | Marketplace apps and customer-configured webhooks | See [application inventory](../APPLICATION-INVENTORY.md). Assess each app before making it available. |
 | GitHub, development tools and Notion | Used for source code and project management. Customer personal data must not be placed in these tools. If that changes, assess them and add them here where required. |
+| Cloud KMS, Vault or Infisical | Future production secrets management options in [SAAS-ARCHITECTURE.md](../SAAS-ARCHITECTURE.md); not chosen. The pilot design uses SOPS and age. Assess access and transfers if a hosted service is selected. |
 | Support, accounting and email mailbox providers | Not chosen; may receive account or support data. |
 
 ## 4. Changes
