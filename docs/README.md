@@ -63,6 +63,21 @@ The upstream root [README.md](../README.md) is kept unchanged and still describe
 | [adr/0004-stripe-billing-control-plane-provider.md](adr/0004-stripe-billing-control-plane-provider.md) | ADR: Stripe as billing provider in the independent control plane | Proposed (Draft) |
 | [KNOWN-ISSUES.md](KNOWN-ISSUES.md) | Open issues and later decisions | Draft |
 
+## Deployment and operations (Phase 4 groundwork)
+
+| Document | Purpose | State |
+| --- | --- | --- |
+| [BACKUP-RESTORE.md](BACKUP-RESTORE.md) | Encrypted tenant database backup and restore scripts, local rehearsal evidence, object-storage procedure | DB restore verified locally with synthetic data; R2 not verified |
+| [DEPLOYMENT.md](DEPLOYMENT.md) | Components, environments, tenant deployment outline, Cloudflare TLS/DNS plan | Draft, nothing deployed |
+| [INFRASTRUCTURE.md](INFRASTRUCTURE.md) | Proposed layout, pilot sizing, hardening checklist | Draft, benchmark pending |
+| [MONITORING.md](MONITORING.md) | Health endpoints, checks, alert proposals, Better Stack proposal | Draft |
+| [UPGRADE-AND-ROLLBACK.md](UPGRADE-AND-ROLLBACK.md) | Upgrade, application rollback and restore rollback | Draft, not rehearsed |
+| [RELEASE-CHECKLIST.md](RELEASE-CHECKLIST.md) | Release checklist template for the pilot gate | Draft template |
+| [COMPLIANCE-CHECKLIST.md](COMPLIANCE-CHECKLIST.md) | First-customer gate items with status and evidence | Draft, overall NO-GO |
+| [runbooks/INCIDENT-RESPONSE.md](runbooks/INCIDENT-RESPONSE.md) | Incident severity, steps, breach handling | Draft, not exercised |
+| [runbooks/PRODUCTION-OPERATIONS.md](runbooks/PRODUCTION-OPERATIONS.md) | Daily, weekly and monthly operations | Draft |
+| [../scripts/ops/](../scripts/ops/) | `backup-tenant-db.sh`, `restore-tenant-db.sh` | Verified locally with synthetic data |
+
 ## Not yet in this repository
 
-These documents are planned by the repository documentation standard and are not written yet: `ARCHITECTURE.md`, `CODEBASE-MAP.md`, `DATABASE.md`, `API.md`, `CONFIGURATION.md`, `REBRANDING-PLAN.md`, `TESTING.md`, and the SaaS, deployment and operations documents.
+These documents are planned by the repository documentation standard and are not written yet: `ARCHITECTURE.md`, `CODEBASE-MAP.md`, `DATABASE.md`, `API.md`, `CONFIGURATION.md`, `REBRANDING-PLAN.md`, `TESTING.md`, and some SaaS, deployment and operations documents (for example `CI-CD.md`, `QA-REPORT.md`, `RELEASE-NOTES.md` and `CUSTOMER-ONBOARDING.md`).

@@ -1,0 +1,70 @@
+### 6a. Tampered backup must be refused
+[2026-12-30T09:58:19Z] verifying checksum of demo-20261230T095807Z.dump.gpg
+demo-20261230T095807Z.dump.gpg: FAILED
+sha256sum: WARNING: 1 computed checksum did NOT match
+restore-tenant-db: CHECKSUM MISMATCH: refusing to restore
+exit=1
+tampered target exists: 0
+
+### 6b. Restore into an existing database must be refused
+[2026-12-30T09:58:19Z] verifying checksum of demo-20261230T095807Z.dump.gpg
+demo-20261230T095807Z.dump.gpg: OK
+[2026-12-30T09:58:19Z] decrypting
+restore-tenant-db: target database 'relvo_t_demo_restored' already exists; restore only into a new database
+exit=1
+
+### 6c. Missing checksum file must be refused
+restore-tenant-db: checksum file missing: nosum/demo-20261230T095807Z.dump.gpg.sha256
+exit=1
+
+### 6d. Wrong key (empty keyring) must fail
+[2026-12-30T09:58:20Z] verifying checksum of demo-20261230T095807Z.dump.gpg
+demo-20261230T095807Z.dump.gpg: OK
+[2026-12-30T09:58:20Z] decrypting
+gpg: decryption failed: No secret key
+restore-tenant-db: decryption failed
+exit=0
+        datname        
+-----------------------
+ relvo_t_demo_restored
+(1 row)
+
+
+### 7. Symmetric AES256 backup and restore
+[2026-12-30T09:58:20Z] dumping database 'relvo_t_demo_restored' for tenant 'demo-sym'
+[2026-12-30T09:58:20Z] encrypting
+[2026-12-30T09:58:22Z] backup written: backups-sym/demo-sym-20261230T095820Z.dump.gpg (90360 bytes) in 2.12s
+[2026-12-30T09:58:22Z] checksum: 400de4f6ad65a03113aa72494f1c6adf01a2864dd2e9296e2577f587bfd37278  demo-sym-20261230T095820Z.dump.gpg
+[2026-12-30T09:58:22Z] verifying checksum of demo-sym-20261230T095820Z.dump.gpg
+demo-sym-20261230T095820Z.dump.gpg: OK
+[2026-12-30T09:58:22Z] decrypting
+[2026-12-30T09:58:22Z] creating database 'relvo_t_demo_sym_restored'
+[2026-12-30T09:58:22Z] restoring
+[2026-12-30T09:58:22Z] row-count comparison (manifest vs restored 'relvo_t_demo_sym_restored')
+table                                        manifest     restored result
+crm.activity_log                                20000        20000 OK
+crm.attachment                                    600          600 OK
+crm.company                                       250          250 OK
+crm.note                                         5000         5000 OK
+crm.opportunity                                   800          800 OK
+crm.person                                       2000         2000 OK
+[2026-12-30T09:58:23Z] live comparison: restored 'relvo_t_demo_sym_restored' matches current 'relvo_t_demo_restored'
+[2026-12-30T09:58:23Z] restore verified: all row counts match (0.84s)
+exit=0
+
+### 7b. Wrong passphrase
+[2026-12-30T09:58:23Z] verifying checksum of demo-sym-20261230T095820Z.dump.gpg
+demo-sym-20261230T095820Z.dump.gpg: OK
+[2026-12-30T09:58:23Z] decrypting
+gpg: decryption failed: Bad session key
+restore-tenant-db: decryption failed
+exit=1
+### 6d (rerun). Wrong key (empty keyring) must fail
+exit=1
+[2026-12-30T09:58:25Z] verifying checksum of demo-20261230T095807Z.dump.gpg
+demo-20261230T095807Z.dump.gpg: OK
+[2026-12-30T09:58:25Z] decrypting
+gpg: public key decryption failed: No secret key
+gpg: decryption failed: No secret key
+restore-tenant-db: decryption failed
+wrongkey target exists: 0

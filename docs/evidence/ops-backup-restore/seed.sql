@@ -1,0 +1,14 @@
+CREATE SCHEMA crm;
+CREATE TABLE crm.company (id serial PRIMARY KEY, name text NOT NULL, domain text, created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE crm.person (id serial PRIMARY KEY, company_id int REFERENCES crm.company(id), first_name text, last_name text, email text UNIQUE, phone text);
+CREATE TABLE crm.opportunity (id serial PRIMARY KEY, company_id int REFERENCES crm.company(id), name text NOT NULL, stage text NOT NULL, amount_gbp numeric(12,2));
+CREATE TABLE crm.note (id bigserial PRIMARY KEY, person_id int REFERENCES crm.person(id), body text, created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE crm.attachment (id serial PRIMARY KEY, person_id int REFERENCES crm.person(id), file_name text, storage_key text, size_bytes bigint);
+CREATE TABLE crm.activity_log (id bigserial PRIMARY KEY, entity text, entity_id int, action text, at timestamptz NOT NULL DEFAULT now());
+INSERT INTO crm.company (name, domain) SELECT 'Company ' || g, 'company' || g || '.example.co.uk' FROM generate_series(1, 250) g;
+INSERT INTO crm.person (company_id, first_name, last_name, email, phone) SELECT (g % 250) + 1, 'First' || g, 'Last' || g, 'person' || g || '@example.co.uk', '+44 20 7946 ' || lpad(g::text, 4, '0') FROM generate_series(1, 2000) g;
+INSERT INTO crm.opportunity (company_id, name, stage, amount_gbp) SELECT (g % 250) + 1, 'Deal ' || g, (ARRAY['NEW','SCREENING','MEETING','PROPOSAL','CUSTOMER'])[(g % 5) + 1], (g * 37.5)::numeric(12,2) FROM generate_series(1, 800) g;
+INSERT INTO crm.note (person_id, body, created_at) SELECT (g % 2000) + 1, 'Follow-up note ' || g || ' — synthetic test data, ünïcödé ✓', now() - (g || ' minutes')::interval FROM generate_series(1, 5000) g;
+INSERT INTO crm.attachment (person_id, file_name, storage_key, size_bytes) SELECT (g % 2000) + 1, 'file-' || g || '.pdf', 'workspace/attachments/file-' || g || '.pdf', g * 1024 FROM generate_series(1, 600) g;
+INSERT INTO crm.activity_log (entity, entity_id, action) SELECT 'person', (g % 2000) + 1, (ARRAY['create','update','view'])[(g % 3) + 1] FROM generate_series(1, 20000) g;
+ANALYZE;
