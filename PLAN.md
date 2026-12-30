@@ -17,7 +17,7 @@ Phase 1: core setup, licence audit and rebranding (working days 1 to 5).
 | --- | --- |
 | D01: Pin upstream and audit licences | In review. Fork created, branches pinned and protected, governance docs proposed in a PR into `develop`. |
 | [D02](https://app.notion.com/p/444dd43e0a9d81cd8eeac2c01355b137): Set up reproducible local environment | Local setup and baseline checks done. Environment setup, baseline test report and dependency licence scan added to PR #1. Pending independent review. |
-| Phase 1 rebranding | In progress in parallel, in a separate PR. |
+| Phase 1 rebranding (D03–D05) | Implemented on `feature/relvo-branding`, pending independent review. No demo deployment; see [docs/DEVELOPMENT-PROGRESS.md](docs/DEVELOPMENT-PROGRESS.md). |
 
 ## Open items
 
@@ -25,7 +25,7 @@ Phase 1: core setup, licence audit and rebranding (working days 1 to 5).
 2. **Inherited upstream workflows.** The fork carries 60 upstream workflow files. GitHub Actions is disabled. What to keep, replace or remove is a later decision.
 3. **Independent review** of D01 and of this documentation PR before merge.
 4. **Shell `GH_TOKEN`** is rejected by GitHub. Pushes currently use a separate working token configured by the owner.
-5. **Day 2 follow-ups:** two flaky `local.driver.spec.ts` tests, removal of the Cal.com embed from onboarding during rebranding, and exclusion of `@recallai/desktop-sdk`. See [docs/KNOWN-ISSUES.md](docs/KNOWN-ISSUES.md).
+5. **Day 2 follow-ups:** two flaky `local.driver.spec.ts` tests, review of the remaining Cal.com dependency in twenty-website, and exclusion of `@recallai/desktop-sdk`. See [docs/KNOWN-ISSUES.md](docs/KNOWN-ISSUES.md).
 
 ## Next
 

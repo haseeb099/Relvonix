@@ -8,6 +8,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Relvo visual identity (D03–D05): original logo, wordmark and favicon, PWA manifest, and centralized `RELVO_BRAND` configuration for customer-facing screens and transactional emails, with "Built on Twenty" attribution and a corresponding-source link.
+- [docs/REBRANDING-PLAN.md](docs/REBRANDING-PLAN.md), the branding inventory.
+
 - Relvo governance and documentation baseline, reconciled from the Day 1 (D01) audit: `AGENTS.md`, `PLAN.md`, `CHANGELOG.md`, `NOTICE.md`, `THIRD-PARTY-NOTICES.md`, `SECURITY.md`, `CONTRIBUTING.md` and the `docs/` index and technical documents.
 - ADR 0001 recording the decision to recreate `haseeb099/Relvonix` as a native GitHub fork of `twentyhq/twenty`, pinned at `twenty/v2.76.0`.
 - Check-only upstream sync workflow `.github/workflows/upstream-sync.yml` (GitHub Actions is disabled on the fork, so it does not run yet).
@@ -16,5 +19,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- Default email sender is now `Relvo <noreply@relvonix.com>`.
+- Docs, terms and privacy links now point to `relvonix.com`.
+
 - The root `AGENTS.md` symlink to `CLAUDE.md` is replaced by the Relvo `AGENTS.md`. `CLAUDE.md` is unchanged.
 - `develop` no longer enforces an approving GitHub review count, following the owner's decision on 30 Dec 2026. An independent review and owner authorization are still required; `main` still requires one approving review.
+
+### Removed
+
+- Twenty's Cal.com "book a call" step from onboarding and getting started, and the `@calcom/embed-react` dependency (Cal.com Commercial License) from twenty-front.

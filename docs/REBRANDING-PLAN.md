@@ -55,7 +55,7 @@ To minimize merge conflicts during future upstream Twenty synchronizations:
 | Auth Terms & Privacy URLs | `packages/twenty-front/src/modules/auth/utils/getTwentyWebsiteUrl.ts` | **Rebrand** | Base URL uses `RELVO_BRAND.websiteUrl` (`https://relvonix.com`). |
 | Auth Footer & AGPL Source Offer | `packages/twenty-front/src/modules/auth/sign-in-up/components/FooterNote.tsx` | **Rebrand + Attribution-required** | Updated copy to Relvo and added `Built on Twenty · Source Code & Licence` link to `RELVO_BRAND.sourceCodeUrl`. |
 | Default Workspace & Nav Logo | `packages/twenty-front/src/modules/ui/navigation/navigation-drawer/constants/DefaultWorkspaceLogo.ts` | **Rebrand** | Replaced `twentyhq.github.io/.../twenty-logo.png` with `RELVO_BRAND.logoPath`. |
-| Onboarding & Getting Started Logos/Copy | `OnboardingPulsingLogo.tsx`, `OnboardingHeader.tsx`, `OnboardingImportPreviewSyncBadge.tsx`, `GettingStartedBookCallSummary.tsx`, `GettingStartedImportPreview.tsx` | **Rebrand** | Replaced `/images/integrations/twenty-logo.svg` and `Twenty team`/`Twenty fields` strings with Relvo equivalents. |
+| Onboarding & Getting Started Logos/Copy | `OnboardingPulsingLogo.tsx`, `OnboardingHeader.tsx`, `OnboardingImportPreviewSyncBadge.tsx`, `GettingStartedImportPreview.tsx` (`GettingStartedBookCallSummary.tsx` was later removed with the booking step; see section 4) | **Rebrand** | Replaced `/images/integrations/twenty-logo.svg` and `Twenty team`/`Twenty fields` strings with Relvo equivalents. |
 | Documentation Base URL | `packages/twenty-shared/src/constants/DocumentationBaseUrl.ts` | **Rebrand** | Routed `DOCUMENTATION_BASE_URL` through `RELVO_BRAND.docsUrl` (`https://docs.relvonix.com`). |
 | Privacy Safeguards Source Link | `packages/twenty-front/src/modules/settings/privacy/constants/TwentyRepositoryUrl.ts` | **Attribution-required** | Updated `TWENTY_REPOSITORY_URL` to `RELVO_BRAND.sourceCodeUrl` (symbol name kept for upstream compatibility). |
 | Email Head, Logo, Footer & Intro | `packages/twenty-emails/src/components/{BaseHead,Logo,Footer,WhatIsTwenty}.tsx` | **Rebrand + Attribution-required** | Branded to Relvo with `relvonix.com` links, corresponding-source link, and `Built on Twenty (AGPLv3)` attribution. |
@@ -63,4 +63,18 @@ To minimize merge conflicts during future upstream Twenty synchronizations:
 | Server Default Email Sender | `packages/twenty-server/src/engine/core-modules/twenty-config/config-variables.ts` | **Rebrand** | Updated defaults: `EMAIL_FROM_ADDRESS = RELVO_BRAND.emailFromAddress` (`noreply@relvonix.com`), `EMAIL_FROM_NAME = RELVO_BRAND.emailFromName` (`Relvo`). |
 | Internal Package Names, APIs, DB, Env Keys | `packages/twenty-*`, GraphQL/REST, Postgres schemas, `TWENTY_*` env vars | **Keep** | Preserved unchanged for upstream compatibility. |
 | Upstream Licences & Copyright Headers | `LICENSE`, package `LICENSE` files, `@license` headers | **Attribution-required (Keep)** | Preserved intact without modification. |
-| Locale `.po` / Generated Catalogs | `packages/twenty-front/src/locales/`, `packages/twenty-emails/src/locales/` | **Keep (Phase 2 i18n)** | English source strings rebranded; non-English Lingui extraction/translation deferred to localization pass to avoid noisy 40-file diffs in Phase 1. |
+| Locale `.po` / Generated Catalogs | `packages/twenty-front/src/locales/`, `packages/twenty-emails/src/locales/` | **Keep (Phase 2 i18n)** | English source catalogs updated and compiled for twenty-front and twenty-emails. Other frontend locales show an English fallback for the new Relvo strings until they are translated in a later localization pass. |
+
+---
+
+## 4. Removal of the Cal.com booking step
+
+`@calcom/embed-react` and its `@calcom/embed-core` and `@calcom/embed-snippet` dependencies are under the Cal.com Commercial License (EE). Upstream used this embed for Twenty's sales "book a call" step.
+
+- The server always excludes `BOOK_CALL` from getting-started steps, including steps previously saved for a user and regardless of `CALENDAR_BOOKING_PAGE_ID`.
+- The frontend no longer renders the booking action. The "Book a Call" link on the free-trial upgrade page is removed.
+- `/book-call` now redirects to plan selection, so existing links still lead to a working page.
+- The booking-only components, stories, tests and helpers were deleted.
+- `@calcom/embed-react` was removed from `packages/twenty-front/package.json` and from the Vite optimizer list. `yarn.lock` was updated with Yarn.
+- `twenty-website` is unchanged and still depends on `@calcom/embed-react`. The Cal.com packages therefore remain in the monorepo lockfile and must not be distributed through `twenty-website` without a separate licence review.
+- The persisted `BOOK_CALL` enum value and the `CALENDAR_BOOKING_PAGE_ID` configuration key remain for compatibility. No database migration is required.

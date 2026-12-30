@@ -21,6 +21,8 @@ The upstream root [README.md](../README.md) is kept unchanged and still describe
 | [LICENSE](../LICENSE) | Upstream licence text (unchanged) | Upstream |
 | [packages/twenty-server/.env.example](../packages/twenty-server/.env.example), [packages/twenty-front/.env.example](../packages/twenty-front/.env.example) | Upstream environment configuration examples; there is no root `.env.example` | Upstream |
 
+| [REBRANDING-PLAN.md](REBRANDING-PLAN.md) | Relvo visual identity, branding inventory and verification | Draft, pending review |
+
 ## Upstream and licensing
 
 | Document | Purpose | State |
@@ -53,4 +55,4 @@ The upstream root [README.md](../README.md) is kept unchanged and still describe
 
 ## Not yet in this repository
 
-These documents are planned by the repository documentation standard and are not written yet: `ARCHITECTURE.md`, `CODEBASE-MAP.md`, `DATABASE.md`, `API.md`, `CONFIGURATION.md`, `REBRANDING-PLAN.md`, `TESTING.md`, and the SaaS, deployment and operations documents.
+These documents are planned by the repository documentation standard and are not written yet: `ARCHITECTURE.md`, `CODEBASE-MAP.md`, `DATABASE.md`, `API.md`, `CONFIGURATION.md`, `TESTING.md`, and the SaaS, deployment and operations documents.
