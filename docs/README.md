@@ -17,7 +17,7 @@ The upstream root [README.md](../README.md) is kept unchanged and still describe
 | [CONTRIBUTING.md](../CONTRIBUTING.md) | Relvo branch, review and PR workflow | Draft |
 | [SECURITY.md](../SECURITY.md) | Relvo vulnerability reporting, plus the upstream policy | Draft |
 | [NOTICE.md](../NOTICE.md) | Twenty attribution, licence summary, trademark statement | Draft |
-| [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md) | Dependency licence inventory | Draft, transitive scan pending |
+| [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md) | Dependency licence inventory | Draft, includes Day 2 scan |
 | [LICENSE](../LICENSE) | Upstream licence text (unchanged) | Upstream |
 
 ## Upstream and licensing
@@ -31,6 +31,14 @@ The upstream root [README.md](../README.md) is kept unchanged and still describe
 | [FREE-FEATURES.md](FREE-FEATURES.md) | Features available without an Enterprise key | Draft, static review only |
 | [ENTERPRISE-FEATURES.md](ENTERPRISE-FEATURES.md) | Enterprise feature gap register | Draft |
 | [APPLICATION-INVENTORY.md](APPLICATION-INVENTORY.md) | Upstream SDKs and public apps | Draft |
+| [THIRD-PARTY-LICENCE-SCAN.md](THIRD-PARTY-LICENCE-SCAN.md) | Full Day 2 inventory of installed dependency licences | Draft |
+
+## Local development and testing
+
+| Document | Purpose | State |
+| --- | --- | --- |
+| [ENVIRONMENT-SETUP.md](ENVIRONMENT-SETUP.md) | Verified local development setup on Linux | Draft |
+| [BASELINE-TEST-REPORT.md](BASELINE-TEST-REPORT.md) | Baseline lint, typecheck, unit test and health check results | Draft |
 
 ## Planning and decisions
 
@@ -44,4 +52,4 @@ The upstream root [README.md](../README.md) is kept unchanged and still describe
 
 ## Not yet in this repository
 
-These documents are planned by the repository documentation standard and are not written yet: `ARCHITECTURE.md`, `CODEBASE-MAP.md`, `DATABASE.md`, `API.md`, `CONFIGURATION.md`, `REBRANDING-PLAN.md`, `TESTING.md`, and the SaaS, deployment and operations documents. `ENVIRONMENT-SETUP.md` and `BASELINE-TEST-REPORT.md` are being produced by the Day 2 environment work and will arrive in a separate pull request.
+These documents are planned by the repository documentation standard and are not written yet: `ARCHITECTURE.md`, `CODEBASE-MAP.md`, `DATABASE.md`, `API.md`, `CONFIGURATION.md`, `REBRANDING-PLAN.md`, `TESTING.md`, and the SaaS, deployment and operations documents.

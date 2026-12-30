@@ -104,3 +104,21 @@ For any network-accessible deployment of modified Relvo CRM core (AGPLv3):
 - The fork contains the upstream history, including the `/* @license Enterprise */` files, as upstream publishes them.
 - The Day 1 audit recommended legal sign-off before public publication. No written legal sign-off is recorded in the evidence reviewed for this document. This remains an open item for the owner; see [KNOWN-ISSUES.md](KNOWN-ISSUES.md).
 - `ENTERPRISE_KEY` is not set by Relvo. No Enterprise checks have been modified.
+
+---
+
+## 9. Third-party dependency licence scan (Day 2, 30 Dec 2026)
+
+The Day 2 scan covered **3,756** unique installed third-party packages on linux-x64, including development dependencies. It found **no third-party dependency declaring GPL or AGPL**; the core remains subject to the upstream AGPLv3. See [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md) and the full inventory in [THIRD-PARTY-LICENCE-SCAN.md](THIRD-PARTY-LICENCE-SCAN.md). The scan reflects declared licences and is not legal advice.
+
+| Finding | Packages | Action for Relvo |
+| --- | --- | --- |
+| GPL and AGPL dependencies | None found | AGPL obligations still come from the Twenty core itself |
+| LGPL (2) | @img/sharp-libvips-linux-x64@1.3.4 (LGPL-3.0-or-later), rollup-plugin-dts@6.4.1 (LGPL-3.0-only) | Keep the LGPL notices. Keep libvips unmodified and replaceable. rollup-plugin-dts is a build-time tool |
+| MPL family (6) | axe-core, dompurify, harmony-reflect, lightningcss, lightningcss-linux-x64-gnu, web-push | File-level copyleft. Keep notices; publish changes to these files if any are modified and distributed |
+| Cal.com Commercial License (EE) | @calcom/embed-core, @calcom/embed-react, @calcom/embed-snippet | Remove the embed from onboarding in the rebranding pull request. These packages are also direct or indirect dependencies of twenty-website; review that use separately |
+| Zapier Platform Agreement | zapier-platform-cli, zapier-platform-core, zapier-platform-schema (twenty-zapier) | Review the Zapier terms before shipping or redistributing twenty-zapier |
+| Sentry FSL-1.1-Apache-2.0 | sentry CLI 0.50.0 | Build tooling only. Do not redistribute it without a further review |
+| No licence declared | @recallai/desktop-sdk 2.0.29 | Used only by the companion desktop app. Exclude it from Relvo |
+
+The Cal.com removal and the Recall.ai exclusion are planned actions. This documentation change does not modify dependencies.

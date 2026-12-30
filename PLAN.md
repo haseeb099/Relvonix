@@ -16,7 +16,7 @@ Phase 1: core setup, licence audit and rebranding (working days 1 to 5).
 | Task | State (30 Dec 2026) |
 | --- | --- |
 | D01: Pin upstream and audit licences | In review. Fork created, branches pinned and protected, governance docs proposed in a PR into `develop`. |
-| D02: Set up reproducible local environment | In progress in parallel. Its environment and baseline test docs land in a separate PR. |
+| [D02](https://app.notion.com/p/444dd43e0a9d81cd8eeac2c01355b137): Set up reproducible local environment | Local setup and baseline checks done. Environment setup, baseline test report and dependency licence scan added to PR #1. Pending independent review. |
 | Phase 1 rebranding | In progress in parallel, in a separate PR. |
 
 ## Open items
@@ -25,7 +25,8 @@ Phase 1: core setup, licence audit and rebranding (working days 1 to 5).
 2. **Inherited upstream workflows.** The fork carries 60 upstream workflow files. GitHub Actions is disabled. What to keep, replace or remove is a later decision.
 3. **Independent review** of D01 and of this documentation PR before merge.
 4. **Shell `GH_TOKEN`** is rejected by GitHub. Pushes currently use a separate working token configured by the owner.
+5. **Day 2 follow-ups:** two flaky `local.driver.spec.ts` tests, removal of the Cal.com embed from onboarding during rebranding, and exclusion of `@recallai/desktop-sdk`. See [docs/KNOWN-ISSUES.md](docs/KNOWN-ISSUES.md).
 
 ## Next
 
-Review and merge decision on the open Phase 1 pull requests, then continue D02 and the Phase 1 rebranding per the Notion tracker.
+Independent review and merge decision on [PR #1](https://github.com/haseeb099/Relvonix/pull/1), then complete the Phase 1 rebranding and continue per the Notion tracker.

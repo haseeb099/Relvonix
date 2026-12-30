@@ -16,7 +16,7 @@ Relvo keeps changes to upstream files small so upstream syncs stay manageable. N
 | --- | --- |
 | `PLAN.md`, `CHANGELOG.md`, `NOTICE.md`, `THIRD-PARTY-NOTICES.md` | Root governance and attribution files |
 | `SECURITY.md`, `CONTRIBUTING.md` | Root Relvo sections; upstream versions remain unchanged in `.github/` |
-| `docs/README.md` and the other `docs/` files, `docs/adr/` | Relvo documentation |
+| `docs/README.md` and the other `docs/` files, `docs/adr/` | Relvo documentation, including Day 2 environment setup, baseline test and dependency licence documents |
 | `.github/pull_request_template.md` | Relvo PR checklist (upstream has no PR template) |
 | `.github/workflows/upstream-sync.yml` | Check-only upstream sync workflow |
 | `.cursor/rules/*.mdc` | Scoped Cursor rules that refer to `AGENTS.md` |

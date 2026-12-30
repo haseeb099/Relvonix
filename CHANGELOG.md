@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - ADR 0001 recording the decision to recreate `haseeb099/Relvonix` as a native GitHub fork of `twentyhq/twenty`, pinned at `twenty/v2.76.0`.
 - Check-only upstream sync workflow `.github/workflows/upstream-sync.yml` (GitHub Actions is disabled on the fork, so it does not run yet).
 - Pull request template and scoped Cursor rules under `.cursor/rules/`.
+- Day 2 (D02) documentation: local environment setup, baseline test report, third-party dependency licence scan, and the corresponding known issues.
 
 ### Changed
 

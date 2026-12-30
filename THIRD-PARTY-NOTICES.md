@@ -1,6 +1,6 @@
 # Third-party notices and dependency licence inventory
 
-> **Status:** Draft. This is the Day 1 partial inventory from `yarn.lock` and the workspace `package.json` files at `twenty/v2.76.0`. The full transitive licence scan is Day 2 work and will be added in a separate pull request.
+> **Status:** Draft. Updated with the Day 2 (D02) scan of installed dependencies at `twenty/v2.76.0`. Pending review; not a final compliance sign-off.
 
 ## Summary at `twenty/v2.76.0` (`eebb0688834b3dea04afd4fe8f14dcdd1fb871f4`)
 
@@ -21,8 +21,20 @@
 
 See [docs/LICENSE-AUDIT.md](docs/LICENSE-AUDIT.md) for the full first-party licence audit.
 
-## Transitive licence scan status
+## Third-party dependency licence scan (Day 2)
 
-`yarn.lock` (Yarn Berry format) does not embed SPDX licence metadata, so a transitive scan needs an installed `node_modules`. That scan was not part of Day 1. Until its results are added here, this file is not a complete third-party notice.
+The Day 2 scan read the declared licences of **3,756** unique installed third-party packages (name and version) on linux-x64 after `yarn install --immutable`. It includes development dependencies and optional packages for that platform. Packages for macOS, Windows and other architectures were not installed and were not scanned. The full per-package inventory is in [docs/THIRD-PARTY-LICENCE-SCAN.md](docs/THIRD-PARTY-LICENCE-SCAN.md).
 
-Any copyleft, source-available or unknown-licence transitive dependency found by the scan must be reviewed and recorded here before the first customer deployment.
+| Finding | Packages | Action for Relvo |
+| --- | --- | --- |
+| GPL and AGPL dependencies | None found | AGPL obligations still come from the Twenty core itself |
+| LGPL (2) | @img/sharp-libvips-linux-x64@1.3.4 (LGPL-3.0-or-later), rollup-plugin-dts@6.4.1 (LGPL-3.0-only) | Keep the LGPL notices. Keep libvips unmodified and replaceable. rollup-plugin-dts is a build-time tool |
+| MPL family (6) | axe-core, dompurify, harmony-reflect, lightningcss, lightningcss-linux-x64-gnu, web-push | File-level copyleft. Keep notices; publish changes to these files if any are modified and distributed |
+| Cal.com Commercial License (EE) | @calcom/embed-core, @calcom/embed-react, @calcom/embed-snippet | Remove the embed from onboarding in the rebranding pull request. These packages are also direct or indirect dependencies of twenty-website; review that use separately |
+| Zapier Platform Agreement | zapier-platform-cli, zapier-platform-core, zapier-platform-schema (twenty-zapier) | Review the Zapier terms before shipping or redistributing twenty-zapier |
+| Sentry FSL-1.1-Apache-2.0 | sentry CLI 0.50.0 | Build tooling only. Do not redistribute it without a further review |
+| No licence declared | @recallai/desktop-sdk 2.0.29 | Used only by the companion desktop app. Exclude it from Relvo |
+
+Seven packages declare no licence field. Six of them contain MIT or MIT-style terms in their bundled licence or readme files; the seventh is `@recallai/desktop-sdk`.
+
+Each dependency remains under its own licence, and its original licence and copyright notices must be retained when it is distributed. Before the first customer deployment, generate the notices for the exact production build and target platform, and confirm the exclusions above. This file is not legal advice.

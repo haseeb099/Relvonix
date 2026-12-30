@@ -26,7 +26,7 @@ Check `git status`, the current branch and the base SHA before editing. Preserve
 - **Package manager:** `yarn@4.18.1` through `corepack`. Do not use npm or pnpm to install.
 - **Services:** PostgreSQL 16 and Redis 8
 - **Commands:** see the Commands section of [CLAUDE.md](CLAUDE.md). Common Nx targets are `npx nx lint <pkg>`, `npx nx typecheck <pkg>`, `npx nx test <pkg>` and `npx nx build <pkg>` for `twenty-shared`, `twenty-server` and `twenty-front`.
-- Verified setup instructions and baseline results belong in `docs/ENVIRONMENT-SETUP.md` and `docs/BASELINE-TEST-REPORT.md`, which are delivered by the Day 2 environment work and are not part of this document set yet.
+- Verified setup instructions and baseline results are in [docs/ENVIRONMENT-SETUP.md](docs/ENVIRONMENT-SETUP.md) and [docs/BASELINE-TEST-REPORT.md](docs/BASELINE-TEST-REPORT.md).
 
 ## 4. Licensing and legal rules
 
