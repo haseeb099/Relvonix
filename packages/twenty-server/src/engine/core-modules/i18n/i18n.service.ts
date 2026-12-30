@@ -97,13 +97,31 @@ export class I18nService implements OnModuleInit {
       'zh-TW': zhHantMessages,
     };
 
+    // English fallback for rebranded messages until other locales are translated.
+    const relvoBrandFallbackMessages: Messages = Object.fromEntries(
+      [
+        '/gOh1g',
+        'FkMWZi',
+        'GZY3zu',
+        'L0EV3P',
+        'Vo73UV',
+        'cB/JjG',
+        'fD7fii',
+      ].map((id) => [id, enMessages[id]]),
+    );
+
     (
       Object.entries(messagesByLocale) as [keyof typeof APP_LOCALES, Messages][]
     ).forEach(([locale, messages]) => {
       const localeI18n = setupI18n();
 
       localeI18n.setMessagesCompiler(compileMessage);
-      localeI18n.load(locale, messages);
+      localeI18n.load(
+        locale,
+        locale === SOURCE_LOCALE
+          ? messages
+          : { ...relvoBrandFallbackMessages, ...messages },
+      );
       localeI18n.activate(locale);
 
       this.i18nInstancesMap[locale] = localeI18n;

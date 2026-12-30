@@ -91,7 +91,7 @@ export class ApproveApplicationPermissionsTool extends BaseTool<
 
       return {
         success: false,
-        message: `Approving the permissions of ${application.name} is done from Twenty`,
+        message: `Approving the permissions of ${application.name} is done from Relvo`,
         error: `Ask the user to approve them ${isDefined(settingsUrl) ? `on its page: ${settingsUrl}` : 'in Settings > Applications'}`,
       };
     }

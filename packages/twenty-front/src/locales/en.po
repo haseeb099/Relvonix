@@ -2353,10 +2353,10 @@ msgstr "Access to {objectLabelPlural} is set by roles, not record by record."
 msgid "Access to specific features"
 msgstr "Access to specific features"
 
-#. js-lingui-id: rkbqAv
+#. js-lingui-id: 57Wq1w
 #: src/modules/settings/mcp/utils/mcpSetup.ts
-msgid "Access your Twenty workspace through MCP"
-msgstr "Access your Twenty workspace through MCP"
+msgid "Access your Relvo workspace through MCP"
+msgstr "Access your Relvo workspace through MCP"
 
 #. js-lingui-id: CrjDqe
 #: src/modules/applications/constants/OAuthScopeLabels.ts
@@ -2467,10 +2467,10 @@ msgstr "Action to approve"
 msgid "Actions"
 msgstr "Actions"
 
-#. js-lingui-id: ZDUQB7
+#. js-lingui-id: atDpRT
 #: src/modules/settings/roles/role-permissions/permission-flags/constants/TwentyRolePermissionFlagsPages.ts
-msgid "Actions built into Twenty"
-msgstr "Actions built into Twenty"
+msgid "Actions built into Relvo"
+msgstr "Actions built into Relvo"
 
 #. js-lingui-id: ecdYx+
 #: src/modules/settings/applications/constants/ApplicationContentTypeConfigs.ts
@@ -3072,6 +3072,11 @@ msgstr "Add reaction"
 msgid "Add relation"
 msgstr "Add relation"
 
+#. js-lingui-id: MIFOn8
+#: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
+msgid "Add Relvo as a Streamable HTTP extension in Goose."
+msgstr "Add Relvo as a Streamable HTTP extension in Goose."
+
 #. js-lingui-id: 32bGrY
 #: src/modules/workflow/workflow-steps/workflow-actions/if-else-action/components/WorkflowEditActionIfElseBody.tsx
 msgid "Add route"
@@ -3159,40 +3164,40 @@ msgstr "Add tab"
 msgid "Add teammates"
 msgstr "Add teammates"
 
-#. js-lingui-id: FKGcEL
+#. js-lingui-id: aQxGqw
 #: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-msgid "Add the Twenty MCP server as a remote context server in Zed."
-msgstr "Add the Twenty MCP server as a remote context server in Zed."
+msgid "Add the Relvo MCP server as a remote context server in Zed."
+msgstr "Add the Relvo MCP server as a remote context server in Zed."
 
-#. js-lingui-id: iA2nHX
+#. js-lingui-id: 0zU6Fs
 #: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-msgid "Add the Twenty MCP server from Augment Code settings."
-msgstr "Add the Twenty MCP server from Augment Code settings."
+msgid "Add the Relvo MCP server from Augment Code settings."
+msgstr "Add the Relvo MCP server from Augment Code settings."
 
-#. js-lingui-id: l+NzAk
+#. js-lingui-id: 3kZML6
 #: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-msgid "Add the Twenty MCP server from Raycast's MCP commands or settings."
-msgstr "Add the Twenty MCP server from Raycast's MCP commands or settings."
+msgid "Add the Relvo MCP server from Raycast's MCP commands or settings."
+msgstr "Add the Relvo MCP server from Raycast's MCP commands or settings."
 
-#. js-lingui-id: j6G/yI
+#. js-lingui-id: 5m6RUa
 #: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-msgid "Add the Twenty MCP server in Gemini CLI settings."
-msgstr "Add the Twenty MCP server in Gemini CLI settings."
+msgid "Add the Relvo MCP server in Gemini CLI settings."
+msgstr "Add the Relvo MCP server in Gemini CLI settings."
 
-#. js-lingui-id: /OyhlM
+#. js-lingui-id: D3ZXdz
 #: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-msgid "Add the Twenty MCP server to your LibreChat configuration file."
-msgstr "Add the Twenty MCP server to your LibreChat configuration file."
+msgid "Add the Relvo MCP server to your LibreChat configuration file."
+msgstr "Add the Relvo MCP server to your LibreChat configuration file."
 
-#. js-lingui-id: K0DXoj
+#. js-lingui-id: gOnwS/
 #: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-msgid "Add the Twenty remote server with LM Studio's install link."
-msgstr "Add the Twenty remote server with LM Studio's install link."
+msgid "Add the Relvo remote server with LM Studio's install link."
+msgstr "Add the Relvo remote server with LM Studio's install link."
 
-#. js-lingui-id: BTFMKE
+#. js-lingui-id: 7hucfd
 #: src/pages/settings/communications/SettingsWorkspaceCommunicationGroupChannelDetail.tsx
-msgid "Add these records at your DNS provider. Twenty checks them automatically."
-msgstr "Add these records at your DNS provider. Twenty checks them automatically."
+msgid "Add these records at your DNS provider. Relvo checks them automatically."
+msgstr "Add these records at your DNS provider. Relvo checks them automatically."
 
 #. js-lingui-id: Bc+ryO
 #: src/modules/related-record-paths/components/SettingsObjectRelatedRecordPathPicker.tsx
@@ -3225,11 +3230,6 @@ msgstr "Add topic"
 #: src/modules/object-core/agents/components/CoreAgentTriggersSection.tsx
 msgid "Add trigger"
 msgstr "Add trigger"
-
-#. js-lingui-id: 4D/zWv
-#: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-msgid "Add Twenty as a Streamable HTTP extension in Goose."
-msgstr "Add Twenty as a Streamable HTTP extension in Goose."
 
 #. js-lingui-id: XnwceV
 #: src/pages/settings/applications/components/SettingsApplicationRegistrationRedirectURIsInput.tsx
@@ -4774,10 +4774,10 @@ msgstr "application variable"
 msgid "Applications"
 msgstr "Applications"
 
-#. js-lingui-id: q7rlQw
+#. js-lingui-id: qoeXFx
 #: src/pages/settings/applications/tabs/SettingsApplicationsAvailableTab.tsx
-msgid "Applications below have not been reviewed by Twenty. Use at your own risk."
-msgstr "Applications below have not been reviewed by Twenty. Use at your own risk."
+msgid "Applications below have not been reviewed by Relvo. Use at your own risk."
+msgstr "Applications below have not been reviewed by Relvo. Use at your own risk."
 
 #. js-lingui-id: p98xmP
 #: src/modules/settings/admin-panel/components/SettingsAdminWorkspaceUsageLimitsSection.tsx
@@ -5600,10 +5600,10 @@ msgstr "Automatically create People records when receiving or sending emails"
 msgid "Automatically install this app on every newly created workspace"
 msgstr "Automatically install this app on every newly created workspace"
 
-#. js-lingui-id: MHsVk5
+#. js-lingui-id: v+ryF5
 #: src/pages/settings/ai/components/SettingsAiModelTiersPreview.tsx
-msgid "Automatically selected by Twenty for this mode."
-msgstr "Automatically selected by Twenty for this mode."
+msgid "Automatically selected by Relvo for this mode."
+msgstr "Automatically selected by Relvo for this mode."
 
 #. js-lingui-id: XFGV21
 #: src/pages/settings/applications/tabs/SettingsApplicationAutoUpdateSection.tsx
@@ -5954,10 +5954,10 @@ msgstr "Billing interval"
 msgid "Billing period"
 msgstr "Billing period"
 
-#. js-lingui-id: xF/NXI
+#. js-lingui-id: VUBhsj
 #: src/modules/settings/billing/hooks/useBillingPortalSession.ts
-msgid "Billing portal session error. Please retry or contact Twenty team"
-msgstr "Billing portal session error. Please retry or contact Twenty team"
+msgid "Billing portal session error. Please retry or contact Relvo team"
+msgstr "Billing portal session error. Please retry or contact Relvo team"
 
 #. js-lingui-id: H++SIW
 #: src/modules/settings/billing/hooks/useBillingSubscriptionChangeWording.ts
@@ -6128,11 +6128,6 @@ msgstr "Bronze"
 msgid "Brown"
 msgstr "Brown"
 
-#. js-lingui-id: hKAV/O
-#: src/pages/settings/community/SettingsCommunity.tsx
-msgid "Browse partners"
-msgstr "Browse partners"
-
 #. js-lingui-id: GliY5Z
 #: src/pages/settings/applications/SettingsAvailableApplicationDetails.tsx
 msgid "Browse the marketplace"
@@ -6167,11 +6162,6 @@ msgstr "Build many-to-many relations"
 #: src/modules/object-record/record-column-scope/utils/getScopedRelationColumnDescription.ts
 msgid "Built in this view from {relationLabel}. Can't be sorted or filtered."
 msgstr "Built in this view from {relationLabel}. Can't be sorted or filtered."
-
-#. js-lingui-id: yDcuP6
-#: src/modules/settings/privacy/components/SettingsPrivacyCompliance.tsx
-msgid "Built to meet EU data protection rules"
-msgstr "Built to meet EU data protection rules"
 
 #. js-lingui-id: +7fBMP
 #: src/modules/settings/applications/components/SettingsApplicationsTableApplicationRow.tsx
@@ -6980,10 +6970,10 @@ msgstr "Changelog"
 msgid "Changes"
 msgstr "Changes"
 
-#. js-lingui-id: OhVo1W
+#. js-lingui-id: 0w8qPL
 #: src/modules/settings/applications/components/SettingsApplicationIframeMediaPermissionsSection.tsx
-msgid "Changes saved. Reload open Twenty tabs to apply the updated permissions. Reloading ends active calls and recordings."
-msgstr "Changes saved. Reload open Twenty tabs to apply the updated permissions. Reloading ends active calls and recordings."
+msgid "Changes saved. Reload open Relvo tabs to apply the updated permissions. Reloading ends active calls and recordings."
+msgstr "Changes saved. Reload open Relvo tabs to apply the updated permissions. Reloading ends active calls and recordings."
 
 #. js-lingui-id: oRH6Dq
 #: src/modules/metadata-error-handler/hooks/useMetadataErrorHandler.ts
@@ -7083,11 +7073,6 @@ msgstr "Chat Sessions"
 msgid "Chat stopped: no more available credits."
 msgstr "Chat stopped: no more available credits."
 
-#. js-lingui-id: yOaaWk
-#: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-msgid "ChatGPT"
-msgstr "ChatGPT"
-
 #. js-lingui-id: 8Q+lLG
 #: src/modules/settings/usage/constants/UsageOperationTypeLabels.ts
 #: src/modules/side-panel/pages/search-ai-chats/components/SidePanelAiChatPickerList.tsx
@@ -7172,11 +7157,11 @@ msgstr "checkbox"
 msgid "Checked only when the record this rule belongs to is saved. Editing the related record does not check it again."
 msgstr "Checked only when the record this rule belongs to is saved. Editing the related record does not check it again."
 
-#. js-lingui-id: SxwQE8
+#. js-lingui-id: tMFqFv
 #: src/modules/settings/billing/hooks/useHandleCheckoutSession.ts
 #: src/modules/settings/billing/hooks/useHandleCheckoutSession.ts
-msgid "Checkout session error. Please retry or contact Twenty team"
-msgstr "Checkout session error. Please retry or contact Twenty team"
+msgid "Checkout session error. Please retry or contact Relvo team"
+msgstr "Checkout session error. Please retry or contact Relvo team"
 
 #. js-lingui-id: SviKkE
 #: src/modules/localization/hooks/useLocaleOptions.ts
@@ -7341,10 +7326,10 @@ msgstr "Choose what happens when you click a phone number"
 msgid "Choose what happens when you click an email"
 msgstr "Choose what happens when you click an email"
 
-#. js-lingui-id: XDg9PA
+#. js-lingui-id: us3FU7
 #: src/modules/settings/privacy/components/SettingsPrivacySharingWithTwenty.tsx
-msgid "Choose what Twenty can access to support you and improve the product."
-msgstr "Choose what Twenty can access to support you and improve the product."
+msgid "Choose what Relvo can access to support you and improve the product."
+msgstr "Choose what Relvo can access to support you and improve the product."
 
 #. js-lingui-id: Fi1ujk
 #: src/pages/settings/ai/components/SettingsAiBehaviorSection.tsx
@@ -8264,6 +8249,16 @@ msgstr "Configure search"
 msgid "Configure SMTP settings to send emails from your account."
 msgstr "Configure SMTP settings to send emails from your account."
 
+#. js-lingui-id: oWSReE
+#: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
+msgid "Configure the Relvo MCP server manually in Cascade."
+msgstr "Configure the Relvo MCP server manually in Cascade."
+
+#. js-lingui-id: ixrIZw
+#: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
+msgid "Configure the Relvo MCP server manually in Cline."
+msgstr "Configure the Relvo MCP server manually in Cline."
+
 #. js-lingui-id: CcCy4C
 #: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
 msgid "Configure the remote MCP server through Warp's agent settings."
@@ -8273,16 +8268,6 @@ msgstr "Configure the remote MCP server through Warp's agent settings."
 #: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
 msgid "Configure the remote server in Amazon Q Developer's MCP settings."
 msgstr "Configure the remote server in Amazon Q Developer's MCP settings."
-
-#. js-lingui-id: g1/8jH
-#: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-msgid "Configure the Twenty MCP server manually in Cascade."
-msgstr "Configure the Twenty MCP server manually in Cascade."
-
-#. js-lingui-id: XiyvRh
-#: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-msgid "Configure the Twenty MCP server manually in Cline."
-msgstr "Configure the Twenty MCP server manually in Cline."
 
 #. js-lingui-id: qA9AGQ
 #: src/modules/settings/domains/components/SettingsDomainRecords.tsx
@@ -9260,10 +9245,10 @@ msgstr "Count all"
 msgid "Count by"
 msgstr "Count by"
 
-#. js-lingui-id: EEqRLn
+#. js-lingui-id: rqxz4G
 #: src/modules/settings/workspace/components/ClickTrackingSwitch.tsx
-msgid "Count clicks by routing campaign links through Twenty before the original page."
-msgstr "Count clicks by routing campaign links through Twenty before the original page."
+msgid "Count clicks by routing campaign links through Relvo before the original page."
+msgstr "Count clicks by routing campaign links through Relvo before the original page."
 
 #. js-lingui-id: vQJINq
 #: src/modules/object-record/record-board/record-board-column/utils/getAggregateOperationLabel.ts
@@ -11657,11 +11642,6 @@ msgstr "Disconnected"
 msgid "Disconnected {successfulCount} of {totalCount} connections. Could not disconnect: {failedLabels}."
 msgstr "Disconnected {successfulCount} of {totalCount} connections. Could not disconnect: {failedLabels}."
 
-#. js-lingui-id: OdPOhy
-#: src/modules/settings/community/constants/SettingsCommunityPage.ts
-msgid "Discord"
-msgstr "Discord"
-
 #. js-lingui-id: H6Ma8Z
 #: src/modules/settings/admin-panel/constants/BillingArrangementTypeLabels.ts
 msgid "Discount"
@@ -11804,6 +11784,7 @@ msgid "Document"
 msgstr "Document"
 
 #. js-lingui-id: TvY/XA
+#: src/modules/settings/community/constants/SettingsCommunityPage.ts
 #: src/modules/settings/developers/constants/SettingsDevelopersPage.ts
 #: src/modules/settings/hooks/useSettingsNavigationItems.tsx
 msgid "Documentation"
@@ -13565,10 +13546,10 @@ msgstr "Error while cancelling interval switching."
 msgid "Error while cancelling plan switching."
 msgstr "Error while cancelling plan switching."
 
-#. js-lingui-id: QmR+2U
+#. js-lingui-id: PON/wE
 #: src/modules/settings/billing/hooks/useEndSubscriptionTrialPeriod.ts
-msgid "Error while ending trial period. Please contact Twenty team."
-msgstr "Error while ending trial period. Please contact Twenty team."
+msgid "Error while ending trial period. Please contact Relvo team."
+msgstr "Error while ending trial period. Please contact Relvo team."
 
 #. js-lingui-id: 5g78zo
 #: src/pages/settings/members/SettingsWorkspaceMember.tsx
@@ -13762,20 +13743,15 @@ msgstr "Every object follows the all objects access."
 msgid "Every object of this workspace as CSV files in one zip, kept for 1 day. Works for suspended workspaces."
 msgstr "Every object of this workspace as CSV files in one zip, kept for 1 day. Works for suspended workspaces."
 
-#. js-lingui-id: h3QLIe
-#: src/modules/settings/privacy/components/SettingsPrivacyCompliance.tsx
-msgid "Every provider that handles your data"
-msgstr "Every provider that handles your data"
-
 #. js-lingui-id: 10YMFG
 #: src/modules/settings/roles/role-permissions/object-overrides/components/SettingsRolePermissionsObjectsSection.tsx
 msgid "Every regular object follows the all objects access. Advanced objects have their own access, shown with the filter."
 msgstr "Every regular object follows the all objects access. Advanced objects have their own access, shown with the filter."
 
-#. js-lingui-id: SpXUci
+#. js-lingui-id: rac4UA
 #: src/modules/applications/utils/getStandardApplicationReadme.ts
 msgid ""
-"Every Twenty workspace starts with this app. It defines the shape of your CRM: the core objects, how they relate to each other, and the views and record pages your team works in. Marketplace apps, AI agents and your own customizations all build on top of it.\n"
+"Every Relvo workspace starts with this app. It defines the shape of your CRM: the core objects, how they relate to each other, and the views and record pages your team works in. Marketplace apps, AI agents and your own customizations all build on top of it.\n"
 "\n"
 "## ✨ What you get\n"
 "\n"
@@ -13787,7 +13763,7 @@ msgid ""
 "\n"
 "## 📌 Good to know\n"
 "\n"
-"- Installed on every workspace and maintained by Twenty\n"
+"- Installed on every workspace and maintained by Relvo\n"
 "- Cannot be uninstalled: the rest of the workspace is built on it\n"
 "- Your own objects, fields and layouts live in the **Custom** app\n"
 "\n"
@@ -13795,7 +13771,7 @@ msgid ""
 "\n"
 "**Free**: no credits, no metering."
 msgstr ""
-"Every Twenty workspace starts with this app. It defines the shape of your CRM: the core objects, how they relate to each other, and the views and record pages your team works in. Marketplace apps, AI agents and your own customizations all build on top of it.\n"
+"Every Relvo workspace starts with this app. It defines the shape of your CRM: the core objects, how they relate to each other, and the views and record pages your team works in. Marketplace apps, AI agents and your own customizations all build on top of it.\n"
 "\n"
 "## ✨ What you get\n"
 "\n"
@@ -13807,7 +13783,7 @@ msgstr ""
 "\n"
 "## 📌 Good to know\n"
 "\n"
-"- Installed on every workspace and maintained by Twenty\n"
+"- Installed on every workspace and maintained by Relvo\n"
 "- Cannot be uninstalled: the rest of the workspace is built on it\n"
 "- Your own objects, fields and layouts live in the **Custom** app\n"
 "\n"
@@ -13843,7 +13819,7 @@ msgstr "Everyone with access to {objectLabelPlural}"
 msgid "Everything"
 msgstr "Everything"
 
-#. js-lingui-id: BnV3Mw
+#. js-lingui-id: pQIYUT
 #: src/modules/applications/utils/getCustomApplicationReadme.ts
 msgid ""
 "Everything you build directly in this workspace lives here. Every object, field, view or automation you add on top of the Standard app is grouped under Custom, so your schema changes, interface changes and workspace-specific logic stay in one place.\n"
@@ -13858,7 +13834,7 @@ msgid ""
 "\n"
 "- Created with your workspace and unique to it\n"
 "- Cannot be uninstalled: it holds your workspace's customizations\n"
-"- Customizations you make from the Twenty interface are saved here automatically\n"
+"- Customizations you make from the Relvo interface are saved here automatically\n"
 "\n"
 "## 💳 Billing\n"
 "\n"
@@ -13876,7 +13852,7 @@ msgstr ""
 "\n"
 "- Created with your workspace and unique to it\n"
 "- Cannot be uninstalled: it holds your workspace's customizations\n"
-"- Customizations you make from the Twenty interface are saved here automatically\n"
+"- Customizations you make from the Relvo interface are saved here automatically\n"
 "\n"
 "## 💳 Billing\n"
 "\n"
@@ -15468,11 +15444,6 @@ msgstr "Folder/Label import"
 msgid "Folders"
 msgstr "Folders"
 
-#. js-lingui-id: I7Exsw
-#: src/pages/settings/community/SettingsCommunity.tsx
-msgid "Follow us on X"
-msgstr "Follow us on X"
-
 #. js-lingui-id: 2LsdFn
 #: src/pages/settings/developers/components/SettingsDevelopersLogsSection.tsx
 msgid "Follow what happens in your workspace: record changes, app logs, webhook calls, security events and usage."
@@ -15889,11 +15860,6 @@ msgstr "Functions"
 msgid "Functions - Settings"
 msgstr "Functions - Settings"
 
-#. js-lingui-id: arkG3W
-#: src/modules/settings/privacy/components/SettingsPrivacyCompliance.tsx
-msgid "GDPR"
-msgstr "GDPR"
-
 #. js-lingui-id: WFxtuG
 #: src/modules/ai-chat/constants/AiChatAssistantAvatarShapeLabels.ts
 msgid "Gem"
@@ -16035,10 +16001,10 @@ msgstr "Get Organization"
 msgid "Get Organization Key"
 msgstr "Get Organization Key"
 
-#. js-lingui-id: tSEBGq
+#. js-lingui-id: E2NEAN
 #: src/modules/settings/experience/components/SettingsExperienceNotificationsTab.tsx
-msgid "Get push notifications on this device when you are not looking at Twenty"
-msgstr "Get push notifications on this device when you are not looking at Twenty"
+msgid "Get push notifications on this device when you are not looking at Relvo"
+msgstr "Get push notifications on this device when you are not looking at Relvo"
 
 #. js-lingui-id: NXEW3h
 #: src/pages/onboarding/InviteTeam.tsx
@@ -16571,10 +16537,10 @@ msgstr "Hebrew"
 msgid "Help center"
 msgstr "Help center"
 
-#. js-lingui-id: GY8MUv
+#. js-lingui-id: sGhKhq
 #: src/modules/settings/privacy/components/SettingsPrivacySharingWithTwenty.tsx
-msgid "Help improve Twenty"
-msgstr "Help improve Twenty"
+msgid "Help improve Relvo"
+msgstr "Help improve Relvo"
 
 #. js-lingui-id: tIb8bD
 #: src/modules/ai-chat/constants/AiChatAssistantAvatarShapeLabels.ts
@@ -16710,11 +16676,6 @@ msgstr "High"
 #: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
 msgid "Highlighted quotation"
 msgstr "Highlighted quotation"
-
-#. js-lingui-id: o56sHL
-#: src/pages/settings/community/SettingsCommunity.tsx
-msgid "Hire a partner to help you implement and customize Relvo."
-msgstr "Hire a partner to help you implement and customize Relvo."
 
 #. js-lingui-id: i0qMbr
 #: src/modules/ai-chat/instance/components/AiChatNewThreadPageActions.tsx
@@ -17383,10 +17344,10 @@ msgstr "Included per seat"
 msgid "Includes"
 msgstr "Includes"
 
-#. js-lingui-id: P3i91M
+#. js-lingui-id: w29wHz
 #: src/modules/settings/roles/role-permissions/permission-flags/constants/TwentyRolePermissionFlagsPages.ts
-msgid "Including actions Twenty adds later"
-msgstr "Including actions Twenty adds later"
+msgid "Including actions Relvo adds later"
+msgstr "Including actions Relvo adds later"
 
 #. js-lingui-id: qcYtJm
 #: src/modules/ai/permissions/components/AiPermissionsApplicationsSection.tsx
@@ -17399,10 +17360,10 @@ msgstr "Including apps installed later"
 msgid "Including ones added later"
 msgstr "Including ones added later"
 
-#. js-lingui-id: cbRSoL
+#. js-lingui-id: gIM5ON
 #: src/modules/settings/roles/role-permissions/permission-flags/constants/TwentyRolePermissionFlagsPages.ts
-msgid "Including pages Twenty adds later"
-msgstr "Including pages Twenty adds later"
+msgid "Including pages Relvo adds later"
+msgstr "Including pages Relvo adds later"
 
 #. js-lingui-id: hpARqh
 #: src/modules/settings/roles/role-permissions/applications/components/SettingsRoleApplicationForm.tsx
@@ -17440,11 +17401,6 @@ msgstr "Increase to ${priceDisplay}"
 #: src/modules/settings/components/SettingsCounter.tsx
 msgid "Increase value"
 msgstr "Increase value"
-
-#. js-lingui-id: dW+3Q4
-#: src/modules/settings/privacy/components/SettingsPrivacyCompliance.tsx
-msgid "Independently audited security controls"
-msgstr "Independently audited security controls"
 
 #. js-lingui-id: O5wNUa
 #: src/modules/metadata-error-handler/hooks/useMetadataErrorHandler.ts
@@ -18392,11 +18348,6 @@ msgstr "john.doe@example.com"
 #: src/pages/auth/SignInUp.tsx
 msgid "Join {workspaceName} team"
 msgstr "Join {workspaceName} team"
-
-#. js-lingui-id: 31TuIx
-#: src/pages/settings/community/SettingsCommunity.tsx
-msgid "Join our Discord"
-msgstr "Join our Discord"
 
 #. js-lingui-id: cIo6Vk
 #: src/modules/settings/community/constants/SettingsCommunityPage.ts
@@ -19873,10 +19824,10 @@ msgstr "Lowest first"
 msgid "M"
 msgstr "M"
 
-#. js-lingui-id: PcJKDa
+#. js-lingui-id: u7sWDJ
 #: src/modules/settings/experience/components/BrowserNotificationSetupDialog.tsx
-msgid "macOS can block notifications even when {browserLabel} allows Twenty. Open Notifications, select {settingsEntryLabel} and turn on Allow notifications. If Focus is on, turn it off. Then send a test."
-msgstr "macOS can block notifications even when {browserLabel} allows Twenty. Open Notifications, select {settingsEntryLabel} and turn on Allow notifications. If Focus is on, turn it off. Then send a test."
+msgid "macOS can block notifications even when {browserLabel} allows Relvo. Open Notifications, select {settingsEntryLabel} and turn on Allow notifications. If Focus is on, turn it off. Then send a test."
+msgstr "macOS can block notifications even when {browserLabel} allows Relvo. Open Notifications, select {settingsEntryLabel} and turn on Allow notifications. If Focus is on, turn it off. Then send a test."
 
 #. js-lingui-id: MsaCqr
 #: src/modules/settings/accounts/components/SettingsAccountsConnectionForm.tsx
@@ -20692,10 +20643,10 @@ msgstr "Model is required"
 msgid "Model tier · switches to an allowed model"
 msgstr "Model tier · switches to an allowed model"
 
-#. js-lingui-id: iaurWj
+#. js-lingui-id: UDRTCf
 #: src/pages/settings/ai/components/SettingsAiModelsTab.tsx
-msgid "Model used when you chat with Twenty"
-msgstr "Model used when you chat with Twenty"
+msgid "Model used when you chat with Relvo"
+msgstr "Model used when you chat with Relvo"
 
 #. js-lingui-id: //nm2/
 #: src/modules/settings/ai/constants/SettingsAiPage.ts
@@ -21358,10 +21309,10 @@ msgstr "Never keeps {assistantName} out. Only when mentioned asks {assistantName
 msgid "Never shown at sign-in. Members use the workspace URL."
 msgstr "Never shown at sign-in. Members use the workspace URL."
 
-#. js-lingui-id: 3JnA+j
+#. js-lingui-id: QWclQW
 #: src/modules/settings/privacy/components/SettingsPrivacySafeguards.tsx
-msgid "Never, by Twenty or providers"
-msgstr "Never, by Twenty or providers"
+msgid "Never, by Relvo or providers"
+msgstr "Never, by Relvo or providers"
 
 #. js-lingui-id: isRobC
 #: src/modules/ai-chat/messages/components/AiChatMessage.tsx
@@ -23433,11 +23384,6 @@ msgstr "Off"
 msgid "Off the beaten path"
 msgstr "Off the beaten path"
 
-#. js-lingui-id: s1X4Cm
-#: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-msgid "Official app"
-msgstr "Official app"
-
 #. js-lingui-id: 6Aih4U
 #: src/modules/ai-chat/composer/utils/getAiChatDraftIntroStatus.ts
 #: src/modules/ai-chat/threads/components/AiChatMemberPresence.tsx
@@ -23587,10 +23533,10 @@ msgstr "One part of the date as a number, in UTC: YEAR, QUARTER, MONTH, WEEK, DA
 msgid "One per run"
 msgstr "One per run"
 
-#. js-lingui-id: 1WZTTl
+#. js-lingui-id: qxMU2K
 #: src/pages/settings/enterprise/SettingsEnterprise.tsx
-msgid "One subscription provides one Organization key that powers one production instance and one potential staging or test instance. To run a staging or test environment, install Twenty on a second server, activate it with this same Organization key, then register that server as a development instance. Development instances unlock premium features without extra billing and do not count toward your production seats."
-msgstr "One subscription provides one Organization key that powers one production instance and one potential staging or test instance. To run a staging or test environment, install Twenty on a second server, activate it with this same Organization key, then register that server as a development instance. Development instances unlock premium features without extra billing and do not count toward your production seats."
+msgid "One subscription provides one Organization key that powers one production instance and one potential staging or test instance. To run a staging or test environment, install Relvo on a second server, activate it with this same Organization key, then register that server as a development instance. Development instances unlock premium features without extra billing and do not count toward your production seats."
+msgstr "One subscription provides one Organization key that powers one production instance and one potential staging or test instance. To run a staging or test environment, install Relvo on a second server, activate it with this same Organization key, then register that server as a development instance. Development instances unlock premium features without extra billing and do not count toward your production seats."
 
 #. js-lingui-id: YO4da4
 #: src/modules/settings/admin-panel/constants/BillingArrangementStatusTags.ts
@@ -23663,10 +23609,10 @@ msgstr "Only enable for steps that are safe to run twice: a failed attempt may a
 msgid "Only for a formula that reads its own record"
 msgstr "Only for a formula that reads its own record"
 
-#. js-lingui-id: KsHGCA
+#. js-lingui-id: wrinS2
 #: src/modules/settings/billing/components/SettingsBillingPartnerCodeForm.tsx
-msgid "Only if a Twenty partner referred you. Once applied, it can't be changed."
-msgstr "Only if a Twenty partner referred you. Once applied, it can't be changed."
+msgid "Only if a Relvo partner referred you. Once applied, it can't be changed."
+msgstr "Only if a Relvo partner referred you. Once applied, it can't be changed."
 
 #. js-lingui-id: aluwJP
 #: src/modules/settings/data-model/object-details/components/SettingsUpdateDataModelObjectAboutForm.tsx
@@ -23753,7 +23699,6 @@ msgstr "Only you will be able to see your emails and events"
 #. js-lingui-id: 1TNIig
 #: src/modules/log-console/components/LogConsole.tsx
 #: src/modules/settings/data-model/objects/forms/components/SettingsDataModelObjectAboutForm.tsx
-#: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
 #: src/pages/settings/admin-panel/SettingsAdminNewAiProvider.tsx
 #: src/pages/settings/members/tabs/SettingsWorkspaceMembersTeamTab.tsx
 msgid "Open"
@@ -23807,10 +23752,10 @@ msgstr "Open as link"
 msgid "Open chat"
 msgstr "Open chat"
 
-#. js-lingui-id: n0vVgf
+#. js-lingui-id: gJH9DJ
 #: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-msgid "Open Claude with the Twenty connector name and MCP URL prefilled."
-msgstr "Open Claude with the Twenty connector name and MCP URL prefilled."
+msgid "Open Claude with the Relvo connector name and MCP URL prefilled."
+msgstr "Open Claude with the Relvo connector name and MCP URL prefilled."
 
 #. js-lingui-id: N4OQXf
 #: src/modules/advanced-text-editor/components/AdvancedTextEditorTableHandleMenu.tsx
@@ -23822,10 +23767,10 @@ msgstr "Open column menu"
 msgid "Open conversation"
 msgstr "Open conversation"
 
-#. js-lingui-id: +n2jpB
+#. js-lingui-id: Iozg2j
 #: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-msgid "Open Cursor's MCP installer with the Twenty remote server config."
-msgstr "Open Cursor's MCP installer with the Twenty remote server config."
+msgid "Open Cursor's MCP installer with the Relvo remote server config."
+msgstr "Open Cursor's MCP installer with the Relvo remote server config."
 
 #. js-lingui-id: JvSHIq
 #: src/modules/getting-started/components/GettingStartedSidebarCard.tsx
@@ -23911,10 +23856,10 @@ msgstr "Open records in"
 msgid "Open records on a dedicated page"
 msgstr "Open records on a dedicated page"
 
-#. js-lingui-id: q170S2
+#. js-lingui-id: 1aM5XH
 #: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-msgid "Open Replit with the Twenty remote server config."
-msgstr "Open Replit with the Twenty remote server config."
+msgid "Open Replit with the Relvo remote server config."
+msgstr "Open Replit with the Relvo remote server config."
 
 #. js-lingui-id: iMBVhp
 #: src/modules/advanced-text-editor/components/AdvancedTextEditorTableHandleMenu.tsx
@@ -23945,11 +23890,6 @@ msgstr "Open side panel"
 #: src/modules/settings/experience/components/BrowserNotificationSetupDialog.tsx
 msgid "Open system settings"
 msgstr "Open system settings"
-
-#. js-lingui-id: sBd/cl
-#: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-msgid "Open Twenty's official ChatGPT integration for your workspace."
-msgstr "Open Twenty's official ChatGPT integration for your workspace."
 
 #. js-lingui-id: tirDue
 #: src/modules/log-console/constants/LogConsoleSources.tsx
@@ -26093,6 +26033,11 @@ msgstr "Read the internal import setting from its new workspace column. Turned o
 msgid "Read the last emails and meetings for each"
 msgstr "Read the last emails and meetings for each"
 
+#. js-lingui-id: g96tp8
+#: src/pages/settings/community/SettingsCommunity.tsx
+msgid "Read the Relvo documentation"
+msgstr "Read the Relvo documentation"
+
 #. js-lingui-id: EKsFda
 #: src/pages/settings/ai/components/SettingsAiSystemPromptsSection.tsx
 msgid "Read the system prompts to understand how the AI works"
@@ -26617,10 +26562,10 @@ msgstr "Register external MCP servers in Developers settings and expose their to
 msgid "Registered as a development instance. This instance will not be billed."
 msgstr "Registered as a development instance. This instance will not be billed."
 
-#. js-lingui-id: 5k0oOn
+#. js-lingui-id: MH7RE1
 #: src/modules/applications/components/AuthorizeClientIdentityNotice.tsx
-msgid "Registered with Twenty as the official {appName}"
-msgstr "Registered with Twenty as the official {appName}"
+msgid "Registered with Relvo as the official {appName}"
+msgstr "Registered with Relvo as the official {appName}"
 
 #. js-lingui-id: 1t/NnN
 #: src/modules/ai-chat/tool-calls/components/AiChatToolCallApprovalArgumentsCard.tsx
@@ -26739,11 +26684,21 @@ msgstr "Relvo"
 msgid "Relvo adds the people you email and meet, and keeps them up to date without manual data entry."
 msgstr "Relvo adds the people you email and meet, and keeps them up to date without manual data entry."
 
+#. js-lingui-id: 3Hy+vt
+#: src/modules/settings/privacy/components/SettingsPrivacySafeguards.tsx
+msgid "Relvo Cloud"
+msgstr "Relvo Cloud"
+
 #. js-lingui-id: imNdYr
 #: src/modules/getting-started/components/step-preview/GettingStartedImportPreview.tsx
 #: src/modules/spreadsheet-import/steps/components/MatchColumnsStep/components/ColumnGrid.tsx
 msgid "Relvo fields"
 msgstr "Relvo fields"
+
+#. js-lingui-id: GdULiv
+#: src/pages/settings/ai/components/SettingsAiModelsTab.tsx
+msgid "Relvo fills each level with the best model that meets your requirements"
+msgstr "Relvo fills each level with the best model that meets your requirements"
 
 #. js-lingui-id: zLXbNS
 #: src/modules/onboarding/components/OnboardingInviteTeamSkipDialog.tsx
@@ -27629,10 +27584,10 @@ msgstr "Review additional microphone or camera access requested by this app. Mem
 msgid "Review media access"
 msgstr "Review media access"
 
-#. js-lingui-id: s/7KnM
+#. js-lingui-id: 6lb2X7
 #: src/modules/ai-chat/tool-calls/components/AiChatToolCallApprovalApplicationDetails.tsx
-msgid "Reviewed by Twenty"
-msgstr "Reviewed by Twenty"
+msgid "Reviewed by Relvo"
+msgstr "Reviewed by Relvo"
 
 #. js-lingui-id: GXsAby
 #: src/modules/settings/admin-panel/components/SettingsAdminWorkspaceCreditGrantRowDropdownMenu.tsx
@@ -29824,10 +29779,10 @@ msgstr "settings menu item"
 msgid "Settings pages"
 msgstr "Settings pages"
 
-#. js-lingui-id: 7mQ9FM
+#. js-lingui-id: KJXWvp
 #: src/modules/settings/roles/role-permissions/permission-flags/constants/TwentyRolePermissionFlagsPages.ts
-msgid "Settings pages built into Twenty"
-msgstr "Settings pages built into Twenty"
+msgid "Settings pages built into Relvo"
+msgstr "Settings pages built into Relvo"
 
 #. js-lingui-id: sWdVbT
 #: src/modules/object-core/agents/components/CoreAgentPermissionsSection.tsx
@@ -29883,10 +29838,10 @@ msgstr "Share"
 msgid "Share record"
 msgstr "Share record"
 
-#. js-lingui-id: S1jlER
+#. js-lingui-id: MMz2FE
 #: src/modules/settings/privacy/components/SettingsPrivacySharingWithTwenty.tsx
-msgid "Share session replays and AI conversations to help us improve Twenty"
-msgstr "Share session replays and AI conversations to help us improve Twenty"
+msgid "Share session replays and AI conversations to help us improve Relvo"
+msgstr "Share session replays and AI conversations to help us improve Relvo"
 
 #. js-lingui-id: w+9mVo
 #: src/modules/settings/two-factor-authentication/components/TwoFactorAuthenticationRecoveryCodeDisplay.tsx
@@ -29952,10 +29907,10 @@ msgstr "Sharing record"
 msgid "Sharing settings could not be loaded."
 msgstr "Sharing settings could not be loaded."
 
-#. js-lingui-id: K8Q+iX
+#. js-lingui-id: EqYSBw
 #: src/modules/settings/privacy/components/SettingsPrivacySharingWithTwenty.tsx
-msgid "Sharing with Twenty"
-msgstr "Sharing with Twenty"
+msgid "Sharing with Relvo"
+msgstr "Sharing with Relvo"
 
 #. js-lingui-id: PGetcZ
 #: src/modules/ui/navigation/hooks/useShortcutAccessibleKeyLabels.ts
@@ -30529,11 +30484,6 @@ msgstr "Snoozed"
 #: src/modules/ai-chat/threads/components/AiChatThreadStatusNotice.tsx
 msgid "Snoozed until {eventTime}"
 msgstr "Snoozed until {eventTime}"
-
-#. js-lingui-id: 01L/Si
-#: src/modules/settings/privacy/components/SettingsPrivacyCompliance.tsx
-msgid "SOC 2"
-msgstr "SOC 2"
 
 #. js-lingui-id: mbsiG9
 #: src/modules/settings/admin-panel/constants/BillingArrangementSeatCapModeLabels.ts
@@ -31203,10 +31153,10 @@ msgstr "Sub-Fields"
 msgid "Subdomain"
 msgstr "Subdomain"
 
-#. js-lingui-id: Sv4BSp
+#. js-lingui-id: vYMnzw
 #: src/modules/settings/billing/constants/SettingsBillingPlanComparisonRows.ts
-msgid "Subdomain (yourco.twenty.com)"
-msgstr "Subdomain (yourco.twenty.com)"
+msgid "Subdomain (yourco.relvonix.com)"
+msgstr "Subdomain (yourco.relvonix.com)"
 
 #. js-lingui-id: mGO3xy
 #: src/modules/auth/sign-in-up/components/internal/SignInUpWorkspaceCreationForm.tsx
@@ -31282,11 +31232,6 @@ msgstr "Subject, body and attachments will be shared with your team."
 msgid "Submit"
 msgstr "Submit"
 
-#. js-lingui-id: amVqRj
-#: src/modules/settings/privacy/components/SettingsPrivacyCompliance.tsx
-msgid "Subprocessors"
-msgstr "Subprocessors"
-
 #. js-lingui-id: EDl9kS
 #: src/modules/information-banner/components/billing/InformationBannerNoBillingSubscription.tsx
 msgid "Subscribe"
@@ -31310,13 +31255,13 @@ msgstr "Subscription"
 msgid "Subscription activated."
 msgstr "Subscription activated."
 
-#. js-lingui-id: 0okvpx
+#. js-lingui-id: cqvZ0K
 #: src/modules/settings/billing/components/AddPaymentMethodForm.tsx
 #: src/modules/settings/billing/components/AddPaymentMethodForm.tsx
 #: src/modules/settings/billing/hooks/useSubmitSubscriptionPayment.ts
 #: src/modules/settings/billing/hooks/useSubmitSubscriptionPayment.ts
-msgid "Subscription error. Please retry or contact Twenty team"
-msgstr "Subscription error. Please retry or contact Twenty team"
+msgid "Subscription error. Please retry or contact Relvo team"
+msgstr "Subscription error. Please retry or contact Relvo team"
 
 #. js-lingui-id: kSY/ji
 #: src/modules/settings/billing/hooks/useApplyBillingSubscriptionChange.ts
@@ -32071,10 +32016,10 @@ msgstr "The average of a number field over the related records, or over those ma
 msgid "The AWS region for Bedrock"
 msgstr "The AWS region for Bedrock"
 
-#. js-lingui-id: bEyeZg
+#. js-lingui-id: i+r5o8
 #: src/modules/applications/utils/getStandardApplicationDescription.ts
-msgid "The base data model every Twenty workspace runs on."
-msgstr "The base data model every Twenty workspace runs on."
+msgid "The base data model every Relvo workspace runs on."
+msgstr "The base data model every Relvo workspace runs on."
 
 #. js-lingui-id: 832YJ9
 #: src/modules/validation-rules/constants/ValidationRuleKeywords.ts
@@ -32101,10 +32046,10 @@ msgstr "The call recording is being processed…"
 msgid "The code lets {memberName} sign in to this workspace once without their authenticator app. Using it removes their current authenticator and signs them out of their other sessions here. They will be notified by email."
 msgstr "The code lets {memberName} sign in to this workspace once without their authenticator app. Using it removes their current authenticator and signs them out of their other sessions here. They will be notified by email."
 
-#. js-lingui-id: G3XY+D
+#. js-lingui-id: MTzFOK
 #: src/modules/settings/billing/components/SettingsBillingPartnerCodeForm.tsx
-msgid "The code of the Twenty partner who referred you"
-msgstr "The code of the Twenty partner who referred you"
+msgid "The code of the Relvo partner who referred you"
+msgstr "The code of the Relvo partner who referred you"
 
 #. js-lingui-id: h7Af0y
 #: src/modules/validation-rules/utils/getValidationRuleErrorMessage.ts
@@ -32739,10 +32684,10 @@ msgstr "This agent only runs when a workflow, an app or the API calls it."
 msgid "This agent shares its role with other members or agents. Change its permissions in Settings > Roles."
 msgstr "This agent shares its role with other members or agents. Change its permissions in Settings > Roles."
 
-#. js-lingui-id: Debhph
+#. js-lingui-id: Hd16m2
 #: src/modules/applications/components/AuthorizeClientIdentityNotice.tsx
-msgid "This app calls itself {appName}, but Twenty could not confirm it is. Only continue if you started this connection from {appName}."
-msgstr "This app calls itself {appName}, but Twenty could not confirm it is. Only continue if you started this connection from {appName}."
+msgid "This app calls itself {appName}, but Relvo could not confirm it is. Only continue if you started this connection from {appName}."
+msgstr "This app calls itself {appName}, but Relvo could not confirm it is. Only continue if you started this connection from {appName}."
 
 #. js-lingui-id: 3jroCi
 #: src/pages/settings/admin-panel/SettingsAdminApplicationRegistrationMonitoring.tsx
@@ -32785,10 +32730,10 @@ msgstr "This application has already been claimed by a workspace."
 msgid "This application has already been claimed."
 msgstr "This application has already been claimed."
 
-#. js-lingui-id: Q030S0
+#. js-lingui-id: M6hWRX
 #: src/modules/ai-chat/tool-calls/components/AiChatToolCallApprovalApplicationDetails.tsx
-msgid "This application has not been reviewed by Twenty."
-msgstr "This application has not been reviewed by Twenty."
+msgid "This application has not been reviewed by Relvo."
+msgstr "This application has not been reviewed by Relvo."
 
 #. js-lingui-id: GUB/rD
 #: src/pages/settings/applications/SettingsAvailableApplicationDetails.tsx
@@ -32800,11 +32745,11 @@ msgstr "This application is not available on the marketplace. It may have been r
 msgid "This application is not installed on this workspace. It may have been uninstalled or the link is incorrect."
 msgstr "This application is not installed on this workspace. It may have been uninstalled or the link is incorrect."
 
-#. js-lingui-id: +EhakQ
+#. js-lingui-id: OlqI0i
 #: src/modules/marketplace/components/SettingsApplicationInstallPermissionValidationModal.tsx
 #: src/pages/settings/applications/SettingsAvailableApplicationDetails.tsx
-msgid "This application is not listed on the marketplace and has not been reviewed by Twenty. Use at your own risk."
-msgstr "This application is not listed on the marketplace and has not been reviewed by Twenty. Use at your own risk."
+msgid "This application is not listed on the marketplace and has not been reviewed by Relvo. Use at your own risk."
+msgstr "This application is not listed on the marketplace and has not been reviewed by Relvo. Use at your own risk."
 
 #. js-lingui-id: X7w5n6
 #: src/pages/settings/applications/tabs/SettingsApplicationRegistrationDistributionTab.tsx
@@ -34041,21 +33986,6 @@ msgstr "Turns true into false and false into true."
 #: src/modules/ui/input/hooks/useColorLabels.ts
 msgid "Turquoise"
 msgstr "Turquoise"
-
-#. js-lingui-id: UXtQTZ
-#: src/modules/settings/privacy/components/SettingsPrivacySafeguards.tsx
-msgid "Twenty Cloud"
-msgstr "Twenty Cloud"
-
-#. js-lingui-id: pNo8xt
-#: src/pages/settings/ai/components/SettingsAiModelsTab.tsx
-msgid "Twenty fills each level with the best model that meets your requirements"
-msgstr "Twenty fills each level with the best model that meets your requirements"
-
-#. js-lingui-id: 0F2sI+
-#: src/modules/settings/community/constants/SettingsCommunityPage.ts
-msgid "Twitter"
-msgstr "Twitter"
 
 #. js-lingui-id: YIjS4q
 #: src/modules/ai/hooks/useAgentModelCapabilities.ts
@@ -36021,6 +35951,17 @@ msgstr "Visible groups"
 msgid "Visible to you"
 msgstr "Visible to you"
 
+#. js-lingui-id: UCOg4p
+#: src/pages/settings/community/SettingsCommunity.tsx
+#: src/pages/settings/community/SettingsCommunity.tsx
+msgid "Visit the Relvo website"
+msgstr "Visit the Relvo website"
+
+#. js-lingui-id: BPRDN6
+#: src/pages/settings/community/SettingsCommunity.tsx
+msgid "Visit the Relvo website to learn more about implementing and customizing Relvo."
+msgstr "Visit the Relvo website to learn more about implementing and customizing Relvo."
+
 #. js-lingui-id: 6n7jtr
 #: src/pages/settings/data-model/SettingsObjects.tsx
 msgid "Visualize"
@@ -36367,6 +36308,7 @@ msgstr "Webhooks"
 
 #. js-lingui-id: On0aF2
 #: src/modules/settings/applications/components/SettingsApplicationAboutSidebar.tsx
+#: src/modules/settings/community/constants/SettingsCommunityPage.ts
 #: src/modules/settings/security/components/SettingsSecurityIframeMediaPermissionsTable.tsx
 #: src/modules/settings/security/components/SettingsSecurityIframeOriginsTable.tsx
 msgid "Website"
@@ -36762,10 +36704,10 @@ msgstr "Will fail"
 msgid "Will get this email"
 msgstr "Will get this email"
 
-#. js-lingui-id: BQiUZ6
+#. js-lingui-id: v6XfB7
 #: src/modules/settings/experience/components/BrowserNotificationSetupDialog.tsx
-msgid "Windows can block {browserLabel} even when Twenty is allowed. Open Notifications, turn on {settingsEntryLabel} and turn off Do not disturb. Then send a test."
-msgstr "Windows can block {browserLabel} even when Twenty is allowed. Open Notifications, turn on {settingsEntryLabel} and turn off Do not disturb. Then send a test."
+msgid "Windows can block {browserLabel} even when Relvo is allowed. Open Notifications, turn on {settingsEntryLabel} and turn off Do not disturb. Then send a test."
+msgstr "Windows can block {browserLabel} even when Relvo is allowed. Open Notifications, turn on {settingsEntryLabel} and turn off Do not disturb. Then send a test."
 
 #. js-lingui-id: UcBL9G
 #: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
@@ -37565,10 +37507,10 @@ msgstr "your browser"
 msgid "Your browser closed the request or showed it as an icon in the address bar. Click that icon and choose Allow, then continue."
 msgstr "Your browser closed the request or showed it as an icon in the address bar. Click that icon and choose Allow, then continue."
 
-#. js-lingui-id: o3PWYJ
+#. js-lingui-id: eb5KND
 #: src/modules/settings/experience/components/BrowserNotificationSetupDialog.tsx
-msgid "Your browser will ask to show notifications from Twenty. Choose Allow."
-msgstr "Your browser will ask to show notifications from Twenty. Choose Allow."
+msgid "Your browser will ask to show notifications from Relvo. Choose Allow."
+msgstr "Your browser will ask to show notifications from Relvo. Choose Allow."
 
 #. js-lingui-id: u1O1GV
 #: src/modules/settings/billing/hooks/useWaitForPaymentRecovery.tsx
@@ -37779,10 +37721,10 @@ msgstr "Your subscription setup was not completed."
 msgid "Your subscription status is: {statusLabel}"
 msgstr "Your subscription status is: {statusLabel}"
 
-#. js-lingui-id: nH1nrf
+#. js-lingui-id: fzd8mG
 #: src/modules/settings/experience/components/BrowserNotificationSetupDialog.tsx
-msgid "Your system can block {browserLabel} even when Twenty is allowed. Allow notifications for {browserLabel} in your system settings, then send a test."
-msgstr "Your system can block {browserLabel} even when Twenty is allowed. Allow notifications for {browserLabel} in your system settings, then send a test."
+msgid "Your system can block {browserLabel} even when Relvo is allowed. Allow notifications for {browserLabel} in your system settings, then send a test."
+msgstr "Your system can block {browserLabel} even when Relvo is allowed. Allow notifications for {browserLabel} in your system settings, then send a test."
 
 #. js-lingui-id: RMyx+h
 #: src/modules/getting-started/utils/getGettingStartedKeepPlanDescription.ts

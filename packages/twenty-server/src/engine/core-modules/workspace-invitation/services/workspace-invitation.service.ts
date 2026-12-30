@@ -438,7 +438,7 @@ export class WorkspaceInvitationService {
 
         await this.emailService.send({
           from: {
-            name: `${senderName.firstName} ${senderName.lastName} (via Twenty)`,
+            name: `${senderName.firstName} ${senderName.lastName} (via Relvo)`,
             address: this.twentyConfigService.get('EMAIL_FROM_ADDRESS'),
           },
           to: invitation.value.email,

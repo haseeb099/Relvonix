@@ -1,4 +1,4 @@
-import { CalendarStartDay } from 'twenty-shared/constants';
+import { RELVO_BRAND, CalendarStartDay } from 'twenty-shared/constants';
 import { STANDARD_OBJECTS } from 'twenty-shared/metadata';
 import {
   AggregateOperations,
@@ -138,7 +138,7 @@ const createWelcomeRichText = ({
                   {
                     type: TIPTAP_MARK_TYPES.LINK,
                     attrs: {
-                      href: 'https://docs.twenty.com/getting-started/introduction',
+                      href: RELVO_BRAND.docsUrl,
                     },
                   },
                 ],

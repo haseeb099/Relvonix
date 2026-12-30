@@ -1,3 +1,4 @@
+import { RELVO_BRAND } from 'twenty-shared/constants';
 import { FormFieldInputInnerContainer } from '@/object-record/record-field/ui/form-types/components/FormFieldInputInnerContainer';
 import { FormFieldInputRowContainer } from '@/object-record/record-field/ui/form-types/components/FormFieldInputRowContainer';
 import { FormFieldPlaceholder } from '@/object-record/record-field/ui/form-types/components/FormFieldPlaceholder';
@@ -290,11 +291,7 @@ export const WorkflowEditActionFormBuilder = ({
               action={
                 <Callout.Action
                   type="button"
-                  onClick={() =>
-                    openUrlInNewTab(
-                      'https://docs.twenty.com/user-guide/workflows/capabilities/workflow-actions#form',
-                    )
-                  }
+                  onClick={() => openUrlInNewTab(RELVO_BRAND.docsUrl)}
                 >{t`Learn more`}</Callout.Action>
               }
             />

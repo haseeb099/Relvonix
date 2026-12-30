@@ -7,7 +7,7 @@ describe('findMarketplaceConnectListing', () => {
     TWENTY_CLI_APPLICATION_REGISTRATION.universalIdentifier.toUpperCase(),
   ])('should find the Twenty CLI card by %s', (universalIdentifier) => {
     expect(findMarketplaceConnectListing(universalIdentifier)?.name).toBe(
-      'Twenty CLI',
+      'Relvo CLI',
     );
   });
 

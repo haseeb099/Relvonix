@@ -27,6 +27,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Draft UK/EU compliance pack (D24): `docs/DATA-PROTECTION.md`, `docs/ACCESSIBILITY.md`, and `docs/legal/` (privacy notice, terms outline, data processing agreement, subprocessors, cookie policy, acceptable use, outreach and WhatsApp notes, VAT notes), with links from the compliance checklist. All require review; no compliance or certification is claimed.
 
 ### Changed
+- Remaining user-facing Twenty branding in settings, server messages, API metadata and AI prompts now uses Relvo. Community links point to Relvo, and links to Twenty's Discord, X, partner directory, ChatGPT app and trust center were replaced or removed.
 
 - Default email sender is now `Relvo <noreply@relvonix.com>`.
 - Docs, terms and privacy links now point to `relvonix.com`.

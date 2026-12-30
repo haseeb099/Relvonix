@@ -106,3 +106,17 @@ Total targeted unit tests: 403 passed, 0 failed.
 Not run: full unit-test suites, server integration tests, full browser E2E tests, core CRM smoke tests, staging email delivery and redirect checks. GitHub Actions is disabled on the fork, so no CI ran. The first local browser check found missing English branding translations; these were fixed before the final checks above.
 
 Remaining: independent review, translation of new strings into other languages, staging email and redirect checks, and an authorised demo deployment. DNS and SMTP are not provisioned.
+
+## 6. Follow-up branding pass (30 Dec 2026)
+
+Starting from `302b90c30e09e0bb534209fae7e452222a333f3f`, the remaining translated UI strings, additional server messages and AI prompts were renamed to Relvo. Settings → Community now links to `RELVO_BRAND.websiteUrl` and `RELVO_BRAND.docsUrl`. The links to Twenty's ChatGPT app and trust center were removed.
+
+The English Lingui catalogs for twenty-front and twenty-server were regenerated. No non-English catalog files were changed; runtime fallbacks provide English for the new messages in other locales.
+
+| English catalog entries containing the word "Twenty" | Before | After |
+| --- | --- | --- |
+| twenty-front | 52 | 1 |
+| twenty-server | 6 | 0 |
+| twenty-emails | 0 | 0 |
+
+The remaining frontend entry describes the upstream Data Processing Agreement, which is still pre-signed on behalf of Twenty. That legal document was left unchanged pending legal review. Other known residuals are listed in [KNOWN-ISSUES.md](KNOWN-ISSUES.md).

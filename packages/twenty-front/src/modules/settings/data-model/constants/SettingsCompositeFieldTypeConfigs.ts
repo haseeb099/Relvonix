@@ -139,20 +139,20 @@ export const SETTINGS_COMPOSITE_FIELD_TYPE_CONFIGS = {
     ],
     exampleValues: doNotTranslate([
       {
-        primaryEmail: 'tim@twenty.com',
+        primaryEmail: 'tim@relvonix.com',
         additionalEmails: [
-          'tim@twenty.com',
-          'timapple@twenty.com',
-          'johnappletim@twenty.com',
+          'tim@relvonix.com',
+          'timapple@relvonix.com',
+          'johnappletim@relvonix.com',
         ],
       },
       {
-        primaryEmail: 'jane@twenty.com',
-        additionalEmails: ['jane@twenty.com', 'jane.doe@twenty.com'],
+        primaryEmail: 'jane@relvonix.com',
+        additionalEmails: ['jane@relvonix.com', 'jane.doe@relvonix.com'],
       },
       {
-        primaryEmail: 'john@twenty.com',
-        additionalEmails: ['john.doe@twenty.com'],
+        primaryEmail: 'john@relvonix.com',
+        additionalEmails: ['john.doe@relvonix.com'],
       },
     ]),
     category: 'Basic',
