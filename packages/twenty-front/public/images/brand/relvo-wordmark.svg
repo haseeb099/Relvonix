@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 48" fill="none" role="img" aria-label="Relvo">
+  <defs>
+    <linearGradient id="rw-bg" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="48" height="48" rx="12" fill="url(#rw-bg)"/>
+  <path d="M14.2 12H26.6C31.8 12 35.2 15.1 35.2 19.6C35.2 23.3 32.9 26.1 29.1 26.9L25.9 27.6H19.5V36H14.2V12ZM19.5 16.6V23H26.1C28.6 23 30 21.7 30 19.8C30 17.9 28.6 16.6 26.1 16.6H19.5Z" fill="#F8FAFC"/>
+  <path d="M26.6 27.4L35.6 36H28.9L22.1 29.1L26.6 27.4Z" fill="#14B8A6"/>
+  <circle cx="34.9" cy="13.9" r="2.2" fill="#14B8A6"/>
+  <text x="62" y="33" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="28" font-weight="700" letter-spacing="-0.03em" fill="#0F172A">Relvo</text>
+</svg>

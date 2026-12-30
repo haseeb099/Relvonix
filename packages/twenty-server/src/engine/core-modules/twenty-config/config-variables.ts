@@ -20,6 +20,7 @@ import {
 } from 'class-validator';
 import {
   ENTERPRISE_INSTANCE_TYPE,
+  RELVO_BRAND,
   type EnterpriseInstanceType,
 } from 'twenty-shared/constants';
 import { isDefined, isNonEmptyArray } from 'twenty-shared/utils';
@@ -497,14 +498,14 @@ export class ConfigVariables {
     description: 'Email address used as the sender for outgoing emails',
     type: ConfigVariableType.STRING,
   })
-  EMAIL_FROM_ADDRESS = 'noreply@yourdomain.com';
+  EMAIL_FROM_ADDRESS = RELVO_BRAND.emailFromAddress;
 
   @ConfigVariablesMetadata({
     group: ConfigVariablesGroup.EMAIL_SETTINGS,
     description: 'Name used in the From header for outgoing emails',
     type: ConfigVariableType.STRING,
   })
-  EMAIL_FROM_NAME = 'Felix from Twenty';
+  EMAIL_FROM_NAME = RELVO_BRAND.emailFromName;
 
   @ConfigVariablesMetadata({
     group: ConfigVariablesGroup.EMAIL_SETTINGS,

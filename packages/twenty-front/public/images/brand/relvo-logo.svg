@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Relvo logo">
+  <defs>
+    <linearGradient id="relvo-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
+    </linearGradient>
+    <linearGradient id="relvo-accent" x1="34" y1="34" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14B8A6"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#relvo-bg)"/>
+  <path d="M19 16H35.5C42.4 16 47 20.1 47 26.2C47 31.1 43.9 34.8 38.8 35.9L34.5 36.8H26V48H19V16ZM26 22.2V30.6H34.8C38.1 30.6 40 28.9 40 26.4C40 23.8 38.1 22.2 34.8 22.2H26Z" fill="#F8FAFC"/>
+  <path d="M35.5 36.5L47.5 48H38.5L29.5 38.8L35.5 36.5Z" fill="url(#relvo-accent)"/>
+  <circle cx="46.5" cy="18.5" r="3" fill="#14B8A6"/>
+</svg>
