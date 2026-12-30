@@ -16711,10 +16711,10 @@ msgstr "High"
 msgid "Highlighted quotation"
 msgstr "Highlighted quotation"
 
-#. js-lingui-id: 1ETc0T
+#. js-lingui-id: o56sHL
 #: src/pages/settings/community/SettingsCommunity.tsx
-msgid "Hire a partner to help you implement and customize Twenty."
-msgstr "Hire a partner to help you implement and customize Twenty."
+msgid "Hire a partner to help you implement and customize Relvo."
+msgstr "Hire a partner to help you implement and customize Relvo."
 
 #. js-lingui-id: i0qMbr
 #: src/modules/ai-chat/instance/components/AiChatNewThreadPageActions.tsx
@@ -17237,10 +17237,10 @@ msgstr "Import only selected folders/labels"
 msgid "Import or add the MCP configuration from JetBrains settings."
 msgstr "Import or add the MCP configuration from JetBrains settings."
 
-#. js-lingui-id: LHHO6e
+#. js-lingui-id: hbEJws
 #: src/modules/getting-started/constants/GettingStartedImportPrompt.ts
-msgid "Import the attached files into Twenty. Work out which records they contain and shape the workspace around them: reuse the objects and fields that fit, add the ones that are missing, then create the records and link them together."
-msgstr "Import the attached files into Twenty. Work out which records they contain and shape the workspace around them: reuse the objects and fields that fit, add the ones that are missing, then create the records and link them together."
+msgid "Import the attached files into Relvo. Work out which records they contain and shape the workspace around them: reuse the objects and fields that fit, add the ones that are missing, then create the records and link them together."
+msgstr "Import the attached files into Relvo. Work out which records they contain and shape the workspace around them: reuse the objects and fields that fit, add the ones that are missing, then create the records and link them together."
 
 #. js-lingui-id: vXTVX9
 #: src/pages/onboarding/ImportContacts.tsx
@@ -18448,6 +18448,12 @@ msgstr "Keep executing the next nodes even if this one fails"
 msgid "Keep it"
 msgstr "Keep it"
 
+#. js-lingui-id: rSn62E
+#: src/modules/getting-started/components/GettingStartedKeepPlanButton.tsx
+#: src/modules/getting-started/components/GettingStartedKeepPlanButton.tsx
+msgid "Keep Relvo"
+msgstr "Keep Relvo"
+
 #. js-lingui-id: AHYRpC
 #: src/modules/settings/unsubscribers/utils/getUnsubscribePageTrackingCopy.ts
 msgid "Keep tracking my clicks"
@@ -18462,12 +18468,6 @@ msgstr "Keep tracking my opens"
 #: src/modules/settings/unsubscribers/utils/getUnsubscribePageTrackingCopy.ts
 msgid "Keep tracking my opens and clicks"
 msgstr "Keep tracking my opens and clicks"
-
-#. js-lingui-id: TOIQKe
-#: src/modules/getting-started/components/GettingStartedKeepPlanButton.tsx
-#: src/modules/getting-started/components/GettingStartedKeepPlanButton.tsx
-msgid "Keep Twenty"
-msgstr "Keep Twenty"
 
 #. js-lingui-id: PIXdFZ
 #: src/modules/settings-form-ai/components/SettingsFormAiKeptFieldEdit.tsx
@@ -26729,10 +26729,26 @@ msgstr "Reload validity token"
 msgid "Reloading..."
 msgstr "Reloading..."
 
+#. js-lingui-id: iK2X9T
+#: src/modules/settings/roles/role-permissions/permission-flags/components/SettingsRolePermissionsTwentySection.tsx
+msgid "Relvo"
+msgstr "Relvo"
+
+#. js-lingui-id: /5scSE
+#: src/pages/onboarding/SyncEmails.tsx
+msgid "Relvo adds the people you email and meet, and keeps them up to date without manual data entry."
+msgstr "Relvo adds the people you email and meet, and keeps them up to date without manual data entry."
+
 #. js-lingui-id: imNdYr
 #: src/modules/getting-started/components/step-preview/GettingStartedImportPreview.tsx
+#: src/modules/spreadsheet-import/steps/components/MatchColumnsStep/components/ColumnGrid.tsx
 msgid "Relvo fields"
 msgstr "Relvo fields"
+
+#. js-lingui-id: zLXbNS
+#: src/modules/onboarding/components/OnboardingInviteTeamSkipDialog.tsx
+msgid "Relvo works better with your team"
+msgstr "Relvo works better with your team"
 
 #. js-lingui-id: ptgx5Y
 #: src/modules/settings/billing/components/SettingsBillingCreditsSection.tsx
@@ -30678,6 +30694,7 @@ msgstr "Source code"
 
 #. js-lingui-id: PnzsrT
 #: src/modules/auth/sign-in-up/components/FooterNote.tsx
+#: src/utils/i18n/__tests__/dynamicActivate.test.ts
 msgid "Source Code"
 msgstr "Source Code"
 
@@ -34025,35 +34042,15 @@ msgstr "Turns true into false and false into true."
 msgid "Turquoise"
 msgstr "Turquoise"
 
-#. js-lingui-id: mjtt7m
-#: src/modules/settings/roles/role-permissions/permission-flags/components/SettingsRolePermissionsTwentySection.tsx
-msgid "Twenty"
-msgstr "Twenty"
-
-#. js-lingui-id: 8pmRvi
-#: src/pages/onboarding/SyncEmails.tsx
-msgid "Twenty adds the people you email and meet, and keeps them up to date without manual data entry."
-msgstr "Twenty adds the people you email and meet, and keeps them up to date without manual data entry."
-
 #. js-lingui-id: UXtQTZ
 #: src/modules/settings/privacy/components/SettingsPrivacySafeguards.tsx
 msgid "Twenty Cloud"
 msgstr "Twenty Cloud"
 
-#. js-lingui-id: JnaRPe
-#: src/modules/spreadsheet-import/steps/components/MatchColumnsStep/components/ColumnGrid.tsx
-msgid "Twenty fields"
-msgstr "Twenty fields"
-
 #. js-lingui-id: pNo8xt
 #: src/pages/settings/ai/components/SettingsAiModelsTab.tsx
 msgid "Twenty fills each level with the best model that meets your requirements"
 msgstr "Twenty fills each level with the best model that meets your requirements"
-
-#. js-lingui-id: qUadjH
-#: src/modules/onboarding/components/OnboardingInviteTeamSkipDialog.tsx
-msgid "Twenty works better with your team"
-msgstr "Twenty works better with your team"
 
 #. js-lingui-id: 0F2sI+
 #: src/modules/settings/community/constants/SettingsCommunityPage.ts
@@ -36431,6 +36428,7 @@ msgstr "weeks"
 
 #. js-lingui-id: A8NwmC
 #: src/pages/auth/SignInUp.tsx
+#: src/utils/i18n/__tests__/dynamicActivate.test.ts
 msgid "Welcome to Relvo"
 msgstr "Welcome to Relvo"
 

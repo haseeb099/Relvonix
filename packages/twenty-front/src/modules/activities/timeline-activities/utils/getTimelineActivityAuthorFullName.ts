@@ -2,6 +2,7 @@ import { t } from '@lingui/core/macro';
 import { isNonEmptyString } from '@sniptt/guards';
 import { type TimelineActivity } from '@/activities/timeline-activities/types/TimelineActivity';
 import { type CurrentWorkspaceMember } from '@/auth/states/currentWorkspaceMemberState';
+import { doNotTranslate } from 'twenty-shared/i18n';
 import { FieldActorSource } from 'twenty-shared/types';
 import { isDefined } from 'twenty-shared/utils';
 
@@ -35,5 +36,5 @@ export const getTimelineActivityAuthorFullName = ({
     return event.createdBy.name;
   }
 
-  return 'Twenty';
+  return doNotTranslate('Relvo');
 };

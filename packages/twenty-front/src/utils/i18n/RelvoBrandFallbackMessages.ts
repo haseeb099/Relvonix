@@ -13,4 +13,20 @@ export const RELVO_BRAND_FALLBACK_MESSAGES: Messages = {
   PnzsrT: [doNotTranslate('Source Code')],
   SNQ1eS: [doNotTranslate('Source Code & Licence')],
   imNdYr: [doNotTranslate('Relvo fields')],
+  o56sHL: [
+    doNotTranslate('Hire a partner to help you implement and customize Relvo.'),
+  ],
+  hbEJws: [
+    doNotTranslate(
+      'Import the attached files into Relvo. Work out which records they contain and shape the workspace around them: reuse the objects and fields that fit, add the ones that are missing, then create the records and link them together.',
+    ),
+  ],
+  rSn62E: [doNotTranslate('Keep Relvo')],
+  iK2X9T: [doNotTranslate('Relvo')],
+  '/5scSE': [
+    doNotTranslate(
+      'Relvo adds the people you email and meet, and keeps them up to date without manual data entry.',
+    ),
+  ],
+  zLXbNS: [doNotTranslate('Relvo works better with your team')],
 };
