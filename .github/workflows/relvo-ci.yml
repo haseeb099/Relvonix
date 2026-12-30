@@ -1,0 +1,149 @@
+# Relvo CI: lint, typecheck and unit tests for pull requests into develop and main,
+# plus a relative-link check of the Relvo documentation.
+#
+# GitHub Actions is currently DISABLED on this fork by the owner's decision, so this
+# workflow does not run yet. Enabling Actions needs the owner's approval, and the 60
+# inherited upstream workflows must be handled first. See docs/CI-CD.md.
+#
+# This workflow needs no secrets and only reads the repository.
+
+name: Relvo CI
+
+on:
+  pull_request:
+    branches: [develop, main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: relvo-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  NX_DAEMON: 'false'
+
+jobs:
+  changes:
+    name: Detect changed areas
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      code: ${{ steps.scope.outputs.code }}
+    steps:
+      # actions/checkout v7.0.1, pinned to the full commit SHA (verified via the GitHub API on 30 Dec 2026)
+      - name: Checkout (read-only, full history for nx affected)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Decide whether code checks are needed
+        id: scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          CHANGED=$(git diff --name-only "$BASE_SHA...$HEAD_SHA")
+          echo "Changed files:"
+          echo "$CHANGED"
+          # Documentation-only: Markdown files, anything under docs/, and image assets.
+          NON_DOC=$(echo "$CHANGED" | grep -Ev '(\.(md|mdx|png|jpg|jpeg|svg|gif|webp)$|^docs/)' || true)
+          if [ -z "$CHANGED" ] || [ -n "$NON_DOC" ]; then
+            echo "code=true" >> "$GITHUB_OUTPUT"
+            echo "Code or configuration changed: full checks will run."
+          else
+            echo "code=false" >> "$GITHUB_OUTPUT"
+            echo "Documentation-only change: the code checks will be skipped."
+          fi
+
+  docs:
+    name: Relvo docs link check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # actions/checkout v7.0.1, pinned to the full commit SHA (verified via the GitHub API on 30 Dec 2026)
+      - name: Checkout (read-only)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Check relative links in Relvo documentation
+        run: python3 scripts/ci/check-doc-links.py
+
+  code:
+    name: Relvo lint, typecheck and unit tests
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      # nx affected has no --projects filter; exclude everything except the four Relvo core projects.
+      EXCLUDE: "*,!twenty-shared,!twenty-front,!twenty-server,!twenty-emails"
+    steps:
+      # actions/checkout v7.0.1, pinned to the full commit SHA (verified via the GitHub API on 30 Dec 2026)
+      - name: Checkout (read-only, full history for nx affected)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # actions/setup-node v7.2.0, pinned to the full commit SHA (verified via the GitHub API on 30 Dec 2026)
+      - name: Set up Node.js 26.15.1
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26.15.1
+
+      - name: Enable Corepack (Yarn 4.18.1 is pinned by packageManager and .yarnrc.yml)
+        run: |
+          set -euo pipefail
+          node --version
+          # Node 26 does not bundle Corepack.
+          if ! command -v corepack > /dev/null 2>&1; then
+            npm install --global corepack@0.37.0
+          fi
+          corepack enable
+          corepack yarn --version
+
+      - name: Install dependencies (immutable lockfile)
+        run: corepack yarn install --immutable
+
+      - name: Show affected projects
+        run: corepack yarn nx show projects --affected --base="$BASE_SHA" --exclude="$EXCLUDE"
+
+      - name: Lint affected projects
+        run: corepack yarn nx affected -t lint --base="$BASE_SHA" --exclude="$EXCLUDE" --parallel=1
+
+      - name: Typecheck affected projects
+        run: corepack yarn nx affected -t typecheck --base="$BASE_SHA" --exclude="$EXCLUDE" --parallel=1
+
+      - name: Unit test affected projects
+        # twenty-emails has no unit test target; nx runs the target only where it exists.
+        run: corepack yarn nx affected -t test --base="$BASE_SHA" --exclude="$EXCLUDE" --parallel=1
+
+  ci-result:
+    name: Relvo CI result
+    needs: [changes, docs, code]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require every needed job to have passed or been skipped on purpose
+        env:
+          CHANGES: ${{ needs.changes.result }}
+          DOCS: ${{ needs.docs.result }}
+          CODE: ${{ needs.code.result }}
+          CODE_NEEDED: ${{ needs.changes.outputs.code }}
+        run: |
+          set -euo pipefail
+          echo "changes=$CHANGES docs=$DOCS code=$CODE code_needed=$CODE_NEEDED"
+          [ "$CHANGES" = "success" ] || { echo "Change detection did not succeed."; exit 1; }
+          [ "$DOCS" = "success" ] || { echo "Docs link check did not succeed."; exit 1; }
+          if [ "$CODE_NEEDED" = "true" ]; then
+            [ "$CODE" = "success" ] || { echo "Code checks did not succeed."; exit 1; }
+          else
+            [ "$CODE" = "skipped" ] || [ "$CODE" = "success" ] || { echo "Unexpected code job result."; exit 1; }
+          fi
+          echo "Relvo CI passed."
