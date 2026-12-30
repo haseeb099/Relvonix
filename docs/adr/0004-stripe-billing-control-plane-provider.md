@@ -8,7 +8,7 @@
 
 Relvo needs commercial subscription billing (GBP first for the UK market, then EUR for EU expansion), trials, upgrades/downgrades, dunning, and optional metered app add-ons.
 
-Upstream Twenty's built-in billing module (~348 files in `packages/twenty-server/src/engine/core-modules/billing/`) is marked `/* @license Enterprise */` and must not be used or copied. Relvo also requires zero storage of payment card data (PCI SAQ-A posture) and strict webhook verification and idempotency.
+Upstream Twenty's billing-related modules (348 files across `billing/`, `billing-webhook/`, `usage/` and `usage-limit/` in `packages/twenty-server/src/engine/core-modules/`) are marked `/* @license Enterprise */` and must not be used or copied. Relvo also requires zero storage of payment card data (PCI SAQ-A posture) and strict webhook verification and idempotency.
 
 ## Options considered
 

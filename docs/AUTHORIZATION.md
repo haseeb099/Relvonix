@@ -48,7 +48,11 @@ Access to `admin.relvonix.com` requires:
 ### 3.1 Hardening Twenty Core Admin Controls
 In Twenty `v2.76.0` (`packages/twenty-server/src/engine/core-modules/admin-panel/admin-panel.resolver.ts`), upstream exposes `canAccessFullAdminPanel` and `canImpersonate` flags (including `userLookupAdminPanel`, workspace chat thread queries, and impersonation).
 
+In Twenty `v2.76.0`, these flags are fields on the user record and default to `false`. However, `sign-in-up.service.ts` sets **both** flags to `true` for the user who signs up when the instance has no server admin. The same admin panel allows full admin access to server configuration, feature flags and signing-key management.
+
 For Relvo customer instances:
+- Before D07 adopts a bootstrap flow, document who receives the first-user server-admin flags and verify the resulting permissions. Bootstrap MUST finish over an internal network before public routing is enabled, so an outside party cannot claim the instance. If the control plane creates the first user, that account MUST NOT remain a routine Relvo access path to customer data; restrict and audit its use as break-glass access or replace it with a design that gives the customer ownership without granting Relvo standing access.
+- Restrict the Twenty admin panel and impersonation endpoints at the edge or through a reviewed AGPLv3 core change, unless a reviewed decision explicitly allows access.
 - Routine Relvo staff accounts **MUST NOT** hold `canAccessFullAdminPanel = true` or `canImpersonate = true` on customer CRM instances.
 - The Control Plane's per-tenant service API key is scoped strictly to published metadata/member/export operations needed for lifecycle management—never arbitrary interactive user impersonation.
 - Direct SSH / `psql` access to customer databases is disabled for support staff and restricted to emergency infrastructure break-glass with full host-level session recording.
@@ -87,6 +91,7 @@ sequenceDiagram
 
 Every write or sensitive read on `admin.relvonix.com` (and every privileged control-plane mutation) MUST atomically record an entry in `admin_audit_logs`:
 - **Fields:** `id`, `admin_user_id`, `target_organization_id`, `action`, `ticket_ref`, `ip_address`, `user_agent`, `metadata_redacted` (before/after diff, never secrets or raw PII), `occurred_at` (UTC).
+- **Fail Closed:** If the audit entry cannot be written, privileged actions and sensitive reads MUST NOT proceed. External infrastructure actions record an audit intent first and the outcome afterwards.
 - **Tamper Resistance:** The Control Plane database role has `INSERT` and `SELECT` only on `admin_audit_logs` (`UPDATE` and `DELETE` revoked). Audit events are also streamed asynchronously to independent log storage (Better Stack / immutable WORM R2 bucket) so even a compromised control-plane DB cannot erase history.
 - **Retention:** Minimum 12 months online, 6 years archived for billing/compliance events (aligned with UK statutory requirements).
 

@@ -4,7 +4,7 @@
 
 ## 1. Licence Boundary & Separation
 
-Upstream Twenty contains ~348 files marked `/* @license Enterprise */` under `packages/twenty-server/src/engine/core-modules/billing/` (governed by *The Twenty.com Commercial License*).
+Upstream Twenty contains 348 files marked `/* @license Enterprise */` across `packages/twenty-server/src/engine/core-modules/` `billing/` (279), `billing-webhook/` (26), `usage/` (29) and `usage-limit/` (14) (governed by *The Twenty.com Commercial License*).
 
 Relvo CRM **MUST NOT** enable, import, copy, or modify upstream Twenty billing code:
 - Every customer CRM instance runs with `IS_BILLING_ENABLED=false` and `ENTERPRISE_KEY` unset.
@@ -37,28 +37,31 @@ Aligned with the Notion Commercial Launch & Pricing specification (GBP first; EU
 - Initial sign-up and plan selection redirect to **Stripe-hosted Checkout** (`stripe.checkout.sessions.create`).
 - Payment method updates, invoice PDF downloads, VAT ID updates, and self-service cancellations use the **Stripe Customer Portal** (`stripe.billingPortal.sessions.create`).
 - Separate Stripe API keys are strictly enforced per environment:
-  - Development / Staging / Pilot QA: **Stripe Test Mode** (`sk_test_*`, `whsec_test_*`).
-  - Production: **Stripe Live Mode** (`sk_live_*`, `whsec_live_*`), enabled only after passing the commercial launch gate and explicit owner approval.
+  - Development / Staging / Pilot QA: **Stripe Test Mode** (`sk_test_*` or a restricted key, plus a separate `whsec_*` webhook signing secret).
+  - Production: **Stripe Live Mode** (`sk_live_*` or a restricted key, plus a separate `whsec_*` webhook signing secret), enabled only after passing the commercial launch gate and explicit owner approval.
 
 ### 3.2 Webhook Verification & Idempotency
 Endpoint: `POST https://api.relvonix.com/v1/webhooks/stripe`
 
-1. **Raw Body Signature Verification:** Capture the unmodified raw request payload and verify the `Stripe-Signature` header via `stripe.webhooks.constructEvent(rawBody, sig, STRIPE_WEBHOOK_SECRET)`. Reject invalid or missing signatures with HTTP 400 immediately; log anomaly without echoing secrets.
+1. **Raw Body Signature Verification:** Capture the unmodified raw request payload and verify the `Stripe-Signature` header via `stripe.webhooks.constructEvent(rawBody, sig, STRIPE_WEBHOOK_SECRET)`. Reject invalid or missing signatures with HTTP 400 immediately; log anomaly without echoing secrets. Keep the SDK's default timestamp tolerance to limit replay of old requests. Use raw-body parsing only for this route. After verification, reject events whose `livemode` does not match the environment; Stripe signing secrets use the same `whsec_` prefix in both modes.
+   - Bind every event to an organisation through the server-created mapping between Stripe customer and organisation. Do not trust browser redirects or customer-supplied metadata alone to grant entitlements.
 2. **Database-Backed Idempotency Ledger:** Insert `stripe_event_id` into `subscription_events` with a `UNIQUE` constraint inside a database transaction:
    - If `stripe_event_id` already exists with status `processed` or `ignored`, return HTTP 200 immediately (idempotent no-op).
    - If `received` or `failed`, re-enqueue safely.
-3. **Out-of-Order Event Protection:** Do not blindly overwrite subscription state with stale webhook payloads. Either compare event `created` timestamps / Stripe object state or fetch the authoritative `stripe.subscriptions.retrieve(subId)` inside the worker before mutating `subscriptions` and `entitlement_snapshots`.
-4. **Fast Ack + Async Processing:** Persist the verified event row and enqueue a BullMQ job, returning HTTP 200 to Stripe within < 2 seconds to prevent webhook timeouts. Failed jobs retry with exponential backoff and alert Better Stack on dead-lettering.
+   - Use `INSERT ... ON CONFLICT DO NOTHING` so concurrent duplicate deliveries return a safe response. Workers claim an event conditionally; business changes, entitlement updates and marking the event `processed` commit in one control-plane transaction. Provisioning uses its own unique job key.
+3. **Out-of-Order Event Protection:** Do not blindly overwrite subscription state with stale webhook payloads. Stripe does not guarantee event order, and different events can share the same `created` second. The worker serialises processing per organisation and fetches the authoritative `stripe.subscriptions.retrieve(subId)` before mutating `subscriptions` and `entitlement_snapshots`.
+4. **Fast Ack + Async Processing:** Persist the verified event row and enqueue a BullMQ job with a deterministic job ID derived from the Stripe event ID, returning HTTP 200 to Stripe within < 2 seconds to prevent webhook timeouts. A transactional outbox or a scheduled reconciler re-enqueues persisted events that were not queued, so a crash between the database write and the queue write cannot lose an event. If the event cannot be persisted, return an error so Stripe retries. Failed jobs retry with exponential backoff and alert Better Stack on dead-lettering.
 
 ### 3.3 Handled Stripe Webhook Events
 
 | Stripe Event | Control Plane Action |
 | --- | --- |
-| `checkout.session.completed` | Link `stripe_customer_id` and `stripe_subscription_id` to `organization_id`; recompute `entitlement_snapshots`; enqueue `ProvisioningJob` (idempotent). |
-| `customer.subscription.created` / `updated` | Sync plan, status (`trialing`, `active`, `past_due`, `canceled`), `current_period_end`, `cancel_at_period_end`; recompute `entitlement_snapshots`. |
-| `invoice.paid` | Mark subscription healthy; clear any `grace_period_ends_at`; if instance was `suspended` for non-payment, enqueue `resume` job and email receipt link. |
-| `invoice.payment_failed` | Transition subscription to `past_due`; set `grace_period_ends_at` (default 7 days from first failure); send dunning email via Resend with Stripe Portal link. |
-| `customer.subscription.deleted` | Transition subscription to `canceled`; enqueue `suspend` job (preserving data for 30-day retention window); notify Org Owner with export link. |
+| `checkout.session.completed` | Link `stripe_customer_id` and `stripe_subscription_id` to `organization_id`. Grant entitlements and enqueue `ProvisioningJob` (idempotent) only if `payment_status` is `paid` or `no_payment_required` and the retrieved subscription is `active` or `trialing`. If payment is pending, wait. |
+| `checkout.session.async_payment_succeeded` / `checkout.session.async_payment_failed` | On success, retrieve the subscription and grant entitlements and provision once (idempotent). On failure, do not provision; notify the customer. |
+| `customer.subscription.created` / `updated` | Store or reconcile the event even if it arrives before `checkout.session.completed`. Sync plan, status (`trialing`, `active`, `past_due`, `canceled`), `current_period_end`, `cancel_at_period_end`; recompute `entitlement_snapshots` without granting paid entitlements while the initial payment is pending. |
+| `invoice.paid` | Retrieve the current subscription. If it is `active` or `trialing` and no other overdue invoice remains, mark it healthy and clear `grace_period_ends_at`; if the instance was `suspended` solely for non-payment, enqueue `resume` job and email receipt link. Never lift an abuse or security hold because of a payment. |
+| `invoice.payment_failed` | Transition subscription to match the retrieved Stripe subscription (normally `past_due`); if it is still unpaid, set `grace_period_ends_at` only if not already set (default 7 days from first failure, so repeated failures do not extend the grace period); send dunning email via Resend with Stripe Portal link. |
+| `customer.subscription.deleted` | Transition that subscription to `canceled`; if the organisation has no other active or trialing subscription, enqueue `suspend` job (preserving data for 30-day retention window); notify Org Owner with export link. |
 | `charge.dispute.created` | Alert `billing_operator` via Better Stack / admin queue; flag organization for manual review (never auto-delete data on dispute). |
 
 ---

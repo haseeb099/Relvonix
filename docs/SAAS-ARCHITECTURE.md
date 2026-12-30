@@ -18,7 +18,7 @@ To build a commercially sustainable SaaS with **zero Twenty Enterprise subscript
    - Twenty App SDK / CLI (`twenty-sdk`, `twenty-cli`, MIT-licensed)
    - Infrastructure/container lifecycle management (provisioning, health checks, backups, routing)
    The control plane MUST NOT import Twenty server TypeScript modules, link against Twenty internal libraries, or connect directly to a customer CRM's PostgreSQL schema.
-3. **Zero Upstream Enterprise Billing Reuse:** Upstream `packages/twenty-server/src/engine/core-modules/billing/` (~348 `/* @license Enterprise */` files) is governed by *The Twenty.com Commercial License*. All Relvo CRM instances run with `IS_BILLING_ENABLED=false` and `ENTERPRISE_KEY` unset. Relvo implements its own independent billing, plan, and entitlement system using Stripe.
+3. **Zero Upstream Enterprise Billing Reuse:** Upstream billing-related modules under `packages/twenty-server/src/engine/core-modules/` (`billing/`, `billing-webhook/`, `usage/` and `usage-limit/`; 348 `/* @license Enterprise */` files in total) are governed by *The Twenty.com Commercial License*. All Relvo CRM instances run with `IS_BILLING_ENABLED=false` and `ENTERPRISE_KEY` unset. Relvo implements its own independent billing, plan, and entitlement system using Stripe.
 4. **AGPLv3 §13 Corresponding-Source Compliance:** Any modification made to the Twenty core (`haseeb099/Relvonix`) remains AGPLv3 and publicly available via the fork. Commercial suspension or billing enforcement MUST never block customers from accessing corresponding-source notices or exercising their data export rights.
 
 > **Legal review note (Draft):** Reliance on the Twenty Application Exception for the control plane and the treatment of upstream Enterprise-marked files in the public fork (`KI-001`) remain subject to qualified legal review before commercial launch. See [LICENSE-AUDIT.md](LICENSE-AUDIT.md) and [ADR 0002](adr/0002-independent-saas-control-plane-separation.md).
@@ -45,7 +45,7 @@ To build a commercially sustainable SaaS with **zero Twenty Enterprise subscript
 | `app.relvonix.com` | Control Plane Customer Portal (signup, onboarding, billing, team & org settings) | Authenticated customers |
 | `admin.relvonix.com` | Control Plane Operator Console (tenant health, audited support grants, ops) | MFA-verified Relvo staff (VPN/Zero Trust restricted) |
 | `api.relvonix.com` | Control Plane API & Webhook Receiver (Stripe, CRM webhooks) | API / TLS / signature verified |
-| `<tenant-slug>.relvonix.com` | Dedicated Customer CRM Instance (Twenty `v2.76.0` core) | Tenant users only |
+| `<tenant-slug>.relvonix.com` | Dedicated Customer CRM Instance (Twenty `v2.76.0` core) | Tenant users only; reserved service names cannot be registered as tenant slugs |
 | `apps.relvonix.com` | Relvo App Catalog (future Phase 3) | Public / authenticated |
 | `docs.relvonix.com` | Customer documentation | Public |
 | `status.relvonix.com` | Better Stack status page | Public |
@@ -230,7 +230,7 @@ erDiagram
         uuid id PK
         uuid organization_id FK
         uuid plan_id FK
-        string stripe_customer_id UK
+        string stripe_customer_id
         string stripe_subscription_id UK
         string status "trialing|active|past_due|unpaid|canceled|incomplete"
         timestamp current_period_start
@@ -415,7 +415,7 @@ See [BILLING.md](BILLING.md) for the complete Stripe subscription state machine 
 ## 9. Security, UK GDPR & EU Data Residency Summary
 
 - **Zero Unrestricted Admin Access:** Platform operators have no default access to customer CRM data. Support access requires an explicit, time-boxed, customer-approved `SupportAccessGrant` and writes to append-only `admin_audit_logs`. See [AUTHORIZATION.md](AUTHORIZATION.md).
-- **Data Residency:** Each organization selects a `data_region` at signup (`uk-lon` for UK customers at pilot launch; `eu-fra` for EU customers when the EU regional cell is provisioned). Tenant CRM databases, Redis, and Cloudflare R2 buckets/prefixes remain pinned to that region. See [TENANCY.md](TENANCY.md).
+- **Data Residency:** Each organization selects a `data_region` at signup (`uk-lon` for UK customers at pilot launch; `eu-fra` for EU customers when the EU regional cell is provisioned). The design aims to keep primary tenant CRM databases, Redis, and Cloudflare R2 buckets in that region or an approved equivalent; Cloudflare R2 has no UK-only jurisdiction. See [TENANCY.md](TENANCY.md) for exceptions and open checks.
 - **GDPR Rights:** Export (Art. 20) and Erasure (Art. 17) are first-class control-plane workflows (`data_lifecycle_requests`) that remain accessible even when a subscription is suspended.
 
 ---

@@ -13,7 +13,7 @@ To operate Relvo as a commercial SaaS in the UK and EU with zero Twenty Enterpri
 Embedding this commercial SaaS control plane inside `haseeb099/Relvonix` would:
 1. Subject the commercial control-plane code to AGPLv3 copyleft obligations.
 2. Create merge conflicts on every upstream Twenty synchronization.
-3. Risk accidental coupling to upstream's ~348 `/* @license Enterprise */` billing files.
+3. Risk accidental coupling to upstream's 348 `/* @license Enterprise */` billing-related files.
 
 ## Options considered
 
