@@ -78,3 +78,31 @@ To minimize merge conflicts during future upstream Twenty synchronizations:
 - `@calcom/embed-react` was removed from `packages/twenty-front/package.json` and from the Vite optimizer list. `yarn.lock` was updated with Yarn.
 - `twenty-website` is unchanged and still depends on `@calcom/embed-react`. The Cal.com packages therefore remain in the monorepo lockfile and must not be distributed through `twenty-website` without a separate licence review.
 - The persisted `BOOK_CALL` enum value and the `CALENDAR_BOOKING_PAGE_ID` configuration key remain for compatibility. No database migration is required.
+
+---
+
+## 5. Verification and remaining work
+
+### Verification results (30 Dec 2026)
+
+Checks ran sequentially on Node 26.15.1 against application code at `78952ebe86`. Later commits on this side change documentation only; the subsequent merge from `develop` brought in separate SaaS design and operations files and did not change application packages.
+
+| Check | Result |
+| --- | --- |
+| `yarn install --immutable` | Passed; lockfile consistent |
+| `nx lint twenty-front` | Passed |
+| `nx typecheck twenty-front` | Passed |
+| Targeted twenty-front Jest tests | 374 passed in 15 suites |
+| twenty-shared `BrandConfig` Jest test | 2 passed in 1 suite |
+| twenty-server getting-started Jest tests | 27 passed in 5 suites |
+| Lint and format check of changed twenty-server files | Passed |
+| `nx build twenty-front` | Passed |
+| `nx build twenty-server` | Passed |
+| `nx build twenty-emails` | Passed |
+| Local browser check | Server health endpoint returned HTTP 200. Playwright loaded the production frontend against the real local server, Docker PostgreSQL and Redis, without mocked API responses. The login page showed the Relvo logo, the Relvo favicon and the "Built on Twenty (AGPLv3)" source link. |
+
+Total targeted unit tests: 403 passed, 0 failed.
+
+Not run: full unit-test suites, server integration tests, full browser E2E tests, core CRM smoke tests, staging email delivery and redirect checks. GitHub Actions is disabled on the fork, so no CI ran. The first local browser check found missing English branding translations; these were fixed before the final checks above.
+
+Remaining: independent review, translation of new strings into other languages, staging email and redirect checks, and an authorised demo deployment. DNS and SMTP are not provisioned.

@@ -28,12 +28,16 @@
 | [BASELINE-TEST-REPORT.md](BASELINE-TEST-REPORT.md) | Lint and typecheck passed for twenty-shared, twenty-server and twenty-front. Unit tests: 33,000 passed, 2 failed, 15 skipped. The 2 failures are the flaky `local.driver.spec.ts` tests (KI-009 in [KNOWN-ISSUES.md](KNOWN-ISSUES.md)) |
 | [THIRD-PARTY-LICENCE-SCAN.md](THIRD-PARTY-LICENCE-SCAN.md) | 3,756 installed third-party packages scanned; findings recorded in [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md) |
 
-## Parallel work
+## D03–D05: Relvo visual identity and customer-facing rebrand
 
-- Phase 1 rebranding: separate pull request.
+- **Branch:** `feature/relvo-branding`, pull request into `develop`
+- **D03 (branding):** In review. **D04 (emails and domain settings):** In review.
+- **D05 (demo build and smoke tests):** Blocked. No demo deployment has been authorised; hosting, DNS and SMTP are not provisioned, and full core CRM smoke tests have not been run.
+- **Implementation:** [REBRANDING-PLAN.md](REBRANDING-PLAN.md). The Cal.com booking step was removed from Relvo onboarding and getting started; see [LICENSE-AUDIT.md](LICENSE-AUDIT.md).
+- **Verification:** twenty-front lint, typecheck and production build passed; twenty-server and twenty-emails builds passed; 403 targeted unit tests passed; the local live login page was checked with Playwright. Details are in section 5 of the rebranding plan.
 
 ## Next steps
 
 1. Independent review of [PR #1](https://github.com/haseeb099/Relvonix/pull/1), including the Day 2 documents.
 2. Owner decision on the open items in [KNOWN-ISSUES.md](KNOWN-ISSUES.md).
-3. Complete Phase 1 rebranding, including removal of the Cal.com embed from onboarding, per the Notion tracker.
+3. Independent review of the Phase 1 rebranding pull request.
