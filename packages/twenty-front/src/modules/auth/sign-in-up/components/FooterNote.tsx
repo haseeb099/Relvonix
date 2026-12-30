@@ -30,7 +30,7 @@ const StyledLinksContainer = styled.div`
   align-items: center;
   color: ${themeCssVariables.font.color.tertiary};
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   font-size: ${themeCssVariables.font.size.sm};
   gap: ${themeCssVariables.spacing[2]};
   justify-content: center;
@@ -126,6 +126,8 @@ export const FooterNote = () => {
       >
         <Trans>Terms of Service</Trans>
       </a>
+      <StyledSeparator>•</StyledSeparator>
+      <span>{RELVO_BRAND.upstreamAttribution}</span>
       <StyledSeparator>•</StyledSeparator>
       <a
         href={RELVO_BRAND.sourceCodeUrl}
