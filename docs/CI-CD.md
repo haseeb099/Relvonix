@@ -1,6 +1,6 @@
 # CI/CD
 
-> **Status:** Draft, 30 Dec 2026. The Relvo CI workflow is written and checked with actionlint, but it has **never run on GitHub**, because GitHub Actions is disabled on this fork by the owner's decision. Enabling Actions needs the owner's approval. Nothing in this document has been applied to repository settings.
+> **Status:** Draft, 30 Dec 2026. The Relvo CI workflow is written and checked with actionlint, but it has **never run on GitHub**, because GitHub Actions is disabled on this fork by the owner's decision. GitHub Actions stays disabled until the user (the repository owner) approves enabling it. Nothing in this document has been applied to repository settings.
 >
 > Related task: [D21 · Production infrastructure and hardening](https://app.notion.com/p/444dd43e0a9d812f818fedab655d6b09).
 
@@ -43,7 +43,7 @@ Not covered by this workflow: server integration tests, browser E2E, production 
 
 ### 2.1 Local validation (30 Dec 2026)
 
-See [QA-REPORT.md §3](QA-REPORT.md) for the recorded results of actionlint and of the workflow's commands run locally.
+See [QA-REPORT.md §3.4](QA-REPORT.md) for the recorded results of actionlint and of the local dry run, including the checks that did not complete.
 
 ## 3. Inherited upstream workflows
 

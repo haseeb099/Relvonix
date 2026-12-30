@@ -15,7 +15,8 @@ Based on Twenty `twenty/v2.76.0`. Not released.
 - Design for an independent Relvo SaaS control plane with a dedicated CRM instance per customer.
 - Encrypted tenant database backup and restore scripts, rehearsed locally with synthetic data.
 - Draft deployment, monitoring, upgrade and rollback, incident and operations runbooks.
-- Relvo CI workflow and CI/CD, QA, release notes and customer onboarding documents (not yet active; GitHub Actions is disabled).
+- Draft UK/EU compliance documentation, which requires legal review before use.
+- Relvo CI workflow and CI/CD, QA, release notes and customer onboarding documents. The workflow is not yet active; GitHub Actions stays disabled until the user approves enabling it.
 
 ### Known limitations
 

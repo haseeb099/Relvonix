@@ -8,8 +8,9 @@
 
 - [ ] The owner has recorded a GO decision. The current position is **NO-GO**: see [COMPLIANCE-CHECKLIST.md](COMPLIANCE-CHECKLIST.md) and [RELEASE-CHECKLIST.md](RELEASE-CHECKLIST.md).
 - [ ] Legal review recorded, including the public fork with Enterprise-licensed files ([LICENSE-AUDIT.md](LICENSE-AUDIT.md)).
-- [ ] Privacy notice, terms and data processing agreement reviewed by a lawyer and published. Drafts are being prepared separately and need legal review.
+- [ ] Privacy notice, terms and data processing agreement reviewed by a lawyer and published. The drafts in [legal/PRIVACY-NOTICE.md](legal/PRIVACY-NOTICE.md), [legal/TERMS-OF-SERVICE.md](legal/TERMS-OF-SERVICE.md) and [legal/DATA-PROCESSING-AGREEMENT.md](legal/DATA-PROCESSING-AGREEMENT.md) still need legal review.
 - [ ] Support contact route and incident contacts assigned ([runbooks/INCIDENT-RESPONSE.md](runbooks/INCIDENT-RESPONSE.md)).
+- [ ] GitHub Actions decision recorded. GitHub Actions stays disabled until the user approves enabling it ([CI-CD.md](CI-CD.md)).
 - [ ] Backups scheduled and a restore rehearsed on a real tenant database ([BACKUP-RESTORE.md](BACKUP-RESTORE.md)).
 
 ## 2. Design references
