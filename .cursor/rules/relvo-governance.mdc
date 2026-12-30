@@ -1,0 +1,13 @@
+---
+description: Relvo governance, branching and approval rules
+alwaysApply: true
+---
+
+# Relvo governance
+
+Follow the root `AGENTS.md`. It is the canonical instruction file for Relvo. Also read `CLAUDE.md` for upstream Twenty code conventions.
+
+- Work on `feature/*`, `fix/*` or `sync/twenty-*` branches created from `develop`.
+- Never push directly to `main` or `develop`, and never force-push. Never merge a pull request without explicit human approval for that merge.
+- Human approval is required before merging, deploying, changing repository visibility or branch protection, enabling GitHub Actions, running destructive migrations, or making material licence decisions.
+- Never invent test results, commit SHAs or pull request URLs. Mark unverified documentation as Draft.

@@ -1,0 +1,15 @@
+---
+description: Relvo documentation standards
+globs: ["*.md", "docs/**/*.md", ".github/*.md"]
+alwaysApply: false
+---
+
+# Relvo documentation
+
+Follow `AGENTS.md` section 6 and the documentation index in `docs/README.md`.
+
+- Use the product name Relvo. Keep repository URLs, the domain relvonix.com and Notion links unchanged.
+- Keep upstream documentation intact. Put Relvo content in Relvo files or clearly marked Relvo sections.
+- Mark unverified content as Draft. Do not add empty placeholders and call them complete.
+- Link to Notion for roadmap status instead of copying it.
+- Do not put secrets, customer data or proprietary application source in public docs.

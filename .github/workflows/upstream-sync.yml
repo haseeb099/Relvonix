@@ -1,0 +1,125 @@
+# Relvo: check-only upstream Twenty synchronization.
+# Reports newer stable upstream releases and recent upstream security advisories,
+# and performs a dry-run merge that is always aborted.
+# It never pushes, opens pull requests, creates branches or merges.
+# GitHub Actions is currently disabled on this fork, so this workflow does not run yet.
+# Write automation requires explicit human approval.
+
+name: Upstream Twenty Sync (Check-Only)
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+    inputs:
+      candidate_tag:
+        description: 'Optional specific upstream tag to inspect (for example twenty/v2.77.0)'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: upstream-twenty-sync
+  cancel-in-progress: false
+
+jobs:
+  check-upstream:
+    name: Check upstream releases and security advisories (read-only)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout Relvo repository (read-only)
+        # actions/checkout v4.4.0, pinned to the full commit SHA (verified via the GitHub API on 30 Dec 2026)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Read pinned upstream tag and SHA from docs/UPSTREAM.md
+        id: pinned
+        run: |
+          set -euo pipefail
+          PINNED_TAG=$(grep -E 'Pinned release tag' docs/UPSTREAM.md | sed -E 's/.*`([^`]+)`.*/\1/' | head -n 1)
+          PINNED_SHA=$(grep -E 'Exact commit SHA' docs/UPSTREAM.md | sed -E 's/.*`([0-9a-f]{40})`.*/\1/' | head -n 1)
+          if ! [[ "$PINNED_TAG" =~ ^twenty/v[0-9]+\.[0-9]+\.[0-9]+$ ]] || ! [[ "$PINNED_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "Could not read a valid pinned tag and SHA from docs/UPSTREAM.md" >&2
+            exit 1
+          fi
+          echo "tag=${PINNED_TAG}" >> "$GITHUB_OUTPUT"
+          echo "sha=${PINNED_SHA}" >> "$GITHUB_OUTPUT"
+          {
+            echo "### Pinned upstream"
+            echo "- Tag: \`${PINNED_TAG}\`"
+            echo "- SHA: \`${PINNED_SHA}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Find latest stable upstream Twenty release (read-only)
+        id: upstream
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CANDIDATE_TAG: ${{ inputs.candidate_tag }}
+        run: |
+          set -euo pipefail
+          if [ -n "${CANDIDATE_TAG}" ]; then
+            LATEST_TAG="${CANDIDATE_TAG}"
+          else
+            LATEST_TAG=$(gh api 'repos/twentyhq/twenty/releases?per_page=100' --paginate \
+              --jq '.[] | select(.draft == false and .prerelease == false) | .tag_name' \
+              | grep -E '^twenty/v[0-9]+\.[0-9]+\.[0-9]+$' | head -n 1 || true)
+          fi
+          if [ -n "${LATEST_TAG}" ] && ! [[ "${LATEST_TAG}" =~ ^twenty/v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Candidate tag '${LATEST_TAG}' is not a twenty/vX.Y.Z tag" >&2
+            exit 1
+          fi
+          echo "latest_tag=${LATEST_TAG}" >> "$GITHUB_OUTPUT"
+          echo "Latest stable upstream release: ${LATEST_TAG:-none found}" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: List recent upstream security advisories (read-only)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          echo "### Recent upstream security advisories (twentyhq/twenty)" >> "$GITHUB_STEP_SUMMARY"
+          if ! gh api repos/twentyhq/twenty/security-advisories \
+            --jq '.[0:5][] | "- \(.ghsa_id) (\(.severity)): \(.summary) [published \(.published_at)]"' \
+            >> "$GITHUB_STEP_SUMMARY"; then
+            echo "- Unable to fetch advisories" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Dry-run merge and licence diff check (no push, no PR)
+        if: steps.upstream.outputs.latest_tag != '' && steps.upstream.outputs.latest_tag != steps.pinned.outputs.tag
+        env:
+          LATEST_TAG: ${{ steps.upstream.outputs.latest_tag }}
+          PINNED_TAG: ${{ steps.pinned.outputs.tag }}
+          PINNED_SHA: ${{ steps.pinned.outputs.sha }}
+        run: |
+          set -uo pipefail
+          git remote add upstream https://github.com/twentyhq/twenty.git
+          git fetch --no-tags upstream "refs/tags/${LATEST_TAG}:refs/tags/${LATEST_TAG}"
+          CANDIDATE_SHA=$(git rev-parse "refs/tags/${LATEST_TAG}^{commit}")
+          git config user.name "relvo-upstream-check"
+          git config user.email "relvo-upstream-check@users.noreply.github.com"
+          {
+            echo "### Candidate upstream update detected (check-only)"
+            echo "- Pinned: \`${PINNED_TAG}\` (\`${PINNED_SHA}\`)"
+            echo "- Candidate: \`${LATEST_TAG}\` (\`${CANDIDATE_SHA}\`)"
+            echo "- LICENSE or trademark files changed: $(git diff --name-only "${PINNED_SHA}..${CANDIDATE_SHA}" -- LICENSE .github/TRADEMARK.md | wc -l)"
+            echo "- Enterprise-marked files at candidate: $(git grep -l '@license Enterprise' "${CANDIDATE_SHA}" | wc -l)"
+          } >> "$GITHUB_STEP_SUMMARY"
+          if git merge --no-commit --no-ff "${CANDIDATE_SHA}" > /tmp/merge.log 2>&1; then
+            echo "- Dry-run merge status: CLEAN (aborted; check-only mode)" >> "$GITHUB_STEP_SUMMARY"
+          elif [ -f "$(git rev-parse --git-dir)/MERGE_HEAD" ]; then
+            echo "- Dry-run merge status: CONFLICTS DETECTED" >> "$GITHUB_STEP_SUMMARY"
+            git diff --name-only --diff-filter=U | sed 's/^/  - /' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "- Dry-run merge status: MERGE DID NOT START (see log)" >> "$GITHUB_STEP_SUMMARY"
+            sed 's/^/  - /' /tmp/merge.log >> "$GITHUB_STEP_SUMMARY"
+          fi
+          # Only abort a merge that actually started. Never reset the working tree.
+          if [ -f "$(git rev-parse --git-dir)/MERGE_HEAD" ]; then
+            git merge --abort
+          fi
+          echo "Check-only run finished. Nothing was pushed."

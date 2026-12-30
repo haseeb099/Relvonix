@@ -1,0 +1,14 @@
+---
+description: Rules for upstream Twenty synchronization work
+globs: ["docs/UPSTREAM*.md", "docs/CUSTOMIZATIONS.md", ".github/workflows/upstream-sync.yml"]
+alwaysApply: false
+---
+
+# Upstream sync
+
+Follow `AGENTS.md` and `docs/UPSTREAM.md`.
+
+- Only integrate stable, published upstream releases.
+- Use `sync/twenty-<version>` branches from `develop` and `git merge --no-ff`. Never squash, rebase or force-push a sync.
+- Review licence, trademark and workflow changes in the upstream diff, and check `docs/CUSTOMIZATIONS.md` for Relvo changes that may conflict.
+- The sync workflow is check-only. Do not add write permissions, pushes or automatic pull requests without human approval.
