@@ -48,7 +48,7 @@ Relvo shall take all measures required by Article 32, taking into account the st
 
 5.3 The Customer may object on reasonable data-protection grounds within that period by writing to Relvo. The parties shall work in good faith to resolve the objection, for example by disabling the optional feature concerned. If they cannot, the Customer may terminate the affected service or the Agreement before the new subprocessor begins processing, by written notice, and receive a pro-rata refund of prepaid fees for the unused period.
 
-5.4 Relvo shall impose on each subprocessor, by contract, data protection obligations that provide the same level of protection as those in this DPA, in particular sufficient guarantees to implement appropriate technical and organisational measures.
+5.4 Relvo shall impose on each subprocessor, by contract, the same data protection obligations as those set out in this DPA, in particular sufficient guarantees to implement appropriate technical and organisational measures.
 
 5.5 If a subprocessor fails to fulfil its data protection obligations, Relvo remains fully liable to the Customer for the performance of that subprocessor's obligations.
 

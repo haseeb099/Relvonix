@@ -86,7 +86,7 @@ Notices to [EMAIL AND POSTAL ADDRESS]. Assignment: neither party may assign with
 
 ## 18. Governing law and EU customers
 
-Governing law: [England and Wales]. Courts: [courts of England and Wales]. Counsel should check mandatory EU rules for EU business customers, including the EU Data Act provisions on switching between data processing services ([Regulation (EU) 2023/2854](https://eur-lex.europa.eu/eli/reg/2023/2854/oj)), local language requirements, and the information that must be displayed by an online service provider ([GOV.UK online business information](https://www.legislation.gov.uk/uksi/2015/17/regulation/25)).
+Governing law: [England and Wales]. Courts: [courts of England and Wales]. Counsel should check mandatory EU rules for EU business customers, including the EU Data Act provisions on switching between data processing services ([Regulation (EU) 2023/2854](https://eur-lex.europa.eu/eli/reg/2023/2854/oj)), local language requirements, and the information that must be displayed by an online service provider ([Company, Limited Liability Partnership and Business (Names and Trading Disclosures) Regulations 2015, regulation 25](https://www.legislation.gov.uk/uksi/2015/17/regulation/25)).
 
 ## 19. Contact
 

@@ -58,7 +58,7 @@ Where we transfer personal data internationally, we will rely on adequacy regula
 | --- | --- |
 | Account data | While the account is active, then 30 days after closure unless it is needed for another organisation the user belongs to |
 | CRM data after the customer contract ends | 30 days to allow export, then deletion; backups expire within a further 30 days |
-| Invoices and tax records | 6 years, as required for tax and accounting |
+| Invoices and tax records | 6 years, as required for tax and accounting; 10 years for records under a VAT One Stop Shop scheme |
 | Service logs | 30 days, unless needed to investigate an incident |
 | Security and admin audit logs | At least 12 months online; billing and compliance audit events up to 6 years |
 | Marketing data | Until you opt out, reviewed after 24 months without engagement; a minimal suppression record remains after opt-out |
@@ -71,7 +71,7 @@ Depending on the circumstances and applicable law, you can ask to access your pe
 
 Send requests to **[PRIVACY CONTACT EMAIL — TO BE CONFIRMED]**. We will respond within one month, or tell you if a permitted extension is needed.
 
-You can make a data-protection complaint to us at the same contact. We will acknowledge UK complaints within 30 days. You can also complain to the UK [Information Commissioner's Office](https://ico.org.uk/make-a-complaint/) or, in the EU, to your local [data protection authority](https://www.edpb.europa.eu/about-edpb/our-members_en).
+You can make a data-protection complaint to us at the same contact. We will acknowledge UK complaints within 30 days. You can also complain to the UK [Information Commission's Office (ICO)](https://ico.org.uk/make-a-complaint/) or, in the EU, to your local [data protection authority](https://www.edpb.europa.eu/about-edpb/our-members_en).
 
 ## 9. Automated decisions and children
 
