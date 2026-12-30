@@ -73,4 +73,4 @@ Verification once approved: `dig` for records, `curl -vI https://<host>/healthz`
 - `deploy/tenant/` pending.
 - Hosting provider and budget pending owner approval (SAAS-ARCHITECTURE.md Q-02).
 - Tenant resource benchmark pending; see [INFRASTRUCTURE.md](INFRASTRUCTURE.md).
-- `docs/CI-CD.md`, listed in the D21 documentation gate, is not written yet.
+- [docs/CI-CD.md](CI-CD.md), listed in the D21 documentation gate, exists as a draft. GitHub Actions remains disabled until the user approves enabling it.

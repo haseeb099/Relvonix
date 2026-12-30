@@ -67,7 +67,7 @@ Import has not been tested for Relvo yet; browser QA of import and export is pla
 
 1. Confirm cancellation or erasure request from the organisation owner.
 2. Offer export during the retention window (default 30 days in the design).
-3. After the window, delete containers, database, file bucket and backups, and record completion ([SAAS-ARCHITECTURE.md §8.1](SAAS-ARCHITECTURE.md)).
+3. After the window, delete containers, database, file bucket and backups, following the backup-retention rules in [TENANCY.md §4.4](TENANCY.md), and record completion ([SAAS-ARCHITECTURE.md §8.1](SAAS-ARCHITECTURE.md)).
 
 ## 8. Onboarding record template
 
