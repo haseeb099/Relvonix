@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { isNonEmptyString } from '@sniptt/guards';
 import { getWorkspaceAvatarColorSeed } from '@/workspace/utils/getWorkspaceAvatarColorSeed';
 import { Avatar } from 'twenty-ui/primitives/data-display';
+import { RELVO_BRAND } from 'twenty-shared/constants';
 import { IconRefresh } from 'twenty-ui/icon';
 import { useTheme, themeCssVariables } from 'twenty-ui/theme';
 
@@ -85,7 +86,7 @@ export const AppConnectionHeader = ({
   return (
     <StyledContainer>
       <StyledAppLogoTile>
-        <StyledAppLogo src={'/images/integrations/twenty-logo.svg'} alt="" />
+        <StyledAppLogo src={RELVO_BRAND.logoPath} alt="" />
         {isNonEmptyString(workspaceName) && (
           <StyledWorkspaceLogoContainer>
             <Avatar

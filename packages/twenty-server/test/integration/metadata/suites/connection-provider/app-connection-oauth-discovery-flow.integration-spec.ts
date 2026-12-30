@@ -266,8 +266,8 @@ describe('app connection OAuth discovery flow', () => {
     expect(response.status).toBe(200);
     expect(response.body).toMatchObject({
       client_id: `${getServerUrl()}/auth/apps/client-metadata.json`,
-      client_name: 'Twenty',
-      logo_uri: expect.stringMatching(/\/images\/icons\/ios\/192\.png$/),
+      client_name: 'Relvo',
+      logo_uri: expect.stringMatching(/\/images\/brand\/relvo-logo\.svg$/),
       software_id: 'twenty',
       redirect_uris: [`${getServerUrl()}/auth/apps/callback`],
       token_endpoint_auth_method: 'none',
